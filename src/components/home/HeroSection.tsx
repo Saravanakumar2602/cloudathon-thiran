@@ -2,45 +2,41 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  Cloud,
   Clock,
+  Cloud,
   Download,
-  GitBranch,
+  FileText,
   Layers,
-  Lock,
-  Server,
+  Ticket,
+  Users,
 } from "lucide-react";
-import BrandLogos from "@/components/BrandLogos";
-import { EVENT_BRANDING } from "@/data/event";
+import { EVENT_BRANDING, EVENT_TICKETS_URL } from "@/data/event";
 import type { PptTemplateStatus } from "@/lib/resources";
 
-const CLOUD_NODES = [
-  { label: "AWS", role: "Cloud Provider" },
-  { label: "Azure", role: "Cloud Provider" },
-  { label: "GCP", role: "Cloud Provider" },
-  { label: "OCI", role: "Cloud Provider" },
-] as const;
-
-const ARCHITECTURE_LAYERS = [
+const HERO_METRICS = [
   {
+    value: "8 Hours",
+    label: "On-Campus Hackathon",
+    icon: Clock,
+    accent: "text-royal bg-royal-soft border-royal/20",
+  },
+  {
+    value: "4–6 Members",
+    label: "Per Student Team",
+    icon: Users,
+    accent: "text-crimson bg-crimson-soft border-crimson/20",
+  },
+  {
+    value: "AWS · Azure · GCP · OCI",
+    label: "Approved Cloud Platforms",
+    icon: Cloud,
+    accent: "text-glacier-navy bg-glacier-ice border-glacier-teal/25",
+  },
+  {
+    value: "12 Domains",
+    label: "17 UN SDG Aligned",
     icon: Layers,
-    title: "API & Microservices Layer",
-    detail: "Serverless, containers, API-driven services",
-  },
-  {
-    icon: Server,
-    title: "AI/ML, IoT & Data Pipelines",
-    detail: "Streaming, inference, cloud-native databases",
-  },
-  {
-    icon: Lock,
-    title: "Security & Observability",
-    detail: "Auth, encryption, logging, monitoring",
-  },
-  {
-    icon: GitBranch,
-    title: "Versioned Cloud MVP",
-    detail: "GitHub repository + live deployed endpoint",
+    accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
   },
 ] as const;
 
@@ -50,168 +46,125 @@ interface HeroSectionProps {
 
 export default function HeroSection({ pptTemplate }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden border-b border-slate-800/80 bg-[#060913]">
-      {/* Subtle ambient lighting + grid */}
+    <section className="relative overflow-hidden border-b border-glacier-teal/25 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] text-glacier-ice">
+      {/* Subtle architectural grid & ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"
+        className="pointer-events-none absolute inset-0 opacity-20"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(155, 227, 239, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(155, 227, 239, 0.14) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 right-1/5 h-96 w-96 rounded-full bg-violet-600/10 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-royal/25 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="bg-tech-grid pointer-events-none absolute inset-0 opacity-60"
+        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-glacier-sky/15 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Primary Hero Copy */}
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Event Identity & Primary Actions */}
           <div className="animate-fade-up space-y-6 lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-[#0b1120]/90 px-3.5 py-2 text-xs text-slate-300">
-              <span className="font-mono font-semibold uppercase tracking-[0.14em] text-sky-400">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-glacier-sky/30 bg-[#0b2a33]/65 px-4 py-1.5 text-xs shadow-sm backdrop-blur-sm">
+              <span className="font-mono font-semibold uppercase tracking-[0.14em] text-glacier-sky">
                 {EVENT_BRANDING.parentEvent}
               </span>
-              <span className="text-slate-600" aria-hidden="true">
+              <span className="text-glacier-ice/40" aria-hidden="true">
                 •
               </span>
-              <span className="font-medium text-white">
-                {EVENT_BRANDING.institution}
+              <span className="font-semibold text-white">
+                {EVENT_BRANDING.parentTagline}
               </span>
-              <span className="text-slate-600" aria-hidden="true">
+              <span className="text-glacier-ice/40" aria-hidden="true">
                 •
               </span>
-              <span className="text-slate-400">{EVENT_BRANDING.department}</span>
+              <span className="text-glacier-ice/90">
+                {EVENT_BRANDING.department}
+              </span>
             </div>
 
-            <BrandLogos />
-
             <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
                 {EVENT_BRANDING.fullTitle}
               </h1>
-              <p className="mt-3 font-display text-lg font-medium tracking-wide text-sky-300 sm:text-xl">
+              <p className="mt-4 font-display text-lg font-medium leading-snug text-glacier-sky sm:text-xl">
                 {EVENT_BRANDING.tagline}
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-glacier-ice/85 sm:text-base">
+                Hosted by{" "}
+                <span className="font-semibold text-white">
+                  {EVENT_BRANDING.institution}
+                </span>
+                , {EVENT_BRANDING.location}. Build and demonstrate a working
+                cloud prototype aligned with the UN Sustainable Development Goals.
               </p>
             </div>
 
-            <p className="max-w-2xl text-base leading-relaxed text-slate-300">
-              Official cloud technology hackathon hosted by the{" "}
-              <span className="font-medium text-slate-100">
-                {EVENT_BRANDING.department}
-              </span>{" "}
-              at{" "}
-              <span className="font-medium text-slate-100">
-                {EVENT_BRANDING.institution}
-              </span>
-              , {EVENT_BRANDING.location}. Student teams architect, secure, and
-              deploy working cloud-native prototypes that solve real-world
-              challenges aligned with the UN Sustainable Development Goals.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Link
-                href="/guidelines"
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-              >
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Explore Guidelines</span>
-              </Link>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-violet-400/60 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                className="inline-flex items-center gap-2 rounded-lg bg-glacier-sky px-5 py-3 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
                 <span>Register Your Team</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            </div>
-
-            {/* Above-the-fold Official PPT Template Quick Download */}
-            <div className="pt-1">
-              {pptTemplate.available && pptTemplate.href ? (
-                <a
-                  href={pptTemplate.href}
-                  download={pptTemplate.downloadFilename}
-                  className="inline-flex flex-wrap items-center gap-2.5 rounded-lg border border-orange-500/35 bg-orange-500/10 px-4 py-2.5 text-xs font-medium text-orange-200 transition-colors hover:border-orange-400/60 hover:bg-orange-500/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-                >
-                  <Download className="h-4 w-4 text-orange-300" aria-hidden="true" />
-                  <span className="font-semibold text-white">
-                    Download PPT Template
-                  </span>
-                  <span className="text-orange-200/80">
-                    • Official Deck (Max {pptTemplate.maxSlides} Slides)
-                  </span>
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-4 py-2 text-xs text-slate-400">
-                  <Clock className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-                  <span>Official PPT Template: Coming Soon</span>
-                </span>
-              )}
+              <Link
+                href="/guidelines"
+                className="inline-flex items-center gap-2 rounded-lg border border-glacier-ice/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                <span>Explore Guidelines</span>
+              </Link>
+              <a
+                href={EVENT_TICKETS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-crimson px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+              >
+                <Ticket className="h-4 w-4" aria-hidden="true" />
+                <span>Get Tickets</span>
+              </a>
             </div>
           </div>
 
-          {/* Structured Cloud-Technology Blueprint Visual */}
+          {/* Right Column: Structured Event Snapshot & Official PPT Template */}
           <div className="lg:col-span-5">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1120]/95 p-5 shadow-2xl sm:p-6">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
-                    <Cloud className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
-                      Cloud Deployment Blueprint
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      {EVENT_BRANDING.eventName} Reference Stack
-                    </p>
-                  </div>
-                </div>
-                <span className="rounded border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-300">
-                  MVP Ready
+            <div className="rounded-2xl border border-glacier-ice/25 bg-white/95 p-5 text-ink shadow-xl backdrop-blur-md sm:p-6">
+              <div className="flex items-center justify-between border-b border-glacier-mist/70 pb-3.5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-crimson">
+                  Event Snapshot
+                </p>
+                <span className="rounded-full border border-glacier-teal/25 bg-royal-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-glacier-navy">
+                  On-Campus
                 </span>
               </div>
 
-              {/* Supported Cloud Layer */}
-              <div className="mt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                  Target Cloud Platforms
-                </p>
-                <div className="mt-2 grid grid-cols-4 gap-2">
-                  {CLOUD_NODES.map((node) => (
-                    <div
-                      key={node.label}
-                      className="rounded-lg border border-slate-800 bg-[#060913] px-2.5 py-2 text-center"
-                    >
-                      <p className="font-mono text-xs font-semibold text-sky-300">
-                        {node.label}
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">Cloud</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Architecture Stack Nodes */}
-              <div className="mt-4 space-y-2.5">
-                {ARCHITECTURE_LAYERS.map((layer) => {
-                  const Icon = layer.icon;
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {HERO_METRICS.map((item) => {
+                  const Icon = item.icon;
                   return (
                     <div
-                      key={layer.title}
-                      className="flex items-start gap-3 rounded-lg border border-slate-800/90 bg-[#060913]/80 p-3"
+                      key={item.label}
+                      className="flex flex-col justify-between rounded-xl border border-glacier-mist/70 bg-canvas-soft p-3.5"
                     >
-                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-700/80 bg-slate-900 text-sky-400">
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex h-7 w-7 items-center justify-center rounded-md border ${item.accent}`}
+                        >
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
                       </div>
-                      <div>
-                        <p className="text-xs font-semibold text-slate-100">
-                          {layer.title}
+                      <div className="mt-2.5">
+                        <p className="font-mono text-xs font-bold leading-snug tracking-tight text-ink">
+                          {item.value}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-400">
-                          {layer.detail}
+                        <p className="mt-0.5 text-[11px] font-medium text-ink-muted">
+                          {item.label}
                         </p>
                       </div>
                     </div>
@@ -219,20 +172,44 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
                 })}
               </div>
 
-              {/* Key Structural Parameters */}
-              <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-800/80 pt-4 text-center">
-                <div>
-                  <p className="font-mono text-sm font-bold text-white">8 Hrs</p>
-                  <p className="text-[11px] text-slate-400">On-Campus</p>
+              {/* Integrated Official PPT Template Action */}
+              <div className="mt-4 rounded-xl border border-glacier-teal/25 bg-royal-soft/60 p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-2.5">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-glacier-teal/25 bg-white text-royal">
+                      <FileText className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-ink">
+                        Official Presentation Deck
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-ink-muted">
+                        Max {pptTemplate.maxSlides} slides • Required for Round 1 &amp; Final
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div className="border-x border-slate-800/80">
-                  <p className="font-mono text-sm font-bold text-white">4–6</p>
-                  <p className="text-[11px] text-slate-400">Team Size</p>
-                </div>
-                <div>
-                  <p className="font-mono text-sm font-bold text-white">12</p>
-                  <p className="text-[11px] text-slate-400">Domains</p>
-                </div>
+
+                {pptTemplate.available && pptTemplate.href ? (
+                  <a
+                    href={pptTemplate.href}
+                    download={pptTemplate.downloadFilename}
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-glacier-ink px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-glacier-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                  >
+                    <Download className="h-3.5 w-3.5 text-glacier-sky" aria-hidden="true" />
+                    <span>Download PPT Template</span>
+                    {pptTemplate.fileSizeLabel && (
+                      <span className="font-mono text-[11px] text-glacier-sky">
+                        ({pptTemplate.fileSizeLabel})
+                      </span>
+                    )}
+                  </a>
+                ) : (
+                  <div className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-glacier-mist bg-white px-4 py-2 text-xs font-medium text-ink-muted">
+                    <Clock className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
+                    <span>Official PPT Template: Coming Soon</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

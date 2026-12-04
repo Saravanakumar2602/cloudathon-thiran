@@ -1,0 +1,107 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f7e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=f7e5]
+        - generic [ref=f7e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=f7e8]:
+        - link "Home" [ref=f7e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f7e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f7e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f7e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=f7e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=f7e18]:
+    - generic [ref=f7e19]:
+      - generic [ref=f7e22]:
+        - generic [ref=f7e23]:
+          - generic [ref=f7e24]: THIRAN 2027 – CLOUDATHON
+          - generic [aria-hidden] [ref=f7e25]: •
+          - generic [ref=f7e26]: Sri Eshwar College of Engineering
+        - heading "Presentation & Deliverable Submission" [level=1] [ref=f7e27]
+        - paragraph [ref=f7e28]:
+          - text: Enter your registered Team Leader Email and Register Number to verify your team and upload your official Cloudathon 2027 presentation deck (
+          - code [ref=f7e29]: .pptx
+          - text: ", maximum 10 slides)."
+        - generic [ref=f7e30]:
+          - generic [ref=f7e31]: .PPTX Format Only (Max 20 MB)
+          - generic [ref=f7e35]: Private Team-Verified Upload
+      - generic [ref=f7e41]:
+        - generic [ref=f7e42]:
+          - generic [ref=f7e43]:
+            - paragraph [ref=f7e44]: Submission Deadline
+            - paragraph [ref=f7e45]: 31 Dec 2026, 11:59 pm (Asia/Kolkata)
+          - generic [ref=f7e46]:
+            - paragraph [ref=f7e47]: Portal Status
+            - paragraph [ref=f7e48]:
+              - generic [ref=f7e49]: Open for Submissions
+          - generic [ref=f7e53]:
+            - paragraph [ref=f7e54]: Accepted Format & Limit
+            - paragraph [ref=f7e55]: .PPTX only • Max 20 MB • Max 10 Slides
+        - generic [ref=f7e56]:
+          - generic [ref=f7e57]:
+            - generic [ref=f7e63]:
+              - paragraph [ref=f7e64]: Step 1 — Verify Registered Team
+              - heading "PPT Submission Portal" [level=2] [ref=f7e65]
+              - paragraph [ref=f7e66]: Enter the email address and register number provided during team registration.
+            - button "Forgot Team ID?" [ref=f7e67] [cursor=pointer]
+          - generic [ref=f7e72]:
+            - generic [ref=f7e73]:
+              - generic [ref=f7e74]: Team Leader Email
+              - textbox "Team Leader Email" [ref=f7e75]:
+                - /placeholder: leader@college.edu
+            - generic [ref=f7e76]:
+              - generic [ref=f7e77]: Team Leader Register Number
+              - textbox "Team Leader Register Number" [ref=f7e78]:
+                - /placeholder: e.g., 722823104001
+          - generic [ref=f7e79]:
+            - paragraph [ref=f7e80]:
+              - text: Haven't registered your team yet?
+              - link "Register here" [ref=f7e81] [cursor=pointer]:
+                - /url: /register
+              - text: .
+            - button "Verify Team & Continue" [ref=f7e82] [cursor=pointer]
+  - contentinfo [ref=f7e84]:
+    - generic [ref=f7e85]:
+      - generic [ref=f7e86]:
+        - generic [ref=f7e87]:
+          - generic [ref=f7e88]:
+            - paragraph [ref=f7e89]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f7e90]
+            - paragraph [ref=f7e91]: Organized by the Department of IT & CSBS
+            - paragraph [ref=f7e92]: Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=f7e94]
+        - generic [ref=f7e95]:
+          - heading "Quick Navigation" [level=3] [ref=f7e96]
+          - list [ref=f7e97]:
+            - listitem [ref=f7e98]:
+              - link "Home" [ref=f7e99] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f7e100]:
+              - link "Guidelines" [ref=f7e101] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f7e102]:
+              - link "Register" [ref=f7e103] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f7e104]:
+              - link "Submit PPT" [ref=f7e105] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=f7e106]:
+              - link "Get Tickets" [ref=f7e107] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=f7e108]:
+          - heading "Event Framework" [level=3] [ref=f7e109]
+          - list [ref=f7e110]:
+            - listitem [ref=f7e111]: 8-Hour On-Campus Hackathon
+            - listitem [ref=f7e112]: 4–6 Members per Team
+            - listitem [ref=f7e113]: AWS • Azure • GCP • OCI
+            - listitem [ref=f7e114]: Aligned with 17 UN SDGs
+      - generic [ref=f7e115]:
+        - paragraph [ref=f7e116]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f7e117]: Department of IT & CSBS
+  - button "Scroll to top"

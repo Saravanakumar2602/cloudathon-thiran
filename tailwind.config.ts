@@ -14,11 +14,39 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
-        surface: {
-          950: "#060913",
-          900: "#0b1120",
-          850: "#10182b",
-          800: "#162038",
+        canvas: {
+          DEFAULT: "#f7fbfc",
+          soft: "#eef7f9",
+          muted: "#e2eff2",
+        },
+        ink: {
+          DEFAULT: "#0b2a33",
+          body: "#1b434f",
+          muted: "#4f6f78",
+        },
+        royal: {
+          DEFAULT: "#1f8fa6",
+          hover: "#11414d",
+          soft: "#e4f6fa",
+        },
+        glacier: {
+          ink: "#0b2a33",
+          navy: "#11414d",
+          teal: "#1f8fa6",
+          sky: "#9be3ef",
+          mist: "#c2d0d2",
+          ice: "#eef8fa",
+        },
+        crimson: {
+          DEFAULT: "#d42d47",
+          bright: "#e11d48",
+          dark: "#9f1239",
+          soft: "#fff1f2",
+        },
+        podium: {
+          gold: "#b45309",
+          silver: "#475569",
+          bronze: "#9a3412",
         },
       },
       keyframes: {

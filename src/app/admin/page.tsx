@@ -17,7 +17,7 @@ export default async function AdminDashboardPage() {
   }
 
   return (
-    <section className="bg-[#060913] py-10 sm:py-12">
+    <section className="bg-canvas-soft pb-10 pt-28 sm:pb-12 sm:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <AdminDashboardClient adminUsername={session.sub} />
       </div>

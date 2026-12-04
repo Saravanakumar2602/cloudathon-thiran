@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   Loader2,
   RotateCcw,
+  Ticket,
 } from "lucide-react";
+import { EVENT_TICKETS_URL } from "@/data/event";
 import { useFieldArray, useForm } from "react-hook-form";
 import FormProgress from "@/components/register/FormProgress";
 import RegistrationReview from "@/components/register/RegistrationReview";
@@ -248,21 +250,21 @@ export default function TeamRegistrationWizard() {
     });
 
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#0b1120]/95 p-6 shadow-xl sm:p-10">
-        <div className="inline-flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+        <div className="inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-emerald-800">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Status: {confirmedRegistration.status}</span>
         </div>
 
         <div className="mt-5 flex items-start gap-3">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-300">
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
               Team Registered Successfully
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <p className="mt-2 text-sm leading-relaxed text-ink-body">
               Your team registration for Cloudathon 2027 has been recorded. Keep
               your official Registration ID safe for presentation submission and
               on-campus check-in.
@@ -270,67 +272,93 @@ export default function TeamRegistrationWizard() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-xl border border-sky-500/35 bg-sky-500/10 p-5">
-          <p className="font-mono text-xs uppercase tracking-[0.15em] text-sky-300">
+        <div className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-royal">
             Official Registration ID
           </p>
-          <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-white sm:text-3xl">
+          <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-ink sm:text-3xl">
             {confirmedRegistration.registrationId}
           </p>
-          <p className="mt-1 text-xs text-slate-300">
+          <p className="mt-1 text-xs text-ink-body">
             Registered at {formattedTime}
           </p>
         </div>
 
-        <div className="mt-6 grid gap-4 rounded-xl border border-slate-800 bg-[#060913]/85 p-5 text-sm sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-canvas-soft p-5 text-sm sm:grid-cols-2">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
               Team Name
             </p>
-            <p className="mt-1 font-semibold text-white">
+            <p className="mt-1 font-semibold text-ink">
               {confirmedRegistration.formData.teamInfo.teamName}
             </p>
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
               Team Size
             </p>
-            <p className="mt-1 font-mono text-sky-300">
+            <p className="mt-1 font-mono font-semibold text-royal">
               {confirmedRegistration.teamSize} Members (1 Leader +{" "}
               {confirmedRegistration.formData.members.length} Members)
             </p>
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
               Project Domain
             </p>
-            <p className="mt-1 text-slate-200">
+            <p className="mt-1 text-ink-body">
               {confirmedRegistration.formData.teamInfo.projectDomain}
             </p>
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
               Team Leader
             </p>
-            <p className="mt-1 text-slate-200">
+            <p className="mt-1 text-ink-body">
               {confirmedRegistration.formData.leader.fullName} (
               {confirmedRegistration.formData.leader.registerNumber})
             </p>
           </div>
           <div className="sm:col-span-2">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
               Project Title
             </p>
-            <p className="mt-1 text-slate-200">
+            <p className="mt-1 text-ink-body">
               {confirmedRegistration.formData.teamInfo.projectTitle}
             </p>
           </div>
         </div>
 
+        <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-rose-200 bg-rose-50/70 p-5 sm:flex-row sm:items-center">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-sm font-semibold text-crimson-dark">
+              <Ticket className="h-4 w-4 text-crimson" aria-hidden="true" />
+              <span>Individual Tickets Required for All Team Members</span>
+            </div>
+            <p className="text-xs leading-relaxed text-ink-body sm:text-sm">
+              Get tickets for each team member individually on Ticket9 (all{" "}
+              <strong className="text-ink">
+                {confirmedRegistration.teamSize} members
+              </strong>{" "}
+              — Team Leader and every registered member).
+            </p>
+          </div>
+
+          <a
+            href={EVENT_TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+          >
+            <Ticket className="h-4 w-4" aria-hidden="true" />
+            <span>Get Tickets</span>
+          </a>
+        </div>
+
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/guidelines"
-            className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400"
+            className="inline-flex items-center gap-2 rounded-lg bg-royal px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover"
           >
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             <span>View Official Guidelines</span>
@@ -338,7 +366,7 @@ export default function TeamRegistrationWizard() {
           <button
             type="button"
             onClick={handleResetForm}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-900"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-royal hover:bg-royal-soft hover:text-royal"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>Register Another Team</span>
@@ -359,7 +387,7 @@ export default function TeamRegistrationWizard() {
       <form
         onSubmit={handleSubmit(onValidSubmit)}
         noValidate
-        className="rounded-xl border border-slate-800/90 bg-[#0b1120]/95 p-6 shadow-xl sm:p-8"
+        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
       >
         {currentStep === 1 && (
           <TeamInformationForm
@@ -395,10 +423,10 @@ export default function TeamRegistrationWizard() {
             {submissionError && (
               <div
                 role="alert"
-                className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+                className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800"
               >
                 <AlertCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
                   aria-hidden="true"
                 />
                 <span>{submissionError}</span>
@@ -408,14 +436,14 @@ export default function TeamRegistrationWizard() {
         )}
 
         {/* Step Navigation Footer */}
-        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-800/80 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             {currentStep > 1 ? (
               <button
                 type="button"
                 onClick={handlePreviousStep}
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-slate-400 hover:bg-canvas-soft disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Previous</span>
@@ -423,7 +451,7 @@ export default function TeamRegistrationWizard() {
             ) : (
               <Link
                 href="/guidelines"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-800 px-4 py-2.5 text-xs font-medium text-slate-400 transition-colors hover:border-slate-700 hover:text-slate-200 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-canvas-soft px-4 py-2.5 text-xs font-medium text-ink-body transition-colors hover:border-slate-300 hover:text-ink sm:w-auto"
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Read Guidelines First</span>
@@ -436,7 +464,7 @@ export default function TeamRegistrationWizard() {
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-royal px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-royal sm:w-auto"
               >
                 <span>
                   {currentStep === 3 ? "Review Registration" : "Continue"}
@@ -447,7 +475,7 @@ export default function TeamRegistrationWizard() {
               <button
                 type="submit"
                 disabled={isSubmitting || Boolean(duplicateSummaryError)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-crimson px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
               >
                 {isSubmitting ? (
                   <>

@@ -6,34 +6,22 @@ interface BrandLogosProps {
 }
 
 /**
- * Displays replaceable institutional and event logo placeholders from /public/images.
+ * Displays the official transparent Thiran 2027 logo on a contrasting dark slate pill.
  */
 export default function BrandLogos({ compact = false }: BrandLogosProps) {
-  const { institution, event } = EVENT_BRANDING.logos;
-  const heightClass = compact ? "h-8 w-auto" : "h-10 w-auto";
+  const { event } = EVENT_BRANDING.logos;
+  const heightClass = compact ? "h-9 w-auto" : "h-12 w-auto";
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <div className="rounded-lg border border-slate-800/90 bg-slate-900/70 p-1.5">
-        <Image
-          src={institution.src}
-          alt={institution.alt}
-          width={institution.width}
-          height={institution.height}
-          unoptimized
-          className={heightClass}
-        />
-      </div>
-      <div className="rounded-lg border border-slate-800/90 bg-slate-900/70 p-1.5">
-        <Image
-          src={event.src}
-          alt={event.alt}
-          width={event.width}
-          height={event.height}
-          unoptimized
-          className={heightClass}
-        />
-      </div>
+    <div className="inline-flex items-center rounded-lg border border-glacier-teal/30 bg-glacier-ink px-3 py-1.5 shadow-sm">
+      <Image
+        src={event.src}
+        alt={event.alt}
+        width={event.width}
+        height={event.height}
+        unoptimized
+        className={heightClass}
+      />
     </div>
   );
 }

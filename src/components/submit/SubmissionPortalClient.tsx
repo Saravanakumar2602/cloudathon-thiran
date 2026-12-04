@@ -28,10 +28,10 @@ interface VerifiedTeamInfo {
 }
 
 const REVIEW_BADGE_STYLES: Record<PptReviewStatus, string> = {
-  Submitted: "border-sky-500/35 bg-sky-500/10 text-sky-300",
-  "Under Review": "border-amber-500/35 bg-amber-500/10 text-amber-300",
-  Accepted: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
-  Rejected: "border-rose-500/35 bg-rose-500/10 text-rose-300",
+  Submitted: "border-blue-200 bg-blue-50 text-blue-800",
+  "Under Review": "border-amber-200 bg-amber-50 text-amber-800",
+  Accepted: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  Rejected: "border-rose-200 bg-rose-50 text-rose-800",
 };
 
 function formatBytes(bytes: number): string {
@@ -352,27 +352,27 @@ export default function SubmissionPortalClient({
   return (
     <div className="space-y-8">
       {/* Submission Rules & Deadline Status Bar */}
-      <div className="grid gap-4 rounded-xl border border-slate-800 bg-[#0b1120]/90 p-5 sm:grid-cols-3">
+      <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-3">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
             Submission Deadline
           </p>
-          <p className="mt-1 text-sm font-semibold text-white">
+          <p className="mt-1 text-sm font-semibold text-ink">
             {rules.deadlineFormatted ?? "Not announced / closed"}
           </p>
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
             Portal Status
           </p>
           <p className="mt-1">
             {rules.isOpen ? (
-              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Open for Submissions
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded border border-rose-500/35 bg-rose-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-rose-300">
+              <span className="inline-flex items-center gap-1.5 rounded border border-rose-200 bg-rose-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-rose-800">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 Submissions Closed
               </span>
@@ -380,10 +380,10 @@ export default function SubmissionPortalClient({
           </p>
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
             Accepted Format &amp; Limit
           </p>
-          <p className="mt-1 text-sm text-slate-200">
+          <p className="mt-1 text-sm text-ink-body">
             .PPTX only • Max {rules.maxFileSizeMb} MB • Max 10 Slides
           </p>
         </div>
@@ -393,21 +393,21 @@ export default function SubmissionPortalClient({
         /* Step 1: Simplified Team Verification */
         <form
           onSubmit={handleVerifyTeam}
-          className="rounded-xl border border-slate-800 bg-[#0b1120]/95 p-6 shadow-xl sm:p-8"
+          className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
         >
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800/80 pb-5">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-royal">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-sky-400">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-crimson">
                   Step 1 — Verify Registered Team
                 </p>
-                <h2 className="mt-1 font-display text-xl font-bold text-white">
+                <h2 className="mt-1 font-display text-xl font-bold text-ink">
                   PPT Submission Portal
                 </h2>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-ink-body">
                   Enter the email address and register number provided during
                   team registration.
                 </p>
@@ -424,7 +424,7 @@ export default function SubmissionPortalClient({
                 }
               }}
               aria-expanded={showForgotTeamIdHelp}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-sky-300 transition-colors hover:border-sky-500/50 hover:bg-slate-900"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-canvas-soft px-3 py-1.5 text-xs font-medium text-royal transition-colors hover:border-royal hover:bg-royal-soft"
             >
               <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Forgot Team ID?</span>
@@ -434,12 +434,12 @@ export default function SubmissionPortalClient({
           {showForgotTeamIdHelp && (
             <div
               role="note"
-              className="mt-5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-xs leading-relaxed text-sky-100"
+              className="mt-5 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-xs leading-relaxed text-ink-body"
             >
-              <p className="font-semibold text-sky-200">
+              <p className="font-semibold text-royal">
                 No Team Registration ID needed
               </p>
-              <p className="mt-1 text-sky-100/90">
+              <p className="mt-1 text-ink-body">
                 You do not need your Team Registration ID to access submissions
                 or recover your team details. Simply verify below using the
                 registered Team Leader Email and Team Leader Register Number
@@ -452,9 +452,9 @@ export default function SubmissionPortalClient({
           {verifyError && (
             <div
               role="alert"
-              className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+              className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-800"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               <span>{verifyError}</span>
             </div>
           )}
@@ -463,7 +463,7 @@ export default function SubmissionPortalClient({
             <div className="space-y-1.5">
               <label
                 htmlFor="verify-leader-email"
-                className="block text-sm font-medium text-slate-200"
+                className="block text-sm font-medium text-ink"
               >
                 Team Leader Email
               </label>
@@ -475,14 +475,14 @@ export default function SubmissionPortalClient({
                 value={leaderEmail}
                 onChange={(e) => setLeaderEmail(e.target.value)}
                 placeholder="leader@college.edu"
-                className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="verify-leader-regno"
-                className="block text-sm font-medium text-slate-200"
+                className="block text-sm font-medium text-ink"
               >
                 Team Leader Register Number
               </label>
@@ -493,15 +493,15 @@ export default function SubmissionPortalClient({
                 value={leaderRegisterNumber}
                 onChange={(e) => setLeaderRegisterNumber(e.target.value)}
                 placeholder="e.g., 722823104001"
-                className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3.5 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
               />
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80 pt-5">
-            <p className="text-xs text-slate-400">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
+            <p className="text-xs text-ink-muted">
               Haven&apos;t registered your team yet?{" "}
-              <Link href="/register" className="text-sky-400 hover:underline">
+              <Link href="/register" className="font-semibold text-royal hover:underline">
                 Register here
               </Link>
               .
@@ -509,7 +509,7 @@ export default function SubmissionPortalClient({
             <button
               type="submit"
               disabled={verifying}
-              className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover disabled:opacity-60"
             >
               {verifying ? (
                 <>
@@ -526,25 +526,25 @@ export default function SubmissionPortalClient({
         /* Verified Team Workspace */
         <div className="space-y-6">
           {/* Verified Team Summary */}
-          <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800 bg-[#0b1120] p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-300">
+                <span className="rounded border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-800">
                   Verified Team
                 </span>
-                <span className="rounded border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-300">
+                <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-royal">
                   Team Registration ID: {team.teamId}
                 </span>
               </div>
-              <h2 className="mt-2 font-display text-xl font-bold text-white">
+              <h2 className="mt-2 font-display text-xl font-bold text-ink">
                 {team.teamName}
               </h2>
-              <p className="mt-1 text-sm text-slate-300">
-                Project: <strong className="text-white">{team.projectTitle}</strong>
+              <p className="mt-1 text-sm text-ink-body">
+                Project: <strong className="text-ink">{team.projectTitle}</strong>
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-ink-muted">
                 Submission Status:{" "}
-                <strong className="text-slate-200">
+                <strong className="text-ink">
                   {submission
                     ? `${submission.reviewStatus} (Version ${submission.version})`
                     : "Not submitted yet"}
@@ -555,7 +555,7 @@ export default function SubmissionPortalClient({
             <button
               type="button"
               onClick={handleSwitchTeam}
-              className="inline-flex items-center gap-2 self-start rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-900 sm:self-auto"
+              className="inline-flex items-center gap-2 self-start rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-slate-400 hover:bg-canvas-soft sm:self-auto"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Switch Team</span>
@@ -564,14 +564,14 @@ export default function SubmissionPortalClient({
 
           {/* Current Submission Metadata */}
           {submission && (
-            <div className="rounded-xl border border-slate-800 bg-[#0b1120] p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div className="flex items-center gap-2.5">
                   <FileCheck2
-                    className="h-5 w-5 text-sky-400"
+                    className="h-5 w-5 text-royal"
                     aria-hidden="true"
                   />
-                  <h3 className="font-display text-base font-semibold text-white">
+                  <h3 className="font-display text-base font-semibold text-ink">
                     Active Presentation Submission (Version {submission.version})
                   </h3>
                 </div>
@@ -587,34 +587,34 @@ export default function SubmissionPortalClient({
 
               <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                     Submission ID
                   </dt>
-                  <dd className="mt-1 font-mono text-sky-300">
+                  <dd className="mt-1 font-mono font-semibold text-royal">
                     {submission.submissionId}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                     Uploaded Filename
                   </dt>
-                  <dd className="mt-1 break-all font-medium text-white">
+                  <dd className="mt-1 break-all font-medium text-ink">
                     {submission.originalFilename}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                     File Size
                   </dt>
-                  <dd className="mt-1 font-mono text-slate-200">
+                  <dd className="mt-1 font-mono text-ink-body">
                     {formatBytes(submission.fileSizeBytes)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                     Last Updated
                   </dt>
-                  <dd className="mt-1 text-xs text-slate-200">
+                  <dd className="mt-1 text-xs text-ink-body">
                     {formatInTimezone(submission.lastUpdated, rules.timezone)}
                   </dd>
                 </div>
@@ -625,28 +625,28 @@ export default function SubmissionPortalClient({
           {uploadSuccessMessage && (
             <div
               role="status"
-              className="flex items-start gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200"
+              className="flex items-start gap-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
               <span>{uploadSuccessMessage}</span>
             </div>
           )}
 
           {/* Upload Area */}
-          <div className="rounded-xl border border-slate-800 bg-[#0b1120]/95 p-6 sm:p-8">
-            <h3 className="font-display text-lg font-semibold text-white">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h3 className="font-display text-lg font-semibold text-ink">
               {submission
                 ? "Replace Presentation (.pptx)"
                 : "Upload Final Presentation (.pptx)"}
             </h3>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-ink-body">
               Prepare your deck using the official Cloudathon 2027 PPT template
               (maximum 10 slides). Files are stored privately and accessible only
               to the evaluation committee.
             </p>
 
             {!canUpload ? (
-              <div className="mt-5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-4 text-sm text-amber-200">
+              <div className="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
                 {!rules.isOpen
                   ? "The PPT submission deadline has passed. New uploads are disabled."
                   : "Resubmission is disabled once a presentation has been submitted."}
@@ -656,9 +656,9 @@ export default function SubmissionPortalClient({
                 {fileError && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+                    className="flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-800"
                   >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
                     <span>{fileError}</span>
                   </div>
                 )}
@@ -676,18 +676,18 @@ export default function SubmissionPortalClient({
                   }}
                   className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
                     dragActive
-                      ? "border-sky-400 bg-sky-500/10"
-                      : "border-slate-700 bg-[#060913]/80 hover:border-slate-600"
+                      ? "border-royal bg-royal-soft"
+                      : "border-slate-300 bg-canvas-soft hover:border-slate-400"
                   }`}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-royal">
                     <UploadCloud className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <p className="mt-4 text-sm font-medium text-white">
-                    Drag and drop your <code className="text-sky-300">.pptx</code>{" "}
+                  <p className="mt-4 text-sm font-medium text-ink">
+                    Drag and drop your <code className="font-semibold text-royal">.pptx</code>{" "}
                     file here
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-ink-muted">
                     Maximum size: {rules.maxFileSizeMb} MB • Only .pptx accepted
                   </p>
 
@@ -706,23 +706,23 @@ export default function SubmissionPortalClient({
                     type="button"
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="mt-4 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-sky-400/60 hover:text-white disabled:opacity-50"
+                    className="mt-4 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-colors hover:border-royal hover:text-royal disabled:opacity-50"
                   >
                     Browse Files
                   </button>
                 </div>
 
                 {selectedFile && (
-                  <div className="space-y-4 rounded-xl border border-slate-800 bg-[#060913] p-5">
+                  <div className="space-y-4 rounded-xl border border-slate-200 bg-canvas-soft p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="font-mono text-xs uppercase tracking-wider text-sky-400">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-royal">
                           Selected File Ready for Upload
                         </p>
-                        <p className="mt-1 text-sm font-semibold text-white">
+                        <p className="mt-1 text-sm font-semibold text-ink">
                           {selectedFile.name}
                         </p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-ink-muted">
                           Size: {formatBytes(selectedFile.size)}
                         </p>
                       </div>
@@ -734,19 +734,19 @@ export default function SubmissionPortalClient({
                           setSelectedHeaderHex(null);
                           setConfirmReady(false);
                         }}
-                        className="text-xs text-slate-400 hover:text-rose-300 disabled:opacity-50"
+                        className="text-xs font-medium text-ink-muted hover:text-rose-700 disabled:opacity-50"
                       >
                         Remove
                       </button>
                     </div>
 
-                    <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-300">
+                    <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-ink-body">
                       <input
                         type="checkbox"
                         checked={confirmReady}
                         disabled={uploading}
                         onChange={(e) => setConfirmReady(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 text-sky-500"
+                        className="mt-0.5 h-4 w-4 rounded border-slate-300 bg-white text-royal"
                       />
                       <span>
                         {submission
@@ -757,13 +757,13 @@ export default function SubmissionPortalClient({
 
                     {uploading && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs text-slate-300">
+                        <div className="flex items-center justify-between text-xs text-ink-body">
                           <span>{uploadStage ?? "Uploading..."}</span>
                           <span className="font-mono">{uploadProgress}%</span>
                         </div>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-sky-500 to-violet-500 transition-all duration-200"
+                            className="h-full rounded-full bg-gradient-to-r from-royal to-crimson transition-all duration-200"
                             style={{ width: `${uploadProgress}%` }}
                           />
                         </div>
@@ -775,7 +775,7 @@ export default function SubmissionPortalClient({
                         type="button"
                         disabled={!confirmReady || uploading}
                         onClick={handleConfirmUpload}
-                        className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-lg bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-bright disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {uploading ? (
                           <>
@@ -793,13 +793,13 @@ export default function SubmissionPortalClient({
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 text-xs text-slate-400">
-                  <BookOpen className="h-3.5 w-3.5 text-sky-400" />
+                <div className="flex items-center gap-2 text-xs text-ink-muted">
+                  <BookOpen className="h-3.5 w-3.5 text-royal" />
                   <span>
                     Need the official deck format?{" "}
                     <Link
                       href="/guidelines#official-presentation-template"
-                      className="text-sky-400 hover:underline"
+                      className="font-medium text-royal hover:underline"
                     >
                       Download Official PPT Template
                     </Link>
