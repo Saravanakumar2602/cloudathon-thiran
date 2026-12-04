@@ -9,9 +9,10 @@ import {
   Layers,
   Lock,
   Server,
+  Ticket,
 } from "lucide-react";
 import BrandLogos from "@/components/BrandLogos";
-import { EVENT_BRANDING } from "@/data/event";
+import { EVENT_BRANDING, EVENT_TICKETS_URL } from "@/data/event";
 import type { PptTemplateStatus } from "@/lib/resources";
 
 const CLOUD_NODES = [
@@ -125,6 +126,15 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
                 <span>Register Your Team</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <a
+                href={EVENT_TICKETS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-200 transition-colors hover:border-emerald-400 hover:bg-emerald-500/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <Ticket className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                <span>Get Tickets</span>
+              </a>
             </div>
 
             {/* Above-the-fold Official PPT Template Quick Download */}

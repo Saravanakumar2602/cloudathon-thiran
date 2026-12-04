@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { EVENT_BRANDING, NAV_LINKS } from "@/data/event";
+import { Menu, Ticket, X } from "lucide-react";
+import { EVENT_BRANDING, EVENT_TICKETS_URL, NAV_LINKS } from "@/data/event";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -96,6 +96,16 @@ export default function Navbar() {
               </Link>
             );
           })}
+
+          <a
+            href={EVENT_TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            <Ticket className="h-4 w-4" aria-hidden="true" />
+            <span>Get Tickets</span>
+          </a>
         </nav>
 
         {/* Mobile menu toggle */}
@@ -156,6 +166,18 @@ export default function Navbar() {
                 </li>
               );
             })}
+            <li className="pt-1">
+              <a
+                href={EVENT_TICKETS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/25 hover:text-white"
+              >
+                <Ticket className="h-4 w-4" aria-hidden="true" />
+                <span>Get Tickets</span>
+              </a>
+            </li>
           </ul>
         </nav>
       )}

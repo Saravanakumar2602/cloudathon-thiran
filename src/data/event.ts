@@ -86,6 +86,8 @@ export const EVENT_BRANDING = {
   },
 } as const;
 
+export const EVENT_TICKETS_URL = "https://www.theticket9.com/event/thiran-2027";
+
 export const NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "Guidelines", href: "/guidelines" },

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandLogos from "@/components/BrandLogos";
-import { EVENT_BRANDING, NAV_LINKS } from "@/data/event";
+import { EVENT_BRANDING, EVENT_TICKETS_URL, NAV_LINKS } from "@/data/event";
 
 export default function Footer() {
   return (
@@ -46,6 +46,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={EVENT_TICKETS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-emerald-300 transition-colors hover:text-emerald-200"
+                >
+                  Get Tickets
+                </a>
+              </li>
             </ul>
           </div>
 

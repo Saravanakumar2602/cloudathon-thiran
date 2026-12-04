@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   Loader2,
   RotateCcw,
+  Ticket,
 } from "lucide-react";
+import { EVENT_TICKETS_URL } from "@/data/event";
 import { useFieldArray, useForm } from "react-hook-form";
 import FormProgress from "@/components/register/FormProgress";
 import RegistrationReview from "@/components/register/RegistrationReview";
@@ -325,6 +327,32 @@ export default function TeamRegistrationWizard() {
               {confirmedRegistration.formData.teamInfo.projectTitle}
             </p>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-5 sm:flex-row sm:items-center">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-sm font-semibold text-emerald-200">
+              <Ticket className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+              <span>Individual Tickets Required for All Team Members</span>
+            </div>
+            <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+              Get tickets for each team member individually on Ticket9 (all{" "}
+              <strong className="text-white">
+                {confirmedRegistration.teamSize} members
+              </strong>{" "}
+              — Team Leader and every registered member).
+            </p>
+          </div>
+
+          <a
+            href={EVENT_TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          >
+            <Ticket className="h-4 w-4" aria-hidden="true" />
+            <span>Get Tickets</span>
+          </a>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
