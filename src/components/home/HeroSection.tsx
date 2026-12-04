@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -70,27 +71,34 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Event Identity & Primary Actions */}
           <div className="animate-fade-up space-y-6 lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-glacier-sky/30 bg-[#0b2a33]/65 px-4 py-1.5 text-xs shadow-sm backdrop-blur-sm">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-glacier-sky/30 bg-[#0b2a33]/65 px-3.5 py-1.5 text-xs shadow-sm backdrop-blur-sm">
               <span className="font-mono font-semibold uppercase tracking-[0.14em] text-glacier-sky">
-                {EVENT_BRANDING.parentEvent}
-              </span>
-              <span className="text-glacier-ice/40" aria-hidden="true">
-                •
-              </span>
-              <span className="font-semibold text-white">
-                {EVENT_BRANDING.parentTagline}
-              </span>
-              <span className="text-glacier-ice/40" aria-hidden="true">
-                •
-              </span>
-              <span className="text-glacier-ice/90">
                 {EVENT_BRANDING.department}
+              </span>
+              <span className="text-glacier-ice/40" aria-hidden="true">
+                •
+              </span>
+              <span className="font-medium text-white">
+                {EVENT_BRANDING.institution}
               </span>
             </div>
 
             <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-                {EVENT_BRANDING.fullTitle}
+              <div className="mb-4">
+                <Image
+                  src={EVENT_BRANDING.logos.event.src}
+                  alt={EVENT_BRANDING.logos.event.alt}
+                  width={EVENT_BRANDING.logos.event.width}
+                  height={EVENT_BRANDING.logos.event.height}
+                  priority
+                  unoptimized
+                  className="h-20 w-auto sm:h-24 lg:h-28 [filter:drop-shadow(0_4px_12px_rgba(11,42,51,0.45))]"
+                />
+              </div>
+
+              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                <span className="sr-only">{EVENT_BRANDING.parentEvent} – </span>
+                CLOUDATHON <span className="text-glacier-sky">2027</span>
               </h1>
               <p className="mt-4 font-display text-lg font-medium leading-snug text-glacier-sky sm:text-xl">
                 {EVENT_BRANDING.tagline}
