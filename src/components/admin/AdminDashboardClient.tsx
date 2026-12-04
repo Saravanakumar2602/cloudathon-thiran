@@ -13,6 +13,7 @@ import {
   Search,
 } from "lucide-react";
 import AdminKpiCards from "@/components/admin/AdminKpiCards";
+import AdminSubmissionsPanel from "@/components/admin/AdminSubmissionsPanel";
 import StatusBadge from "@/components/admin/StatusBadge";
 import TeamDetailModal from "@/components/admin/TeamDetailModal";
 import { PROJECT_DOMAINS } from "@/data/event";
@@ -75,6 +76,9 @@ export default function AdminDashboardClient({
   const [statusFilter, setStatusFilter] = useState("all");
   const [domainFilter, setDomainFilter] = useState("all");
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"registrations" | "submissions">(
+    "registrations"
+  );
 
   const fetchRegistrations = useCallback(async () => {
     setLoading(true);
@@ -209,27 +213,31 @@ export default function AdminDashboardClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={fetchRegistrations}
-            disabled={loading}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 disabled:opacity-60"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
-              aria-hidden="true"
-            />
-            <span>Refresh</span>
-          </button>
+          {activeTab === "registrations" && (
+            <>
+              <button
+                type="button"
+                onClick={fetchRegistrations}
+                disabled={loading}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>Refresh</span>
+              </button>
 
-          <a
-            href={buildExportUrl()}
-            download="cloudathon-2027-registrations.csv"
-            className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20"
-          >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Export CSV</span>
-          </a>
+              <a
+                href={buildExportUrl()}
+                download="cloudathon-2027-registrations.csv"
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Export CSV</span>
+              </a>
+            </>
+          )}
 
           <button
             type="button"
@@ -242,6 +250,45 @@ export default function AdminDashboardClient({
           </button>
         </div>
       </div>
+
+      {/* Section Tabs */}
+      <div
+        role="tablist"
+        aria-label="Admin dashboard sections"
+        className="flex flex-wrap gap-2 border-b border-slate-800/80 pb-3"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "registrations"}
+          onClick={() => setActiveTab("registrations")}
+          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            activeTab === "registrations"
+              ? "bg-sky-500 text-slate-950"
+              : "border border-slate-800 bg-[#0b1120] text-slate-300 hover:border-slate-700 hover:text-white"
+          }`}
+        >
+          Team Registrations
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "submissions"}
+          onClick={() => setActiveTab("submissions")}
+          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            activeTab === "submissions"
+              ? "bg-sky-500 text-slate-950"
+              : "border border-slate-800 bg-[#0b1120] text-slate-300 hover:border-slate-700 hover:text-white"
+          }`}
+        >
+          PPT Submissions
+        </button>
+      </div>
+
+      {activeTab === "submissions" ? (
+        <AdminSubmissionsPanel />
+      ) : (
+        <>
 
       {/* KPI Summary Cards */}
       <AdminKpiCards kpis={kpis} />
@@ -418,6 +465,8 @@ export default function AdminDashboardClient({
           onClose={() => setSelectedTeamId(null)}
           onStatusUpdated={handleStatusUpdated}
         />
+      )}
+        </>
       )}
     </div>
   );

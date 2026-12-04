@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 
 export interface CsrfValidationResult {
   ok: boolean;
+  origin?: string;
   reason?: string;
 }
 
@@ -72,5 +73,5 @@ export function validateSameOriginRequest(
     };
   }
 
-  return { ok: true };
+  return { ok: true, origin: requestOrigin };
 }

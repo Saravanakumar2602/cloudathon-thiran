@@ -96,7 +96,10 @@ let cachedClient: CachedSheetsClient | null = null;
 /**
  * Initializes and reuses the authenticated Google Sheets v4 client.
  */
-function getSheetsClient(): { sheets: sheets_v4.Sheets; spreadsheetId: string } {
+export function getSheetsClient(): {
+  sheets: sheets_v4.Sheets;
+  spreadsheetId: string;
+} {
   const config = getGoogleSheetsConfig();
   const cacheKey = `${config.serviceAccountEmail}:${config.spreadsheetId}`;
 

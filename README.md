@@ -66,7 +66,11 @@ Official Phase 1 frontend portal for **THIRAN 2027 – CLOUDATHON**, organized b
 - `src/app/page.tsx` — Home page (`/`)
 - `src/app/guidelines/page.tsx` — Official Guidelines page (`/guidelines`)
 - `src/app/register/page.tsx` — Multi-step Team Registration page (`/register`) connected to `POST /api/registrations`
-- `src/app/submit/page.tsx` — PPT Submission placeholder route (`/submit`)
+- `src/app/submit/page.tsx` — Team-verified PPT Submission portal (`/submit`) with direct browser Google Drive OAuth2 resumable upload and `.pptx` binary validation
+- `src/lib/storage/` — Storage provider abstraction (`provider.ts`) and Google Drive OAuth2 implementation (`google-drive.ts`)
+- `src/lib/google/submissions.ts` — Google Sheets `Submissions` and `SubmissionHistory` tracking with rollback protection
+- `src/lib/auth/submission-session.ts` — Signed `HttpOnly` cookie session for verified teams
+- `src/lib/submissions/` — Configurable deadline/size rules (`config.ts`) and `.pptx` OOXML binary signature validator (`pptx-validator.ts`)
 
 ## Replacing Official Logos & PPT Template
 
