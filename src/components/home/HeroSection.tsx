@@ -67,63 +67,65 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
         className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-glacier-sky/15 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Left Column: Event Identity & Primary Actions */}
-          <div className="animate-fade-up space-y-6 lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-glacier-sky/30 bg-[#0b2a33]/65 px-3.5 py-1.5 text-xs shadow-sm backdrop-blur-sm">
-              <span className="font-mono font-semibold uppercase tracking-[0.14em] text-glacier-sky">
-                {EVENT_BRANDING.department}
-              </span>
-              <span className="text-glacier-ice/40" aria-hidden="true">
-                •
-              </span>
-              <span className="font-medium text-white">
-                {EVENT_BRANDING.institution}
-              </span>
-            </div>
-
-            <div>
-              <div className="mb-4">
-                <Image
-                  src={EVENT_BRANDING.logos.event.src}
-                  alt={EVENT_BRANDING.logos.event.alt}
-                  width={EVENT_BRANDING.logos.event.width}
-                  height={EVENT_BRANDING.logos.event.height}
-                  priority
-                  unoptimized
-                  className="h-20 w-auto sm:h-24 lg:h-28 [filter:drop-shadow(0_4px_12px_rgba(11,42,51,0.45))]"
-                />
-              </div>
-
-              <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                <span className="sr-only">{EVENT_BRANDING.parentEvent} – </span>
-                CLOUDATHON <span className="text-glacier-sky">2027</span>
-              </h1>
-              <p className="mt-4 font-display text-lg font-medium leading-snug text-glacier-sky sm:text-xl">
-                {EVENT_BRANDING.tagline}
-              </p>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-glacier-ice/85 sm:text-base">
-                Hosted by{" "}
-                <span className="font-semibold text-white">
+          <div className="animate-fade-up flex flex-col justify-between space-y-6 lg:col-span-7">
+            <div className="space-y-5">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-glacier-sky/30 bg-[#0b2a33]/65 px-3.5 py-1.5 text-xs shadow-sm backdrop-blur-sm">
+                <span className="font-mono font-semibold uppercase tracking-[0.14em] text-glacier-sky">
+                  {EVENT_BRANDING.department}
+                </span>
+                <span className="text-glacier-ice/40" aria-hidden="true">
+                  •
+                </span>
+                <span className="font-medium text-white">
                   {EVENT_BRANDING.institution}
                 </span>
-                , {EVENT_BRANDING.location}. Build and demonstrate a working
-                cloud prototype aligned with the UN Sustainable Development Goals.
-              </p>
+              </div>
+
+              <div>
+                <div className="mb-3">
+                  <Image
+                    src={EVENT_BRANDING.logos.event.src}
+                    alt={EVENT_BRANDING.logos.event.alt}
+                    width={EVENT_BRANDING.logos.event.width}
+                    height={EVENT_BRANDING.logos.event.height}
+                    priority
+                    unoptimized
+                    className="h-16 w-auto sm:h-20 [filter:drop-shadow(0_4px_12px_rgba(11,42,51,0.45))]"
+                  />
+                </div>
+
+                <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                  <span className="sr-only">{EVENT_BRANDING.parentEvent} – </span>
+                  CLOUDATHON <span className="text-glacier-sky">2027</span>
+                </h1>
+                <p className="mt-3 font-display text-lg font-medium leading-snug text-glacier-sky sm:text-xl">
+                  {EVENT_BRANDING.tagline}
+                </p>
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-glacier-ice/85 sm:text-base">
+                  Hosted at{" "}
+                  <span className="font-semibold text-white">
+                    {EVENT_BRANDING.institution}
+                  </span>
+                  , {EVENT_BRANDING.location}. Build and demonstrate a working
+                  cloud prototype aligned with the UN Sustainable Development Goals.
+                </p>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-lg bg-glacier-sky px-5 py-3 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
                 <span>Register Your Team</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/guidelines"
-                className="inline-flex items-center gap-2 rounded-lg border border-glacier-ice/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>Explore Guidelines</span>
@@ -132,7 +134,7 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
                 href={EVENT_TICKETS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-crimson px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 <span>Get Tickets</span>
@@ -141,8 +143,8 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
           </div>
 
           {/* Right Column: Structured Event Snapshot & Official PPT Template */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-glacier-ice/25 bg-white/95 p-5 text-ink shadow-xl backdrop-blur-md sm:p-6">
+          <div className="flex lg:col-span-5">
+            <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-glacier-ice/25 bg-white/95 p-5 text-ink shadow-xl backdrop-blur-md sm:p-6">
               <div className="flex items-center justify-between border-b border-glacier-mist/70 pb-3.5">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-crimson">
                   Event Snapshot
