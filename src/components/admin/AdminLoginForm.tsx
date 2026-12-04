@@ -44,10 +44,10 @@ export default function AdminLoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="space-y-5 rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm sm:p-7"
     >
-      <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-royal">
+      <div className="flex items-center gap-3.5 border-b border-glacier-mist/70 pb-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-royal/25 bg-royal-soft text-royal">
           <Lock className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -63,10 +63,10 @@ export default function AdminLoginForm() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800"
+          className="flex items-start gap-2.5 rounded-xl border border-crimson/30 bg-crimson-soft px-3.5 py-2.5 text-xs text-crimson-dark"
         >
           <AlertCircle
-            className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
+            className="mt-0.5 h-4 w-4 shrink-0 text-crimson"
             aria-hidden="true"
           />
           <span>{error}</span>
@@ -89,7 +89,7 @@ export default function AdminLoginForm() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Enter admin username"
-          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
+          className="w-full rounded-lg border border-glacier-mist bg-white px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted/60 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
         />
       </div>
 
@@ -109,7 +109,7 @@ export default function AdminLoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter admin password"
-          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
+          className="w-full rounded-lg border border-glacier-mist bg-white px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted/60 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
         />
       </div>
 

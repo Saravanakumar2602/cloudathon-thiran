@@ -1,0 +1,615 @@
+- generic [active] [ref=f23e1]:
+  - banner [ref=f23e2]:
+    - generic [ref=f23e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f23e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=f23e5]
+        - generic [ref=f23e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=f23e8]:
+        - link "Home" [ref=f23e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f23e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f23e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f23e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=f23e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=f23e18]:
+    - generic [ref=f23e19]:
+      - generic [ref=f23e22]:
+        - generic [ref=f23e23]:
+          - generic [ref=f23e24]: THIRAN 2027 – CLOUDATHON
+          - generic [aria-hidden] [ref=f23e25]: •
+          - generic [ref=f23e26]: Official Rulebook
+        - heading "Hackathon Guidelines & Technical Specifications" [level=1] [ref=f23e27]
+        - paragraph [ref=f23e28]: Official participation framework, cloud engineering standards, deliverables, rules, and evaluation rubric for CLOUDATHON 2027 at Sri Eshwar College of Engineering (Department of IT & CSBS).
+        - generic [ref=f23e29]:
+          - generic [ref=f23e30]: 4–6 Members per Team
+          - generic [ref=f23e36]: AWS • Azure • GCP • OCI
+          - generic [ref=f23e39]: 100-Mark Rubric
+      - generic [ref=f23e45]:
+        - complementary [ref=f23e46]:
+          - navigation "Guidelines table of contents" [ref=f23e47]:
+            - paragraph [ref=f23e48]: Contents
+            - list [ref=f23e49]:
+              - listitem [ref=f23e50]:
+                - link "PPT Official Presentation Template" [ref=f23e51] [cursor=pointer]:
+                  - /url: "#official-presentation-template"
+                  - generic [ref=f23e52]: PPT
+                  - generic [ref=f23e53]: Official Presentation Template
+              - listitem [ref=f23e54]:
+                - link "01 Event Overview" [ref=f23e55] [cursor=pointer]:
+                  - /url: "#event-overview"
+                  - generic [ref=f23e56]: "01"
+                  - generic [ref=f23e57]: Event Overview
+              - listitem [ref=f23e58]:
+                - link "02 Eligibility and Team Formation" [ref=f23e59] [cursor=pointer]:
+                  - /url: "#eligibility"
+                  - generic [ref=f23e60]: "02"
+                  - generic [ref=f23e61]: Eligibility and Team Formation
+              - listitem [ref=f23e62]:
+                - link "03 Project Domains" [ref=f23e63] [cursor=pointer]:
+                  - /url: "#project-domains"
+                  - generic [ref=f23e64]: "03"
+                  - generic [ref=f23e65]: Project Domains
+              - listitem [ref=f23e66]:
+                - link "04 General Participation Guidelines" [ref=f23e67] [cursor=pointer]:
+                  - /url: "#general-participation"
+                  - generic [ref=f23e68]: "04"
+                  - generic [ref=f23e69]: General Participation Guidelines
+              - listitem [ref=f23e70]:
+                - link "05 Technical Guidelines" [ref=f23e71] [cursor=pointer]:
+                  - /url: "#technical-guidelines"
+                  - generic [ref=f23e72]: "05"
+                  - generic [ref=f23e73]: Technical Guidelines
+              - listitem [ref=f23e74]:
+                - link "06 Submission Requirements" [ref=f23e75] [cursor=pointer]:
+                  - /url: "#submission-requirements"
+                  - generic [ref=f23e76]: "06"
+                  - generic [ref=f23e77]: Submission Requirements
+              - listitem [ref=f23e78]:
+                - link "07 Event Rules and Regulations" [ref=f23e79] [cursor=pointer]:
+                  - /url: "#event-rules"
+                  - generic [ref=f23e80]: "07"
+                  - generic [ref=f23e81]: Event Rules and Regulations
+              - listitem [ref=f23e82]:
+                - link "08 Evaluation Stages" [ref=f23e83] [cursor=pointer]:
+                  - /url: "#evaluation-stages"
+                  - generic [ref=f23e84]: "08"
+                  - generic [ref=f23e85]: Evaluation Stages
+              - listitem [ref=f23e86]:
+                - link "09 Evaluation Criteria" [ref=f23e87] [cursor=pointer]:
+                  - /url: "#evaluation-criteria"
+                  - generic [ref=f23e88]: "09"
+                  - generic [ref=f23e89]: Evaluation Criteria
+              - listitem [ref=f23e90]:
+                - link "10 Awards and Recognition" [ref=f23e91] [cursor=pointer]:
+                  - /url: "#awards-recognition"
+                  - generic [ref=f23e92]: "10"
+                  - generic [ref=f23e93]: Awards and Recognition
+              - listitem [ref=f23e94]:
+                - link "11 Important Instructions" [ref=f23e95] [cursor=pointer]:
+                  - /url: "#important-instructions"
+                  - generic [ref=f23e96]: "11"
+                  - generic [ref=f23e97]: Important Instructions
+        - generic [ref=f23e98]:
+          - generic [ref=f23e99]:
+            - generic [ref=f23e100]:
+              - paragraph [ref=f23e101]: Official Resource
+              - heading "Official Presentation Template" [level=2] [ref=f23e102]
+              - paragraph [ref=f23e103]: Official Cloudathon 2027 slide deck template (maximum 10 slides).
+            - generic [ref=f23e105]:
+              - generic [ref=f23e106]:
+                - generic [ref=f23e112]:
+                  - generic [ref=f23e113]:
+                    - generic [ref=f23e114]: .PPTX Template
+                    - generic [ref=f23e115]: Direct Download • No Login Required
+                  - heading "Cloudathon 2027 Official Presentation Deck" [level=3] [ref=f23e116]
+                - paragraph [ref=f23e117]: All participating teams are requested to prepare their presentations using the official Cloudathon 2027 PPT template.
+                - list [ref=f23e118]:
+                  - listitem [ref=f23e119]:
+                    - generic [ref=f23e123]:
+                      - text: Final presentation must contain a
+                      - strong [ref=f23e124]: maximum of 10 slides
+                      - text: ", as specified in the official guidelines."
+                  - listitem [ref=f23e125]:
+                    - generic [ref=f23e129]:
+                      - text: Once your deck is ready, submit it through the
+                      - link "Submit PPT" [ref=f23e130] [cursor=pointer]:
+                        - /url: /submit
+                      - text: portal.
+              - generic [ref=f23e131]:
+                - link "Download PPT Template" [ref=f23e132] [cursor=pointer]:
+                  - /url: /ppt/Cloudathon_2027_Presentation_Template.pptx
+                - paragraph [ref=f23e137]: cloudathon-2027-ppt-template.pptx • 58 KB
+          - generic [ref=f23e138]:
+            - generic [ref=f23e139]:
+              - paragraph [ref=f23e140]: Section 01
+              - heading "Event Overview" [level=2] [ref=f23e141]
+              - paragraph [ref=f23e142]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+            - generic [ref=f23e143]:
+              - paragraph [ref=f23e144]:
+                - strong [ref=f23e145]: THIRAN 2027 – CLOUDATHON
+                - text: is an official on-campus cloud innovation hackathon organized by the
+                - strong [ref=f23e146]: Department of IT & CSBS
+                - text: at
+                - strong [ref=f23e147]: Sri Eshwar College of Engineering
+                - text: ", Coimbatore, Tamil Nadu, India."
+              - paragraph [ref=f23e148]:
+                - text: During the
+                - strong [ref=f23e149]: 8-hour on-campus hackathon
+                - text: ", student teams conceptualize, engineer, deploy, and demonstrate scalable cloud-based working prototypes addressing real-world problem statements aligned with the"
+                - strong [ref=f23e150]: 17 United Nations Sustainable Development Goals (UN SDGs)
+                - text: .
+              - generic [ref=f23e151]:
+                - generic [ref=f23e152]:
+                  - paragraph [ref=f23e153]: Core Mandate
+                  - paragraph [ref=f23e154]: Working cloud-deployed MVP utilizing AWS, Microsoft Azure, GCP, or OCI with clear architecture and live demo.
+                - generic [ref=f23e155]:
+                  - paragraph [ref=f23e156]: Branding Hierarchy
+                  - paragraph [ref=f23e157]: THIRAN 2027 → CLOUDATHON 2027 → Sri Eshwar College of Engineering
+          - generic [ref=f23e158]:
+            - generic [ref=f23e159]:
+              - paragraph [ref=f23e160]: Section 02
+              - heading "Eligibility and Team Formation" [level=2] [ref=f23e161]
+              - paragraph [ref=f23e162]: Official requirements governing student participation and team composition.
+            - list [ref=f23e164]:
+              - listitem [ref=f23e165]:
+                - generic [ref=f23e166]: "1"
+                - generic [ref=f23e167]: Open to Engineering students.
+              - listitem [ref=f23e168]:
+                - generic [ref=f23e169]: "2"
+                - generic [ref=f23e170]: Each team must have 4–6 members.
+              - listitem [ref=f23e171]:
+                - generic [ref=f23e172]: "3"
+                - generic [ref=f23e173]: Every team must nominate one Team Leader.
+              - listitem [ref=f23e174]:
+                - generic [ref=f23e175]: "4"
+                - generic [ref=f23e176]: Each team must register with a unique project title and problem statement.
+              - listitem [ref=f23e177]:
+                - generic [ref=f23e178]: "5"
+                - generic [ref=f23e179]: A student can participate in only one team.
+              - listitem [ref=f23e180]:
+                - generic [ref=f23e181]: "6"
+                - generic [ref=f23e182]: Interdisciplinary participation is encouraged.
+          - generic [ref=f23e183]:
+            - generic [ref=f23e184]:
+              - paragraph [ref=f23e185]: Section 03
+              - heading "Project Domains" [level=2] [ref=f23e186]
+              - paragraph [ref=f23e187]: All 12 official technology and application domains eligible for Cloudathon 2027.
+            - generic [ref=f23e188]:
+              - generic [ref=f23e189]:
+                - heading "All 12 Official Project Domains" [level=3] [ref=f23e190]
+                - paragraph [ref=f23e191]: Choose one primary domain or combine tracks
+              - generic [ref=f23e193]:
+                - generic [ref=f23e206]:
+                  - paragraph [ref=f23e207]: D01
+                  - heading "Artificial Intelligence and Machine Learning" [level=4] [ref=f23e208]
+                  - paragraph [ref=f23e209]: Predictive modeling, computer vision, NLP, and scalable ML inference pipelines hosted on cloud infrastructure.
+                - generic [ref=f23e214]:
+                  - paragraph [ref=f23e215]: D02
+                  - heading "Cloud Computing and Serverless Applications" [level=4] [ref=f23e216]
+                  - paragraph [ref=f23e217]: Event-driven architectures, managed microservices, container orchestration, and resilient cloud-native systems.
+                - generic [ref=f23e223]:
+                  - paragraph [ref=f23e224]: D03
+                  - heading "Internet of Things and Smart Systems" [level=4] [ref=f23e225]
+                  - paragraph [ref=f23e226]: Connected sensor telemetry, edge-to-cloud ingestion, and real-time device monitoring or simulation.
+                - generic [ref=f23e231]:
+                  - paragraph [ref=f23e232]: D04
+                  - heading "Cybersecurity and Digital Forensics" [level=4] [ref=f23e233]
+                  - paragraph [ref=f23e234]: Threat detection, zero-trust access architectures, vulnerability assessment, and incident investigation tooling.
+                - generic [ref=f23e241]:
+                  - paragraph [ref=f23e242]: D05
+                  - heading "Big Data Analytics and Business Intelligence" [level=4] [ref=f23e243]
+                  - paragraph [ref=f23e244]: High-volume data processing, interactive analytical dashboards, and actionable decision-support pipelines.
+                - generic [ref=f23e250]:
+                  - paragraph [ref=f23e251]: D06
+                  - heading "Smart Healthcare and Medical Technology" [level=4] [ref=f23e252]
+                  - paragraph [ref=f23e253]: Clinical workflow support, diagnostic assistance, remote patient monitoring, and accessible health platforms.
+                - generic [ref=f23e260]:
+                  - paragraph [ref=f23e261]: D07
+                  - heading "Smart Agriculture and Environmental Sustainability" [level=4] [ref=f23e262]
+                  - paragraph [ref=f23e263]: Precision farming, resource conservation, climate monitoring, and ecological sustainability solutions.
+                - generic [ref=f23e270]:
+                  - paragraph [ref=f23e271]: D08
+                  - heading "Smart Cities and Transportation" [level=4] [ref=f23e272]
+                  - paragraph [ref=f23e273]: Urban mobility optimization, civic infrastructure monitoring, traffic intelligence, and public service platforms.
+                - generic [ref=f23e278]:
+                  - paragraph [ref=f23e279]: D09
+                  - heading "Industry 4.0 and Industrial Automation" [level=4] [ref=f23e280]
+                  - paragraph [ref=f23e281]: Digital twins, predictive maintenance, automated quality inspection, and smart manufacturing workflows.
+                - generic [ref=f23e287]:
+                  - paragraph [ref=f23e288]: D10
+                  - heading "Blockchain and Decentralized Applications" [level=4] [ref=f23e289]
+                  - paragraph [ref=f23e290]: Verifiable ledgers, tamper-evident audit trails, smart contracts, and decentralized trust systems.
+                - generic [ref=f23e295]:
+                  - paragraph [ref=f23e296]: D11
+                  - heading "Generative AI and Intelligent Agents" [level=4] [ref=f23e297]
+                  - paragraph [ref=f23e298]: Retrieval-augmented workflows, autonomous multi-step agents, and responsible foundation-model applications.
+                - generic [ref=f23e303]:
+                  - paragraph [ref=f23e304]: D12
+                  - heading "Disaster Management and Public Safety" [level=4] [ref=f23e305]
+                  - paragraph [ref=f23e306]: Early-warning systems, emergency response coordination, resilient communications, and civic safety intelligence.
+          - generic [ref=f23e307]:
+            - generic [ref=f23e308]:
+              - paragraph [ref=f23e309]: Section 04
+              - heading "General Participation Guidelines" [level=2] [ref=f23e310]
+              - paragraph [ref=f23e311]: Mandatory cloud platform usage, UN SDG alignment, and originality standards.
+            - generic [ref=f23e312]:
+              - list [ref=f23e313]:
+                - listitem [ref=f23e314]:
+                  - generic [ref=f23e318]: "Every project must meaningfully utilize at least one cloud platform: AWS, Microsoft Azure, GCP or OCI."
+                - listitem [ref=f23e319]:
+                  - generic [ref=f23e323]: Every project must address at least one of the 17 UN Sustainable Development Goals.
+                - listitem [ref=f23e324]:
+                  - generic [ref=f23e328]: Projects must solve clearly identified real-world problems.
+                - listitem [ref=f23e329]:
+                  - generic [ref=f23e333]: Teams must demonstrate a working prototype or MVP.
+                - listitem [ref=f23e334]:
+                  - generic [ref=f23e338]: Reusing existing projects without substantial original development is prohibited.
+              - generic [ref=f23e339]:
+                - paragraph [ref=f23e340]: Approved Cloud Platforms
+                - generic [ref=f23e341]:
+                  - generic [ref=f23e342]: Amazon Web Services (AWS)
+                  - generic [ref=f23e343]: Microsoft Azure
+                  - generic [ref=f23e344]: Google Cloud Platform (GCP)
+                  - generic [ref=f23e345]: Oracle Cloud Infrastructure (OCI)
+          - generic [ref=f23e346]:
+            - generic [ref=f23e347]:
+              - paragraph [ref=f23e348]: Section 05
+              - heading "Technical Guidelines" [level=2] [ref=f23e349]
+              - paragraph [ref=f23e350]: Baseline engineering requirements, advanced cloud-native expectations, and resource governance.
+            - generic [ref=f23e351]:
+              - generic [ref=f23e352]:
+                - generic [ref=f23e353]:
+                  - heading "5.1 Technical Requirements" [level=3] [ref=f23e354]
+                  - paragraph [ref=f23e355]: Mandatory baseline capabilities expected in every submission
+                - list [ref=f23e357]:
+                  - listitem [ref=f23e358]:
+                    - generic [ref=f23e362]: Cloud-based application deployment.
+                  - listitem [ref=f23e363]:
+                    - generic [ref=f23e367]: Cloud architecture and service integration.
+                  - listitem [ref=f23e368]:
+                    - generic [ref=f23e372]: API-based communication wherever applicable.
+                  - listitem [ref=f23e373]:
+                    - generic [ref=f23e377]: Authentication and authorization.
+                  - listitem [ref=f23e378]:
+                    - generic [ref=f23e382]: Data protection and encryption.
+                  - listitem [ref=f23e383]:
+                    - generic [ref=f23e387]: Error handling, logging and monitoring.
+                  - listitem [ref=f23e388]:
+                    - generic [ref=f23e392]: GitHub or equivalent version-controlled repository.
+                  - listitem [ref=f23e393]:
+                    - generic [ref=f23e397]: Functional demonstration.
+              - generic [ref=f23e398]:
+                - generic [ref=f23e399]:
+                  - heading "5.2 Advanced Technical Expectations" [level=3] [ref=f23e400]
+                  - paragraph [ref=f23e401]: Recommended emerging technology and cloud-native patterns
+                - list [ref=f23e403]:
+                  - listitem [ref=f23e404]:
+                    - generic [ref=f23e408]: AI/ML integration.
+                  - listitem [ref=f23e409]:
+                    - generic [ref=f23e413]: Generative AI and intelligent agents.
+                  - listitem [ref=f23e414]:
+                    - generic [ref=f23e418]: IoT integration or simulation.
+                  - listitem [ref=f23e419]:
+                    - generic [ref=f23e423]: Real-time processing and streaming.
+                  - listitem [ref=f23e424]:
+                    - generic [ref=f23e428]: Serverless architecture and microservices.
+                  - listitem [ref=f23e429]:
+                    - generic [ref=f23e433]: Infrastructure as Code.
+                  - listitem [ref=f23e434]:
+                    - generic [ref=f23e438]: Cloud-native databases and storage.
+                  - listitem [ref=f23e439]:
+                    - generic [ref=f23e443]: Dashboards and data visualization.
+                  - listitem [ref=f23e444]:
+                    - generic [ref=f23e448]: Automated testing and CI/CD.
+                  - listitem [ref=f23e449]:
+                    - generic [ref=f23e453]: Security monitoring and vulnerability assessment.
+              - generic [ref=f23e454]:
+                - generic [ref=f23e455]:
+                  - heading "5.3 Cloud Resource Management" [level=3] [ref=f23e456]
+                  - paragraph [ref=f23e457]: Responsible cloud provisioning, secret hygiene, and quota governance
+                - list [ref=f23e459]:
+                  - listitem [ref=f23e460]:
+                    - generic [ref=f23e464]: Teams are responsible for managing their own cloud accounts, free-tier quotas, and student credits responsibly across AWS, Microsoft Azure, GCP, or OCI.
+                  - listitem [ref=f23e465]:
+                    - generic [ref=f23e469]: Use least-privilege IAM roles, scoped API keys, and environment variables; never commit credentials or secrets to version control.
+                  - listitem [ref=f23e470]:
+                    - generic [ref=f23e474]: Design architectures with cost-awareness, automated shutdown or budget alerts where applicable, and clean up temporary resources after evaluation.
+                  - listitem [ref=f23e475]:
+                    - generic [ref=f23e479]: Ensure strict compliance with cloud provider acceptable-use policies; unauthorized resource provisioning, cryptomining, or abuse is prohibited.
+          - generic [ref=f23e480]:
+            - generic [ref=f23e481]:
+              - paragraph [ref=f23e482]: Section 06
+              - heading "Submission Requirements" [level=2] [ref=f23e483]
+              - paragraph [ref=f23e484]: Required artifacts and deliverables for final evaluation.
+            - generic [ref=f23e485]:
+              - generic [ref=f23e486]: All deliverables must be submitted before the announced deadline.
+              - list [ref=f23e491]:
+                - listitem [ref=f23e492]:
+                  - generic [ref=f23e493]: "1"
+                  - generic [ref=f23e494]: Working prototype / functional MVP.
+                - listitem [ref=f23e495]:
+                  - generic [ref=f23e496]: "2"
+                  - generic [ref=f23e497]: Deployed application URL or API endpoint.
+                - listitem [ref=f23e498]:
+                  - generic [ref=f23e499]: "3"
+                  - generic [ref=f23e500]: GitHub repository.
+                - listitem [ref=f23e501]:
+                  - generic [ref=f23e502]: "4"
+                  - generic [ref=f23e503]: README documentation.
+                - listitem [ref=f23e504]:
+                  - generic [ref=f23e505]: "5"
+                  - generic [ref=f23e506]: Architecture and deployment documentation.
+                - listitem [ref=f23e507]:
+                  - generic [ref=f23e508]: "6"
+                  - generic [ref=f23e509]: Test cases and demonstration evidence.
+                - listitem [ref=f23e510]:
+                  - generic [ref=f23e511]: "7"
+                  - generic [ref=f23e512]: Final presentation (maximum 10 slides).
+                - listitem [ref=f23e513]:
+                  - generic [ref=f23e514]: "8"
+                  - generic [ref=f23e515]: Short demonstration video, if requested.
+          - generic [ref=f23e516]:
+            - generic [ref=f23e517]:
+              - paragraph [ref=f23e518]: Section 07
+              - heading "Event Rules and Regulations" [level=2] [ref=f23e519]
+              - paragraph [ref=f23e520]: Binding code of conduct, originality policy, and operational rules.
+            - generic [ref=f23e521]:
+              - generic [ref=f23e522]:
+                - heading "Official Rules & Compliance Policy (11 Rules)" [level=3] [ref=f23e523]
+                - paragraph [ref=f23e524]: Applies to all registered teams throughout the 8-hour hackathon
+              - generic [ref=f23e525]:
+                - generic [ref=f23e526]: Plagiarism, duplicate submissions, unauthorized project reuse, or cloud resource misuse will result in immediate disqualification.
+                - list [ref=f23e530]:
+                  - listitem [ref=f23e531]:
+                    - generic [ref=f23e532]: "1"
+                    - generic [ref=f23e533]: All selected team members must be present on campus throughout the 8-hour hackathon.
+                  - listitem [ref=f23e534]:
+                    - generic [ref=f23e535]: "2"
+                    - generic [ref=f23e536]: Teams must work within the officially allotted duration.
+                  - listitem [ref=f23e537]:
+                    - generic [ref=f23e538]: "3"
+                    - generic [ref=f23e539]: Originality and innovation are mandatory.
+                  - listitem [ref=f23e540]:
+                    - generic [ref=f23e541]: "4"
+                    - generic [ref=f23e542]: Plagiarism, duplicate submissions and unauthorized project reuse result in disqualification.
+                  - listitem [ref=f23e543]:
+                    - generic [ref=f23e544]: "5"
+                    - generic [ref=f23e545]: External paid APIs, tools or services require prior approval.
+                  - listitem [ref=f23e546]:
+                    - generic [ref=f23e547]: "6"
+                    - generic [ref=f23e548]: Only legally accessible, open or original datasets may be used.
+                  - listitem [ref=f23e549]:
+                    - generic [ref=f23e550]: "7"
+                    - generic [ref=f23e551]: Third-party libraries, APIs, datasets and AI models must be acknowledged.
+                  - listitem [ref=f23e552]:
+                    - generic [ref=f23e553]: "8"
+                    - generic [ref=f23e554]: Follow ethical AI, data privacy and cybersecurity principles.
+                  - listitem [ref=f23e555]:
+                    - generic [ref=f23e556]: "9"
+                    - generic [ref=f23e557]: No unauthorized access or cloud resource misuse.
+                  - listitem [ref=f23e558]:
+                    - generic [ref=f23e559]: "10"
+                    - generic [ref=f23e560]: Changes in team composition require organizing committee approval.
+                  - listitem [ref=f23e561]:
+                    - generic [ref=f23e562]: "11"
+                    - generic [ref=f23e563]: Evaluation committee decisions are final.
+          - generic [ref=f23e564]:
+            - generic [ref=f23e565]:
+              - paragraph [ref=f23e566]: Section 08
+              - heading "Evaluation Stages" [level=2] [ref=f23e567]
+              - paragraph [ref=f23e568]: Three progressive rounds assessing idea validation, prototype build, and live demonstration.
+            - generic [ref=f23e569]:
+              - article [ref=f23e570]:
+                - generic [ref=f23e571]:
+                  - generic [ref=f23e572]:
+                    - generic [ref=f23e573]: Round 1
+                    - heading "Online Registration & PPT Submission" [level=3] [ref=f23e574]
+                  - generic [ref=f23e575]:
+                    - generic [ref=f23e576]: Online
+                    - generic [ref=f23e577]: "Date: To Be Announced"
+                - paragraph [ref=f23e578]: Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.
+                - generic [ref=f23e579]:
+                  - generic [ref=f23e580]: Online team registration and problem statement submission
+                  - generic [ref=f23e585]: Official PPT deck submission (maximum 10 slides)
+                  - generic [ref=f23e590]: Idea and real-world problem statement validation
+                  - generic [ref=f23e595]: No elimination — all registered teams advance to Round 2
+              - article [ref=f23e600]:
+                - generic [ref=f23e601]:
+                  - generic [ref=f23e602]:
+                    - generic [ref=f23e603]: Round 2
+                    - heading "Online Review & Presentation" [level=3] [ref=f23e604]
+                  - generic [ref=f23e605]:
+                    - generic [ref=f23e606]: Online
+                    - generic [ref=f23e607]: "Date: To Be Announced"
+                - paragraph [ref=f23e608]: Live online presentation and technical review conducted via Google Meet to evaluate architecture, feasibility, and readiness.
+                - generic [ref=f23e609]:
+                  - generic [ref=f23e610]: Live online presentation via Google Meet
+                  - generic [ref=f23e615]: Technical review of proposed cloud architecture and stack
+                  - generic [ref=f23e620]: Feasibility check for building the working prototype
+                  - generic [ref=f23e625]: Shortlisting of teams for the Final On-Campus Hackathon
+              - article [ref=f23e630]:
+                - generic [ref=f23e631]:
+                  - generic [ref=f23e632]:
+                    - generic [ref=f23e633]: Round 3
+                    - heading "Final On-Campus Hackathon" [level=3] [ref=f23e634]
+                  - generic [ref=f23e635]:
+                    - generic [ref=f23e636]: Offline (On-Campus)
+                    - generic [ref=f23e637]: On-Campus • 8 Hours
+                - paragraph [ref=f23e638]: "Phase 1 (FN): Prototype Development & Technical Review. Phase 2 (AN): Final Demonstration & Evaluation."
+                - generic [ref=f23e639]:
+                  - generic [ref=f23e640]: "Phase 1 (FN): Live prototype development on AWS, Azure, GCP, or OCI"
+                  - generic [ref=f23e645]: "Phase 1 (FN): Mid-hackathon technical checkpoint & code review"
+                  - generic [ref=f23e650]: "Phase 2 (AN): Final live end-to-end demonstration of the cloud MVP"
+                  - generic [ref=f23e655]: "Phase 2 (AN): Jury evaluation across the 100-mark scoring rubric"
+          - generic [ref=f23e660]:
+            - generic [ref=f23e661]:
+              - paragraph [ref=f23e662]: Section 09
+              - heading "Evaluation Criteria" [level=2] [ref=f23e663]
+              - paragraph [ref=f23e664]: Official 100-mark scoring rubric used by the evaluation committee.
+            - table [ref=f23e667]:
+              - rowgroup [ref=f23e668]:
+                - row [ref=f23e669]:
+                  - columnheader "Evaluation Parameter" [ref=f23e670]
+                  - columnheader "Weightage" [ref=f23e671]
+                  - columnheader "Marks" [ref=f23e672]
+              - rowgroup [ref=f23e673]:
+                - row [ref=f23e674]:
+                  - cell [ref=f23e675]:
+                    - paragraph [ref=f23e676]: Problem Identification and Relevance
+                    - paragraph [ref=f23e677]: Clarity of the real-world problem and practical domain need.
+                  - cell [ref=f23e678]
+                  - cell "10" [ref=f23e681]
+                - row [ref=f23e682]:
+                  - cell [ref=f23e683]:
+                    - paragraph [ref=f23e684]: Innovation and Originality
+                    - paragraph [ref=f23e685]: Novelty of the approach and original engineering contribution.
+                  - cell [ref=f23e686]
+                  - cell "15" [ref=f23e689]
+                - row [ref=f23e690]:
+                  - cell [ref=f23e691]:
+                    - paragraph [ref=f23e692]: Technical Implementation
+                    - paragraph [ref=f23e693]: Code quality, API integration, security, and engineering rigor.
+                  - cell [ref=f23e694]
+                  - cell "20" [ref=f23e697]
+                - row [ref=f23e698]:
+                  - cell [ref=f23e699]:
+                    - paragraph [ref=f23e700]: Cloud Architecture and Deployment
+                    - paragraph [ref=f23e701]: Effective use of AWS, Azure, GCP, or OCI services and live deployment.
+                  - cell [ref=f23e702]
+                  - cell "15" [ref=f23e705]
+                - row [ref=f23e706]:
+                  - cell [ref=f23e707]:
+                    - paragraph [ref=f23e708]: AI/ML, IoT or Emerging Technology Integration
+                    - paragraph [ref=f23e709]: Meaningful integration of AI/ML, GenAI, IoT, or cloud-native patterns.
+                  - cell [ref=f23e710]
+                  - cell "10" [ref=f23e713]
+                - row [ref=f23e714]:
+                  - cell [ref=f23e715]:
+                    - paragraph [ref=f23e716]: Working Prototype and Performance
+                    - paragraph [ref=f23e717]: Functional MVP reliability, responsiveness, and test evidence.
+                  - cell [ref=f23e718]
+                  - cell "15" [ref=f23e721]
+                - row [ref=f23e722]:
+                  - cell [ref=f23e723]:
+                    - paragraph [ref=f23e724]: SDG Alignment and Social Impact
+                    - paragraph [ref=f23e725]: Measurable alignment with the 17 UN Sustainable Development Goals.
+                  - cell [ref=f23e726]
+                  - cell "5" [ref=f23e729]
+                - row [ref=f23e730]:
+                  - cell [ref=f23e731]:
+                    - paragraph [ref=f23e732]: Presentation and Demonstration
+                    - paragraph [ref=f23e733]: Clarity of architecture walkthrough, live demo, and slide deck.
+                  - cell [ref=f23e734]
+                  - cell "10" [ref=f23e737]
+              - rowgroup [ref=f23e738]:
+                - row [ref=f23e739]:
+                  - cell "Total" [ref=f23e740]
+                  - cell "100% Score Allocation" [ref=f23e741]
+                  - cell "100" [ref=f23e742]
+          - generic [ref=f23e743]:
+            - generic [ref=f23e744]:
+              - paragraph [ref=f23e745]: Section 10
+              - heading "Awards and Recognition" [level=2] [ref=f23e746]
+              - paragraph [ref=f23e747]: Six official recognition categories for outstanding teams and technical excellence.
+            - generic [ref=f23e748]:
+              - generic [ref=f23e757]:
+                - generic [ref=f23e758]: Top Honors
+                - heading "Overall Winner" [level=3] [ref=f23e759]
+                - paragraph [ref=f23e760]: Awarded to the highest-scoring team demonstrating exceptional engineering execution, cloud architecture, and real-world impact.
+              - generic [ref=f23e769]:
+                - generic [ref=f23e770]: Top Honors
+                - heading "First Runner-Up" [level=3] [ref=f23e771]
+                - paragraph [ref=f23e772]: Recognizes the second highest-ranking team for strong technical depth, functional prototype delivery, and presentation clarity.
+              - generic [ref=f23e781]:
+                - generic [ref=f23e782]: Top Honors
+                - heading "Second Runner-Up" [level=3] [ref=f23e783]
+                - paragraph [ref=f23e784]: Honors the third-placed team for well-structured cloud implementation, originality, and problem validation.
+              - generic [ref=f23e790]:
+                - generic [ref=f23e791]: Special Category
+                - heading "Best Cloud-Native Solution" [level=3] [ref=f23e792]
+                - paragraph [ref=f23e793]: Recognizes exemplary use of cloud-native patterns, microservices, serverless computing, IaC, and scalable deployment.
+              - generic [ref=f23e799]:
+                - generic [ref=f23e800]: Special Category
+                - heading "Best AI/ML Integration" [level=3] [ref=f23e801]
+                - paragraph [ref=f23e802]: Awarded for impactful, well-engineered integration of machine learning, generative AI, or intelligent agent workflows.
+              - generic [ref=f23e808]:
+                - generic [ref=f23e809]: Special Category
+                - heading "Best Social Impact Solution" [level=3] [ref=f23e810]
+                - paragraph [ref=f23e811]: Honors the solution demonstrating the strongest alignment with the UN Sustainable Development Goals and societal benefit.
+          - generic [ref=f23e812]:
+            - generic [ref=f23e813]:
+              - paragraph [ref=f23e814]: Section 11
+              - heading "Important Instructions" [level=2] [ref=f23e815]
+              - paragraph [ref=f23e816]: Operational checklist and compliance reminders for all participants.
+            - generic [ref=f23e817]:
+              - generic [ref=f23e818]: Please review all instructions carefully prior to arriving on campus.
+              - list [ref=f23e822]:
+                - listitem [ref=f23e823]:
+                  - generic [ref=f23e824]: "1"
+                  - generic [ref=f23e825]: Participants must bring their own laptops and required development equipment.
+                - listitem [ref=f23e826]:
+                  - generic [ref=f23e827]: "2"
+                  - generic [ref=f23e828]: Projects must be ready at scheduled checkpoints.
+                - listitem [ref=f23e829]:
+                  - generic [ref=f23e830]: "3"
+                  - generic [ref=f23e831]: All project deliverables must be submitted before the announced deadline.
+                - listitem [ref=f23e832]:
+                  - generic [ref=f23e833]: "4"
+                  - generic [ref=f23e834]: Failure to comply may result in disqualification.
+                - listitem [ref=f23e835]:
+                  - generic [ref=f23e836]: "5"
+                  - generic [ref=f23e837]: The organizing committee may modify schedules and guidelines when necessary.
+            - generic [ref=f23e839]:
+              - generic [ref=f23e840]:
+                - paragraph [ref=f23e841]: Next Steps
+                - heading "Ready to participate in CLOUDATHON 2027?" [level=3] [ref=f23e842]
+                - paragraph [ref=f23e843]: Proceed to the team registration or PPT submission portal pages.
+              - generic [ref=f23e844]:
+                - link "Register Team" [ref=f23e845] [cursor=pointer]:
+                  - /url: /register
+                - link "Submit PPT" [ref=f23e849] [cursor=pointer]:
+                  - /url: /submit
+  - contentinfo [ref=f23e851]:
+    - generic [ref=f23e852]:
+      - generic [ref=f23e853]:
+        - generic [ref=f23e854]:
+          - generic [ref=f23e855]:
+            - paragraph [ref=f23e856]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f23e857]
+            - paragraph [ref=f23e858]: Organized by the Department of IT & CSBS
+            - paragraph [ref=f23e859]: Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=f23e861]
+        - generic [ref=f23e862]:
+          - heading "Quick Navigation" [level=3] [ref=f23e863]
+          - list [ref=f23e864]:
+            - listitem [ref=f23e865]:
+              - link "Home" [ref=f23e866] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f23e867]:
+              - link "Guidelines" [ref=f23e868] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f23e869]:
+              - link "Register" [ref=f23e870] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f23e871]:
+              - link "Submit PPT" [ref=f23e872] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=f23e873]:
+              - link "Get Tickets" [ref=f23e874] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=f23e875]:
+          - heading "Event Framework" [level=3] [ref=f23e876]
+          - list [ref=f23e877]:
+            - listitem [ref=f23e878]: 8-Hour On-Campus Hackathon
+            - listitem [ref=f23e879]: 4–6 Members per Team
+            - listitem [ref=f23e880]: AWS • Azure • GCP • OCI
+            - listitem [ref=f23e881]: Aligned with 17 UN SDGs
+      - generic [ref=f23e882]:
+        - paragraph [ref=f23e883]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f23e884]: Department of IT & CSBS
+  - button "Scroll to top"

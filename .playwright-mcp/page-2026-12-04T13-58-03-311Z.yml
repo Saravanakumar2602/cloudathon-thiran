@@ -1,0 +1,80 @@
+- generic [active] [ref=f30e1]:
+  - banner [ref=f30e2]:
+    - generic [ref=f30e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f30e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=f30e5]
+        - generic [ref=f30e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=f30e8]:
+        - link "Home" [ref=f30e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f30e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f30e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f30e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=f30e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=f30e18]:
+    - generic [ref=f30e19]:
+      - generic [ref=f30e22]:
+        - generic [ref=f30e23]:
+          - generic [ref=f30e24]: THIRAN 2027 – CLOUDATHON
+          - generic [aria-hidden] [ref=f30e25]: •
+          - generic [ref=f30e26]: Sri Eshwar College of Engineering
+        - heading "Admin Portal" [level=1] [ref=f30e27]
+        - paragraph [ref=f30e28]: Authorized committee sign-in for Department of IT & CSBS organizers.
+        - generic [ref=f30e29]: Protected Committee Access
+      - generic [ref=f30e36]:
+        - generic [ref=f30e42]:
+          - heading "Committee Sign In" [level=2] [ref=f30e43]
+          - paragraph [ref=f30e44]: Authorized Cloudathon 2027 organizers only
+        - generic [ref=f30e45]:
+          - generic [ref=f30e46]: Username
+          - textbox "Username" [ref=f30e47]:
+            - /placeholder: Enter admin username
+        - generic [ref=f30e48]:
+          - generic [ref=f30e49]: Password
+          - textbox "Password" [ref=f30e50]:
+            - /placeholder: Enter admin password
+        - button "Sign In to Dashboard" [ref=f30e51] [cursor=pointer]
+  - contentinfo [ref=f30e53]:
+    - generic [ref=f30e54]:
+      - generic [ref=f30e55]:
+        - generic [ref=f30e56]:
+          - generic [ref=f30e57]:
+            - paragraph [ref=f30e58]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f30e59]
+            - paragraph [ref=f30e60]: Organized by the Department of IT & CSBS
+            - paragraph [ref=f30e61]: Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=f30e63]
+        - generic [ref=f30e64]:
+          - heading "Quick Navigation" [level=3] [ref=f30e65]
+          - list [ref=f30e66]:
+            - listitem [ref=f30e67]:
+              - link "Home" [ref=f30e68] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f30e69]:
+              - link "Guidelines" [ref=f30e70] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f30e71]:
+              - link "Register" [ref=f30e72] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f30e73]:
+              - link "Submit PPT" [ref=f30e74] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=f30e75]:
+              - link "Get Tickets" [ref=f30e76] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=f30e77]:
+          - heading "Event Framework" [level=3] [ref=f30e78]
+          - list [ref=f30e79]:
+            - listitem [ref=f30e80]: 8-Hour On-Campus Hackathon
+            - listitem [ref=f30e81]: 4–6 Members per Team
+            - listitem [ref=f30e82]: AWS • Azure • GCP • OCI
+            - listitem [ref=f30e83]: Aligned with 17 UN SDGs
+      - generic [ref=f30e84]:
+        - paragraph [ref=f30e85]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f30e86]: Department of IT & CSBS
+  - button "Scroll to top"

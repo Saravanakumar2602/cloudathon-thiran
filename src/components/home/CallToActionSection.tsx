@@ -6,7 +6,7 @@ export default function CallToActionSection() {
   return (
     <section className="bg-canvas-soft py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-glacier-teal/30 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] p-7 text-glacier-ice shadow-lg sm:p-10">
+        <div className="relative overflow-hidden rounded-2xl border border-glacier-teal/30 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] p-6 text-glacier-ice shadow-lg sm:p-10">
           {/* Subtle architectural grid & radial glow */}
           <div
             aria-hidden="true"
@@ -22,8 +22,8 @@ export default function CallToActionSection() {
             className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-glacier-sky/20 blur-3xl"
           />
 
-          <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
+          <div className="relative grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-glacier-sky">
                 {EVENT_BRANDING.fullTitle}
               </p>
@@ -36,26 +36,26 @@ export default function CallToActionSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-6 lg:flex lg:flex-nowrap lg:items-center lg:justify-end">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-lg bg-glacier-sky px-5 py-3 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
-                <span>Proceed to Registration</span>
+                <span>Register Team</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/guidelines"
-                className="inline-flex items-center gap-2 rounded-lg border border-glacier-ice/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Read Complete Guidelines</span>
+                <span>Read Guidelines</span>
               </Link>
               <a
                 href={EVENT_TICKETS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-crimson px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
               >
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 <span>Get Tickets</span>

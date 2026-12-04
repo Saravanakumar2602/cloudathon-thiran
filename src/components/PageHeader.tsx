@@ -7,6 +7,7 @@ interface PageHeaderProps {
   description: ReactNode;
   badges?: ReactNode;
   maxWidth?: "4xl" | "7xl";
+  compact?: boolean;
 }
 
 export default function PageHeader({
@@ -16,12 +17,14 @@ export default function PageHeader({
   description,
   badges,
   maxWidth = "7xl",
+  compact = false,
 }: PageHeaderProps) {
   const containerClass =
     maxWidth === "4xl" ? "max-w-4xl" : "max-w-7xl";
+  const paddingClass = compact ? "py-6 sm:py-8" : "py-12 sm:py-16";
 
   return (
-    <section className="relative overflow-hidden border-b border-glacier-teal/25 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] py-12 text-glacier-ice sm:py-16">
+    <section className={`relative overflow-hidden border-b border-glacier-teal/25 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] ${paddingClass} text-glacier-ice`}>
       {/* Subtle architectural grid & radial accent */}
       <div
         aria-hidden="true"
@@ -55,16 +58,26 @@ export default function PageHeader({
             )}
           </div>
 
-          <h1 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1
+            className={`mt-2 font-display font-bold tracking-tight text-white ${
+              compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
+            }`}
+          >
             {title}
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-glacier-ice/90 sm:text-base">
+          <p
+            className={`leading-relaxed text-glacier-ice/90 ${
+              compact ? "mt-2 text-sm" : "mt-3 text-sm sm:text-base"
+            }`}
+          >
             {description}
           </p>
 
           {badges && (
-            <div className="mt-6 flex flex-wrap gap-2.5 text-xs">{badges}</div>
+            <div className={`${compact ? "mt-4" : "mt-6"} flex flex-wrap gap-2.5 text-xs`}>
+              {badges}
+            </div>
           )}
         </div>
       </div>

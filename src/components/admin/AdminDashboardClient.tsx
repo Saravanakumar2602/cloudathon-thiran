@@ -198,17 +198,17 @@ export default function AdminDashboardClient({
   return (
     <div className="space-y-8">
       {/* Top Toolbar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-glacier-teal/30 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] p-6 text-glacier-ice shadow-md sm:flex-row sm:items-center">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-crimson">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-glacier-sky">
             Admin Control Panel
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
             Team Registrations Dashboard
           </h1>
-          <p className="mt-1 text-xs text-ink-muted">
+          <p className="mt-1 text-xs text-glacier-ice/80">
             Signed in as{" "}
-            <span className="font-mono font-medium text-ink">{adminUsername}</span>
+            <span className="font-mono font-semibold text-white">{adminUsername}</span>
           </p>
         </div>
 
@@ -219,7 +219,7 @@ export default function AdminDashboardClient({
                 type="button"
                 onClick={fetchRegistrations}
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-ink shadow-sm transition-colors hover:border-slate-400 hover:bg-canvas-soft disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg border border-glacier-ice/30 bg-white/10 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 disabled:opacity-60"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
@@ -231,7 +231,7 @@ export default function AdminDashboardClient({
               <a
                 href={buildExportUrl()}
                 download="cloudathon-2027-registrations.csv"
-                className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-royal transition-colors hover:border-royal hover:bg-royal hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg bg-glacier-sky px-3.5 py-2 text-xs font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Export CSV</span>
@@ -243,7 +243,7 @@ export default function AdminDashboardClient({
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-ink-body transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-crimson px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark disabled:opacity-60"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{loggingOut ? "Signing out..." : "Sign Out"}</span>

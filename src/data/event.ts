@@ -31,6 +31,8 @@ export interface ParticipationHighlight {
 export interface EvaluationStage {
   round: string;
   title: string;
+  mode: "Online" | "Offline (On-Campus)";
+  dateLabel: string;
   summary: string;
   focusAreas: string[];
 }
@@ -221,38 +223,44 @@ export const PARTICIPATION_HIGHLIGHTS: ParticipationHighlight[] = [
 export const EVALUATION_STAGES: EvaluationStage[] = [
   {
     round: "Round 1",
-    title: "Idea Presentation and Problem Validation",
+    title: "Online Registration & PPT Submission",
+    mode: "Online",
+    dateLabel: "Date: To Be Announced",
     summary:
-      "Initial evaluation of problem clarity, domain relevance, cloud architecture plan, and originality of the proposed solution.",
+      "Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.",
     focusAreas: [
-      "Clarity and real-world relevance of the problem statement",
-      "Alignment with official Cloudathon 2027 domains and UN SDGs",
-      "Proposed cloud platform selection and system architecture design",
-      "Feasibility of building a working prototype within the hackathon",
+      "Online team registration and problem statement submission",
+      "Official PPT deck submission (maximum 10 slides)",
+      "Idea and real-world problem statement validation",
+      "No elimination — all registered teams advance to Round 2",
     ],
   },
   {
     round: "Round 2",
-    title: "Prototype Development and Technical Review",
+    title: "Online Review & Presentation",
+    mode: "Online",
+    dateLabel: "Date: To Be Announced",
     summary:
-      "Mid-hackathon technical checkpoint assessing active cloud implementation, code quality, security practices, and progress toward an MVP.",
+      "Live online presentation and technical review conducted via Google Meet to evaluate architecture, feasibility, and readiness.",
     focusAreas: [
-      "Active implementation on AWS, Microsoft Azure, GCP, or OCI",
-      "API design, authentication, data protection, and repository discipline",
-      "Integration of emerging technologies such as AI/ML, IoT, or serverless",
-      "Readiness and technical soundness at scheduled checkpoints",
+      "Live online presentation via Google Meet",
+      "Technical review of proposed cloud architecture and stack",
+      "Feasibility check for building the working prototype",
+      "Shortlisting of teams for the Final On-Campus Hackathon",
     ],
   },
   {
     round: "Round 3",
-    title: "Final Demonstration and Project Evaluation",
+    title: "Final On-Campus Hackathon",
+    mode: "Offline (On-Campus)",
+    dateLabel: "28 Jan 2027 • 8 Hours",
     summary:
-      "Live functional demonstration of the deployed application, architecture walkthrough, and final jury scoring across the 100-mark rubric.",
+      "Phase 1 (FN): Prototype Development & Technical Review. Phase 2 (AN): Final Demonstration & Evaluation.",
     focusAreas: [
-      "Live end-to-end demonstration of the working cloud prototype",
-      "System performance, reliability, observability, and test evidence",
-      "Documentation completeness including README and architecture specs",
-      "Final presentation (maximum 10 slides) and jury Q&A",
+      "Phase 1 (FN): Live prototype development on AWS, Azure, GCP, or OCI",
+      "Phase 1 (FN): Mid-hackathon technical checkpoint & code review",
+      "Phase 2 (AN): Final live end-to-end demonstration of the cloud MVP",
+      "Phase 2 (AN): Jury evaluation across the 100-mark scoring rubric",
     ],
   },
 ];

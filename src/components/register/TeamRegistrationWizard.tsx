@@ -387,7 +387,7 @@ export default function TeamRegistrationWizard() {
       <form
         onSubmit={handleSubmit(onValidSubmit)}
         noValidate
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-2xl border border-glacier-mist/80 bg-white p-5 shadow-sm sm:p-6"
       >
         {currentStep === 1 && (
           <TeamInformationForm
