@@ -69,7 +69,7 @@ export async function PATCH(request: NextRequest) {
   try {
     const rules = await updateAdminSubmissionDeadline({
       deadlineIso,
-      adminUsername: session.username,
+      adminUsername: session.sub,
     });
 
     return NextResponse.json(
