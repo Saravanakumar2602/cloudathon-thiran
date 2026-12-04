@@ -1,0 +1,69 @@
+- generic:
+  - generic [active]:
+    - generic [ref=f5e3]:
+      - generic [ref=f5e4]:
+        - navigation [ref=f5e6]:
+          - button [disabled] [ref=f5e7]:
+            - img "previous" [ref=f5e8]
+          - generic [ref=f5e10]:
+            - generic [ref=f5e11]: 1/
+            - text: "1"
+          - button [disabled] [ref=f5e12]:
+            - img "next" [ref=f5e13]
+        - link "Next.js 15.5.29 (outdated) Webpack" [ref=f5e16] [cursor=pointer]:
+          - /url: https://nextjs.org/docs/messages/version-staleness
+          - generic "An outdated version detected (latest is 16.5.0), upgrade is highly recommended!" [ref=f5e19]: Next.js 15.5.29 (outdated)
+          - generic [ref=f5e20]: Webpack
+      - dialog "Build Error" [ref=f5e22]:
+        - generic [ref=f5e25]:
+          - generic [ref=f5e26]:
+            - generic [ref=f5e27]:
+              - generic [ref=f5e28]: Build Error
+              - generic [ref=f5e30]:
+                - button "Copy Error Info" [ref=f5e31] [cursor=pointer]
+                - link "Go to related documentation" [ref=f5e34] [cursor=pointer]:
+                  - /url: https://nextjs.org/docs/messages/module-not-found
+                - link "Learn more about enabling Node.js inspector for server code with Chrome DevTools" [ref=f5e37] [cursor=pointer]:
+                  - /url: https://nextjs.org/docs/app/building-your-application/configuring/debugging#server-side-code
+            - paragraph [ref=f5e47]: "Module not found: Can't resolve '@hookform/resolvers/zod'"
+          - generic [ref=f5e49]:
+            - generic [ref=f5e51]:
+              - generic [ref=f5e56]: ./src/components/register/TeamRegistrationWizard.tsx (5:1)
+              - button "Open in editor" [ref=f5e57] [cursor=pointer]
+            - generic [ref=f5e62]:
+              - generic [ref=f5e63]: Module not found
+              - generic [ref=f5e64]: ": Can't resolve '"
+              - text: "@hookform/resolvers/zod"
+              - generic [ref=f5e65]: "'"
+              - generic [ref=f5e66]: 3 |
+              - text: import
+              - generic [ref=f5e67]: "{ useState }"
+              - text: from "react";
+              - generic [ref=f5e68]: 4 |
+              - text: import Link from "next/link"; >
+              - generic [ref=f5e69]: 5 |
+              - text: import
+              - generic [ref=f5e70]: "{ zodResolver }"
+              - text: from "@hookform/resolvers/zod";
+              - generic [ref=f5e71]: "|"
+              - text: ^
+              - generic [ref=f5e72]: 6 |
+              - text: import
+              - generic [ref=f5e73]: "{"
+              - generic [ref=f5e74]: 7 |
+              - text: ArrowLeft,
+              - generic [ref=f5e75]: 8 |
+              - text: ArrowRight,
+              - link "https://nextjs.org/docs/messages/module-not-found" [ref=f5e77] [cursor=pointer]:
+                - /url: https://nextjs.org/docs/messages/module-not-found
+        - generic [ref=f5e78]:
+          - generic [ref=f5e79]: "1"
+          - generic [ref=f5e80]: "2"
+    - generic [ref=f5e85] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=f5e86]
+      - button "Open issues overlay" [ref=f5e91]:
+        - generic [ref=f5e92]:
+          - generic [aria-hidden] [ref=f5e93]: "0"
+          - generic [ref=f5e94]: "1"
+        - generic [ref=f5e95]: Issue
+  - alert [ref=f5e96]

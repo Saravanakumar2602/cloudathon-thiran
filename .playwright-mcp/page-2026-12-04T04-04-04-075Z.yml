@@ -1,0 +1,362 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link "Sri Eshwar College of Engineering logo Thiran 2027 logo THIRAN 2027 CLOUDATHON Sri Eshwar College of Engineering" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f2e5]:
+          - img "Sri Eshwar College of Engineering logo" [ref=f2e6]
+          - img "Thiran 2027 logo" [ref=f2e7]
+        - generic [ref=f2e8]:
+          - generic [ref=f2e9]:
+            - generic [ref=f2e10]: THIRAN 2027
+            - generic [aria-hidden] [ref=f2e11]: /
+            - generic [ref=f2e12]: CLOUDATHON
+          - paragraph [ref=f2e13]: Sri Eshwar College of Engineering
+      - navigation "Primary navigation" [ref=f2e14]:
+        - link "Home" [ref=f2e15] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f2e16] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f2e17] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f2e18] [cursor=pointer]:
+          - /url: /submit
+  - main [ref=f2e19]:
+    - generic [ref=f2e22]:
+      - generic [ref=f2e23]:
+        - generic [ref=f2e24]:
+          - generic [ref=f2e25]: THIRAN 2027
+          - generic [aria-hidden] [ref=f2e26]: •
+          - generic [ref=f2e27]: Sri Eshwar College of Engineering
+          - generic [aria-hidden] [ref=f2e28]: •
+          - generic [ref=f2e29]: Department of IT & CSBS
+        - generic [ref=f2e30]:
+          - img "Sri Eshwar College of Engineering logo" [ref=f2e32]
+          - img "Thiran 2027 logo" [ref=f2e34]
+        - generic [ref=f2e35]:
+          - heading "THIRAN 2027 – CLOUDATHON" [level=1] [ref=f2e36]
+          - paragraph [ref=f2e37]: Innovate. Build. Deploy. Transform.
+        - paragraph [ref=f2e38]: Official cloud technology hackathon hosted by the Department of IT & CSBS at Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India. Student teams architect, secure, and deploy working cloud-native prototypes that solve real-world challenges aligned with the UN Sustainable Development Goals.
+        - generic [ref=f2e39]:
+          - link "Explore Guidelines" [ref=f2e40] [cursor=pointer]:
+            - /url: /guidelines
+          - link "Register Your Team" [ref=f2e44] [cursor=pointer]:
+            - /url: /register
+      - generic [ref=f2e49]:
+        - generic [ref=f2e50]:
+          - generic [ref=f2e55]:
+            - paragraph [ref=f2e56]: Cloud Deployment Blueprint
+            - paragraph [ref=f2e57]: CLOUDATHON 2027 Reference Stack
+          - generic [ref=f2e58]: MVP Ready
+        - generic [ref=f2e59]:
+          - paragraph [ref=f2e60]: Target Cloud Platforms
+          - generic [ref=f2e61]:
+            - generic [ref=f2e62]:
+              - paragraph [ref=f2e63]: AWS
+              - paragraph [ref=f2e64]: Cloud
+            - generic [ref=f2e65]:
+              - paragraph [ref=f2e66]: Azure
+              - paragraph [ref=f2e67]: Cloud
+            - generic [ref=f2e68]:
+              - paragraph [ref=f2e69]: GCP
+              - paragraph [ref=f2e70]: Cloud
+            - generic [ref=f2e71]:
+              - paragraph [ref=f2e72]: OCI
+              - paragraph [ref=f2e73]: Cloud
+        - generic [ref=f2e74]:
+          - generic [ref=f2e81]:
+            - paragraph [ref=f2e82]: API & Microservices Layer
+            - paragraph [ref=f2e83]: Serverless, containers, API-driven services
+          - generic [ref=f2e89]:
+            - paragraph [ref=f2e90]: AI/ML, IoT & Data Pipelines
+            - paragraph [ref=f2e91]: Streaming, inference, cloud-native databases
+          - generic [ref=f2e97]:
+            - paragraph [ref=f2e98]: Security & Observability
+            - paragraph [ref=f2e99]: Auth, encryption, logging, monitoring
+          - generic [ref=f2e106]:
+            - paragraph [ref=f2e107]: Versioned Cloud MVP
+            - paragraph [ref=f2e108]: GitHub repository + live deployed endpoint
+        - generic [ref=f2e109]:
+          - generic [ref=f2e110]:
+            - paragraph [ref=f2e111]: 8 Hrs
+            - paragraph [ref=f2e112]: On-Campus
+          - generic [ref=f2e113]:
+            - paragraph [ref=f2e114]: 4–6
+            - paragraph [ref=f2e115]: Team Size
+          - generic [ref=f2e116]:
+            - paragraph [ref=f2e117]: "12"
+            - paragraph [ref=f2e118]: Domains
+    - generic [ref=f2e121]:
+      - generic [ref=f2e122]:
+        - generic [ref=f2e123]:
+          - paragraph [ref=f2e124]: About Cloudathon
+          - heading "Engineering Scalable Cloud Solutions for Real-World Challenges" [level=2] [ref=f2e125]
+          - paragraph [ref=f2e126]: Organized as part of THIRAN 2027 by the Department of IT & CSBS at Sri Eshwar College of Engineering, Cloudathon 2027 challenges engineering students to move beyond slideware and deploy working cloud prototypes under an intensive 8-hour on-campus format.
+        - generic [ref=f2e127]:
+          - paragraph [ref=f2e128]: Eligible Cloud Platforms
+          - paragraph [ref=f2e129]: "Every project must meaningfully utilize at least one of the following cloud ecosystems:"
+          - list [ref=f2e130]:
+            - listitem [ref=f2e131]: Amazon Web Services (AWS)
+            - listitem [ref=f2e132]: Microsoft Azure
+            - listitem [ref=f2e133]: Google Cloud Platform (GCP)
+            - listitem [ref=f2e134]: Oracle Cloud Infrastructure (OCI)
+      - generic [ref=f2e135]:
+        - article [ref=f2e136]:
+          - heading "Cloud-First Engineering" [level=3] [ref=f2e140]
+          - paragraph [ref=f2e141]: Every participating team designs and deploys its prototype using industry-standard cloud infrastructure and managed services.
+        - article [ref=f2e142]:
+          - heading "Scalable Architecture" [level=3] [ref=f2e148]
+          - paragraph [ref=f2e149]: Solutions emphasize clean API design, modular services, reliability, observability, and cloud-native storage patterns.
+        - article [ref=f2e150]:
+          - heading "Real-World Impact & UN SDGs" [level=3] [ref=f2e155]
+          - paragraph [ref=f2e156]: Projects address validated practical challenges aligned with at least one of the 17 United Nations Sustainable Development Goals.
+        - article [ref=f2e157]:
+          - heading "Security & Responsible Tech" [level=3] [ref=f2e162]
+          - paragraph [ref=f2e163]: Participants apply authentication, data encryption, ethical AI standards, and proper attribution across datasets and libraries.
+    - generic [ref=f2e165]:
+      - generic [ref=f2e166]:
+        - paragraph [ref=f2e167]: Technology Domains
+        - heading "12 Official Project Domains" [level=2] [ref=f2e168]
+        - paragraph [ref=f2e169]: Teams must align their unique problem statement and cloud implementation with one of the twelve official Cloudathon 2027 domains.
+      - generic [ref=f2e170]:
+        - article [ref=f2e171]:
+          - generic [ref=f2e172]: D01
+          - heading "Artificial Intelligence and Machine Learning" [level=3] [ref=f2e185]
+          - paragraph [ref=f2e186]: Predictive modeling, computer vision, NLP, and scalable ML inference pipelines hosted on cloud infrastructure.
+        - article [ref=f2e187]:
+          - generic [ref=f2e188]: D02
+          - heading "Cloud Computing and Serverless Applications" [level=3] [ref=f2e193]
+          - paragraph [ref=f2e194]: Event-driven architectures, managed microservices, container orchestration, and resilient cloud-native systems.
+        - article [ref=f2e195]:
+          - generic [ref=f2e196]: D03
+          - heading "Internet of Things and Smart Systems" [level=3] [ref=f2e202]
+          - paragraph [ref=f2e203]: Connected sensor telemetry, edge-to-cloud ingestion, and real-time device monitoring or simulation.
+        - article [ref=f2e204]:
+          - generic [ref=f2e205]: D04
+          - heading "Cybersecurity and Digital Forensics" [level=3] [ref=f2e210]
+          - paragraph [ref=f2e211]: Threat detection, zero-trust access architectures, vulnerability assessment, and incident investigation tooling.
+        - article [ref=f2e212]:
+          - generic [ref=f2e213]: D05
+          - heading "Big Data Analytics and Business Intelligence" [level=3] [ref=f2e220]
+          - paragraph [ref=f2e221]: High-volume data processing, interactive analytical dashboards, and actionable decision-support pipelines.
+        - article [ref=f2e222]:
+          - generic [ref=f2e223]: D06
+          - heading "Smart Healthcare and Medical Technology" [level=3] [ref=f2e229]
+          - paragraph [ref=f2e230]: Clinical workflow support, diagnostic assistance, remote patient monitoring, and accessible health platforms.
+        - article [ref=f2e231]:
+          - generic [ref=f2e232]: D07
+          - heading "Smart Agriculture and Environmental Sustainability" [level=3] [ref=f2e239]
+          - paragraph [ref=f2e240]: Precision farming, resource conservation, climate monitoring, and ecological sustainability solutions.
+        - article [ref=f2e241]:
+          - generic [ref=f2e242]: D08
+          - heading "Smart Cities and Transportation" [level=3] [ref=f2e249]
+          - paragraph [ref=f2e250]: Urban mobility optimization, civic infrastructure monitoring, traffic intelligence, and public service platforms.
+        - article [ref=f2e251]:
+          - generic [ref=f2e252]: D09
+          - heading "Industry 4.0 and Industrial Automation" [level=3] [ref=f2e257]
+          - paragraph [ref=f2e258]: Digital twins, predictive maintenance, automated quality inspection, and smart manufacturing workflows.
+        - article [ref=f2e259]:
+          - generic [ref=f2e260]: D10
+          - heading "Blockchain and Decentralized Applications" [level=3] [ref=f2e266]
+          - paragraph [ref=f2e267]: Verifiable ledgers, tamper-evident audit trails, smart contracts, and decentralized trust systems.
+        - article [ref=f2e268]:
+          - generic [ref=f2e269]: D11
+          - heading "Generative AI and Intelligent Agents" [level=3] [ref=f2e274]
+          - paragraph [ref=f2e275]: Retrieval-augmented workflows, autonomous multi-step agents, and responsible foundation-model applications.
+        - article [ref=f2e276]:
+          - generic [ref=f2e277]: D12
+          - heading "Disaster Management and Public Safety" [level=3] [ref=f2e282]
+          - paragraph [ref=f2e283]: Early-warning systems, emergency response coordination, resilient communications, and civic safety intelligence.
+    - generic [ref=f2e285]:
+      - generic [ref=f2e286]:
+        - paragraph [ref=f2e287]: Participation Highlights
+        - heading "Built for Collaborative Engineering Execution" [level=2] [ref=f2e288]
+        - paragraph [ref=f2e289]: Core participation parameters defining team structure, problem focus, and prototype expectations for Cloudathon 2027.
+      - generic [ref=f2e290]:
+        - article [ref=f2e291]:
+          - generic [ref=f2e292]:
+            - paragraph [ref=f2e293]: UG / PG
+            - heading "Engineering Students" [level=3] [ref=f2e294]
+            - paragraph [ref=f2e295]: Open exclusively to engineering students, with interdisciplinary team collaboration strongly encouraged.
+        - article [ref=f2e296]:
+          - generic [ref=f2e297]:
+            - paragraph [ref=f2e298]: 4–6
+            - heading "Members per Team" [level=3] [ref=f2e299]
+            - paragraph [ref=f2e300]: Collaborative squads led by one nominated Team Leader, registered with a unique title and problem statement.
+        - article [ref=f2e301]:
+          - generic [ref=f2e302]:
+            - paragraph [ref=f2e303]: Real-World
+            - heading "Problem-Solving Focus" [level=3] [ref=f2e304]
+            - paragraph [ref=f2e305]: Solutions must address clearly identified practical challenges with measurable technical and societal value.
+        - article [ref=f2e306]:
+          - generic [ref=f2e307]:
+            - paragraph [ref=f2e308]: Cloud MVP
+            - heading "Working Cloud-Based Prototypes" [level=3] [ref=f2e309]
+            - paragraph [ref=f2e310]: Every team builds and demonstrates a live prototype deployed on AWS, Microsoft Azure, GCP, or OCI.
+        - article [ref=f2e311]:
+          - generic [ref=f2e312]:
+            - paragraph [ref=f2e313]: 17 SDGs
+            - heading "Sustainable Development Goals Alignment" [level=3] [ref=f2e314]
+            - paragraph [ref=f2e315]: Each project must meaningfully align with at least one of the 17 UN Sustainable Development Goals.
+    - generic [ref=f2e317]:
+      - generic [ref=f2e318]:
+        - generic [ref=f2e319]:
+          - paragraph [ref=f2e320]: Evaluation Overview
+          - heading "Three-Stage Technical Evaluation" [level=2] [ref=f2e321]
+          - paragraph [ref=f2e322]: Every team progresses through structured assessment stages covering problem validation, active prototype review, and final live demonstration.
+        - link "View 100-mark evaluation rubric" [ref=f2e323] [cursor=pointer]:
+          - /url: /guidelines#evaluation-criteria
+      - generic [ref=f2e327]:
+        - article [ref=f2e328]:
+          - generic [ref=f2e329]:
+            - generic [ref=f2e330]: Round 1
+            - generic [ref=f2e331]: Stage 01
+          - heading "Idea Presentation and Problem Validation" [level=3] [ref=f2e332]
+          - paragraph [ref=f2e333]: Initial evaluation of problem clarity, domain relevance, cloud architecture plan, and originality of the proposed solution.
+          - list [ref=f2e334]:
+            - listitem [ref=f2e335]:
+              - generic [ref=f2e339]: Clarity and real-world relevance of the problem statement
+            - listitem [ref=f2e340]:
+              - generic [ref=f2e344]: Alignment with official Cloudathon 2027 domains and UN SDGs
+            - listitem [ref=f2e345]:
+              - generic [ref=f2e349]: Proposed cloud platform selection and system architecture design
+            - listitem [ref=f2e350]:
+              - generic [ref=f2e354]: Feasibility of building a working prototype within the hackathon
+        - article [ref=f2e355]:
+          - generic [ref=f2e356]:
+            - generic [ref=f2e357]: Round 2
+            - generic [ref=f2e358]: Stage 02
+          - heading "Prototype Development and Technical Review" [level=3] [ref=f2e359]
+          - paragraph [ref=f2e360]: Mid-hackathon technical checkpoint assessing active cloud implementation, code quality, security practices, and progress toward an MVP.
+          - list [ref=f2e361]:
+            - listitem [ref=f2e362]:
+              - generic [ref=f2e366]: Active implementation on AWS, Microsoft Azure, GCP, or OCI
+            - listitem [ref=f2e367]:
+              - generic [ref=f2e371]: API design, authentication, data protection, and repository discipline
+            - listitem [ref=f2e372]:
+              - generic [ref=f2e376]: Integration of emerging technologies such as AI/ML, IoT, or serverless
+            - listitem [ref=f2e377]:
+              - generic [ref=f2e381]: Readiness and technical soundness at scheduled checkpoints
+        - article [ref=f2e382]:
+          - generic [ref=f2e383]:
+            - generic [ref=f2e384]: Round 3
+            - generic [ref=f2e385]: Stage 03
+          - heading "Final Demonstration and Project Evaluation" [level=3] [ref=f2e386]
+          - paragraph [ref=f2e387]: Live functional demonstration of the deployed application, architecture walkthrough, and final jury scoring across the 100-mark rubric.
+          - list [ref=f2e388]:
+            - listitem [ref=f2e389]:
+              - generic [ref=f2e393]: Live end-to-end demonstration of the working cloud prototype
+            - listitem [ref=f2e394]:
+              - generic [ref=f2e398]: System performance, reliability, observability, and test evidence
+            - listitem [ref=f2e399]:
+              - generic [ref=f2e403]: Documentation completeness including README and architecture specs
+            - listitem [ref=f2e404]:
+              - generic [ref=f2e408]: Final presentation (maximum 10 slides) and jury Q&A
+    - generic [ref=f2e410]:
+      - generic [ref=f2e411]:
+        - paragraph [ref=f2e412]: Awards & Recognition
+        - heading "Official Award Categories" [level=2] [ref=f2e413]
+        - paragraph [ref=f2e414]: Top-performing teams and standout technical solutions are recognized across six official Cloudathon 2027 categories.
+      - generic [ref=f2e415]:
+        - article [ref=f2e416]:
+          - generic [ref=f2e417]: Top Honors
+          - heading "Overall Winner" [level=3] [ref=f2e426]
+          - paragraph [ref=f2e427]: Awarded to the highest-scoring team demonstrating exceptional engineering execution, cloud architecture, and real-world impact.
+        - article [ref=f2e428]:
+          - generic [ref=f2e429]: Top Honors
+          - heading "First Runner-Up" [level=3] [ref=f2e438]
+          - paragraph [ref=f2e439]: Recognizes the second highest-ranking team for strong technical depth, functional prototype delivery, and presentation clarity.
+        - article [ref=f2e440]:
+          - generic [ref=f2e441]: Top Honors
+          - heading "Second Runner-Up" [level=3] [ref=f2e450]
+          - paragraph [ref=f2e451]: Honors the third-placed team for well-structured cloud implementation, originality, and problem validation.
+        - article [ref=f2e452]:
+          - generic [ref=f2e453]: Special Category
+          - heading "Best Cloud-Native Solution" [level=3] [ref=f2e459]
+          - paragraph [ref=f2e460]: Recognizes exemplary use of cloud-native patterns, microservices, serverless computing, IaC, and scalable deployment.
+        - article [ref=f2e461]:
+          - generic [ref=f2e462]: Special Category
+          - heading "Best AI/ML Integration" [level=3] [ref=f2e468]
+          - paragraph [ref=f2e469]: Awarded for impactful, well-engineered integration of machine learning, generative AI, or intelligent agent workflows.
+        - article [ref=f2e470]:
+          - generic [ref=f2e471]: Special Category
+          - heading "Best Social Impact Solution" [level=3] [ref=f2e477]
+          - paragraph [ref=f2e478]: Honors the solution demonstrating the strongest alignment with the UN Sustainable Development Goals and societal benefit.
+    - generic [ref=f2e480]:
+      - generic [ref=f2e481]:
+        - paragraph [ref=f2e482]: Official Resources
+        - heading "Official Presentation Template" [level=2] [ref=f2e483]
+        - paragraph [ref=f2e484]: Download the standardized Cloudathon 2027 slide deck template prepared by the organizing committee for your team's presentation.
+      - generic [ref=f2e487]:
+        - generic [ref=f2e488]:
+          - generic [ref=f2e496]:
+            - generic [ref=f2e497]:
+              - generic [ref=f2e498]: .PPTX Template
+              - generic [ref=f2e499]: Coming Soon
+            - heading "Cloudathon 2027 Official Presentation Deck" [level=3] [ref=f2e503]
+          - paragraph [ref=f2e504]: All participating teams are requested to prepare their presentations using the official Cloudathon 2027 PPT template.
+          - list [ref=f2e505]:
+            - listitem [ref=f2e506]:
+              - generic [ref=f2e510]:
+                - text: Final presentation must contain a
+                - strong [ref=f2e511]: maximum of 10 slides
+                - text: ", as specified in the official guidelines."
+            - listitem [ref=f2e512]:
+              - generic [ref=f2e516]:
+                - text: "Separate from team upload: once your deck is ready, submissions will be handled under"
+                - link "Submit PPT" [ref=f2e517] [cursor=pointer]:
+                  - /url: /submit
+                - text: .
+        - generic [ref=f2e518]:
+          - generic [ref=f2e519]: Coming Soon
+          - paragraph [ref=f2e524]:
+            - text: The organizing committee will upload the official
+            - code [ref=f2e525]: .pptx
+            - text: template shortly.
+    - generic [ref=f2e529]:
+      - paragraph [ref=f2e530]: THIRAN 2027 – CLOUDATHON
+      - heading "Assemble Your 4–6 Member Engineering Team" [level=2] [ref=f2e531]
+      - paragraph [ref=f2e532]: Review the complete technical expectations, cloud deployment standards, and evaluation rubric before preparing your team's problem statement and prototype plan for CLOUDATHON 2027 at Sri Eshwar College of Engineering.
+      - generic [ref=f2e533]:
+        - link "Proceed to Registration" [ref=f2e534] [cursor=pointer]:
+          - /url: /register
+        - link "Read Complete Guidelines" [ref=f2e538] [cursor=pointer]:
+          - /url: /guidelines
+  - contentinfo [ref=f2e542]:
+    - generic [ref=f2e543]:
+      - generic [ref=f2e544]:
+        - generic [ref=f2e545]:
+          - generic [ref=f2e546]:
+            - paragraph [ref=f2e547]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f2e548]
+            - paragraph [ref=f2e549]: Organized by the Department of IT & CSBS
+            - paragraph [ref=f2e550]: Coimbatore, Tamil Nadu, India
+          - generic [ref=f2e551]:
+            - img "Sri Eshwar College of Engineering logo" [ref=f2e553]
+            - img "Thiran 2027 logo" [ref=f2e555]
+        - generic [ref=f2e556]:
+          - heading "Quick Navigation" [level=3] [ref=f2e557]
+          - list [ref=f2e558]:
+            - listitem [ref=f2e559]:
+              - link "Home" [ref=f2e560] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f2e561]:
+              - link "Guidelines" [ref=f2e562] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f2e563]:
+              - link "Register" [ref=f2e564] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f2e565]:
+              - link "Submit PPT" [ref=f2e566] [cursor=pointer]:
+                - /url: /submit
+        - generic [ref=f2e567]:
+          - heading "Event Framework" [level=3] [ref=f2e568]
+          - list [ref=f2e569]:
+            - listitem [ref=f2e570]: 8-Hour On-Campus Hackathon
+            - listitem [ref=f2e571]: 4–6 Members per Team
+            - listitem [ref=f2e572]: AWS • Azure • GCP • OCI
+            - listitem [ref=f2e573]: Aligned with 17 UN SDGs
+      - generic [ref=f2e574]:
+        - paragraph [ref=f2e575]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f2e576]: Department of IT & CSBS
+  - button "Scroll to top"

@@ -1,0 +1,473 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Loader2,
+  RotateCcw,
+} from "lucide-react";
+import { useFieldArray, useForm } from "react-hook-form";
+import FormProgress from "@/components/register/FormProgress";
+import RegistrationReview from "@/components/register/RegistrationReview";
+import TeamInformationForm from "@/components/register/TeamInformationForm";
+import TeamLeaderForm from "@/components/register/TeamLeaderForm";
+import TeamMembersForm from "@/components/register/TeamMembersForm";
+import {
+  MAX_ADDITIONAL_MEMBERS,
+  MIN_ADDITIONAL_MEMBERS,
+  createEmptyMember,
+  findTeamDuplicateIssues,
+  teamRegistrationSchema,
+} from "@/lib/schemas/registration";
+import type {
+  RegistrationApiSuccess,
+  RegistrationStep,
+  TeamRegistrationFormData,
+} from "@/types/registration";
+
+interface ConfirmedRegistrationState {
+  registrationId: string;
+  registeredAt: string;
+  status: string;
+  teamSize: number;
+  formData: TeamRegistrationFormData;
+}
+
+function createDefaultFormValues(): TeamRegistrationFormData {
+  return {
+    teamInfo: {
+      teamName: "",
+      projectTitle: "",
+      problemStatement: "",
+      projectDomain: "",
+    },
+    leader: {
+      fullName: "",
+      collegeName: "",
+      department: "",
+      yearOfStudy: "",
+      registerNumber: "",
+      email: "",
+      mobileNumber: "",
+    },
+    members: [
+      createEmptyMember(),
+      createEmptyMember(),
+      createEmptyMember(),
+    ],
+    confirmationAccepted: false,
+  };
+}
+
+export default function TeamRegistrationWizard() {
+  const [currentStep, setCurrentStep] = useState<RegistrationStep>(1);
+  const [maxVisitedStep, setMaxVisitedStep] = useState<RegistrationStep>(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
+  const [confirmedRegistration, setConfirmedRegistration] =
+    useState<ConfirmedRegistrationState | null>(null);
+
+  const {
+    register,
+    control,
+    trigger,
+    getValues,
+    setError,
+    clearErrors,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors },
+  } = useForm<TeamRegistrationFormData>({
+    resolver: zodResolver(teamRegistrationSchema),
+    defaultValues: createDefaultFormValues(),
+    mode: "onTouched",
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "members",
+  });
+
+  const leaderFullName = watch("leader.fullName");
+  const currentValues = watch();
+
+  function goToStep(step: RegistrationStep) {
+    setSubmissionError(null);
+    setCurrentStep(step);
+    setMaxVisitedStep((prev) => (step > prev ? step : prev));
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function validateStep3Duplicates(): boolean {
+    const { leader, members } = getValues();
+    members.forEach((_, idx) => {
+      clearErrors(`members.${idx}.registerNumber`);
+      clearErrors(`members.${idx}.email`);
+    });
+
+    const duplicates = findTeamDuplicateIssues(
+      leader.registerNumber,
+      leader.email,
+      members
+    );
+
+    if (duplicates.length > 0) {
+      duplicates.forEach((issue) => {
+        setError(`members.${issue.memberIndex}.${issue.field}`, {
+          type: "manual",
+          message: issue.message,
+        });
+      });
+      return false;
+    }
+
+    return true;
+  }
+
+  async function handleNextStep() {
+    if (currentStep === 1) {
+      const valid = await trigger("teamInfo");
+      if (valid) goToStep(2);
+      return;
+    }
+
+    if (currentStep === 2) {
+      const valid = await trigger("leader");
+      if (valid) goToStep(3);
+      return;
+    }
+
+    if (currentStep === 3) {
+      const fieldsValid = await trigger("members");
+      const uniqueValid = validateStep3Duplicates();
+      if (fieldsValid && uniqueValid) {
+        goToStep(4);
+      }
+    }
+  }
+
+  function handlePreviousStep() {
+    if (currentStep === 2) goToStep(1);
+    if (currentStep === 3) goToStep(2);
+    if (currentStep === 4) goToStep(3);
+  }
+
+  function handleAddMember() {
+    if (fields.length >= MAX_ADDITIONAL_MEMBERS) return;
+    append(createEmptyMember());
+  }
+
+  function handleRemoveMember(index: number) {
+    if (fields.length <= MIN_ADDITIONAL_MEMBERS) return;
+    remove(index);
+  }
+
+  async function onValidSubmit(data: TeamRegistrationFormData) {
+    setIsSubmitting(true);
+    setSubmissionError(null);
+
+    try {
+      const response = await fetch("/api/registrations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const body = (await response.json().catch(() => null)) as
+        | (RegistrationApiSuccess & { error?: string })
+        | { error?: string }
+        | null;
+
+      if (!response.ok || !body || !("registrationId" in body)) {
+        setSubmissionError(
+          body?.error ||
+            "Unable to complete team registration right now. Please try again."
+        );
+        return;
+      }
+
+      setConfirmedRegistration({
+        registrationId: body.registrationId,
+        registeredAt: body.registeredAt,
+        status: body.status,
+        teamSize: body.teamSize,
+        formData: data,
+      });
+
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    } catch {
+      setSubmissionError(
+        "Network error while submitting registration. Please check your connection and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  function handleResetForm() {
+    reset(createDefaultFormValues());
+    setConfirmedRegistration(null);
+    setSubmissionError(null);
+    setCurrentStep(1);
+    setMaxVisitedStep(1);
+  }
+
+  const reviewDuplicates =
+    currentStep === 4
+      ? findTeamDuplicateIssues(
+          currentValues.leader.registerNumber,
+          currentValues.leader.email,
+          currentValues.members
+        )
+      : [];
+
+  const duplicateSummaryError =
+    reviewDuplicates.length > 0
+      ? "Duplicate register number or email detected across team members. Please edit Step 2 or Step 3 so every member has a unique register number and email."
+      : null;
+
+  if (confirmedRegistration) {
+    const formattedTime = new Date(
+      confirmedRegistration.registeredAt
+    ).toLocaleString("en-IN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+
+    return (
+      <div className="rounded-xl border border-slate-800 bg-[#0b1120]/95 p-6 shadow-xl sm:p-10">
+        <div className="inline-flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
+          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Status: {confirmedRegistration.status}</span>
+        </div>
+
+        <div className="mt-5 flex items-start gap-3">
+          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-300">
+            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+              Team Registered Successfully
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Your team registration for Cloudathon 2027 has been recorded. Keep
+              your official Registration ID safe for presentation submission and
+              on-campus check-in.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-sky-500/35 bg-sky-500/10 p-5">
+          <p className="font-mono text-xs uppercase tracking-[0.15em] text-sky-300">
+            Official Registration ID
+          </p>
+          <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-white sm:text-3xl">
+            {confirmedRegistration.registrationId}
+          </p>
+          <p className="mt-1 text-xs text-slate-300">
+            Registered at {formattedTime}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 rounded-xl border border-slate-800 bg-[#060913]/85 p-5 text-sm sm:grid-cols-2">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              Team Name
+            </p>
+            <p className="mt-1 font-semibold text-white">
+              {confirmedRegistration.formData.teamInfo.teamName}
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              Team Size
+            </p>
+            <p className="mt-1 font-mono text-sky-300">
+              {confirmedRegistration.teamSize} Members (1 Leader +{" "}
+              {confirmedRegistration.formData.members.length} Members)
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              Project Domain
+            </p>
+            <p className="mt-1 text-slate-200">
+              {confirmedRegistration.formData.teamInfo.projectDomain}
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              Team Leader
+            </p>
+            <p className="mt-1 text-slate-200">
+              {confirmedRegistration.formData.leader.fullName} (
+              {confirmedRegistration.formData.leader.registerNumber})
+            </p>
+          </div>
+          <div className="sm:col-span-2">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              Project Title
+            </p>
+            <p className="mt-1 text-slate-200">
+              {confirmedRegistration.formData.teamInfo.projectTitle}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/guidelines"
+            className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400"
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <span>View Official Guidelines</span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleResetForm}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-900"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <span>Register Another Team</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <FormProgress
+        currentStep={currentStep}
+        maxVisitedStep={maxVisitedStep}
+        onStepSelect={(step) => goToStep(step)}
+      />
+
+      <form
+        onSubmit={handleSubmit(onValidSubmit)}
+        noValidate
+        className="rounded-xl border border-slate-800/90 bg-[#0b1120]/95 p-6 shadow-xl sm:p-8"
+      >
+        {currentStep === 1 && (
+          <TeamInformationForm
+            register={register}
+            errors={errors.teamInfo}
+          />
+        )}
+
+        {currentStep === 2 && (
+          <TeamLeaderForm register={register} errors={errors.leader} />
+        )}
+
+        {currentStep === 3 && (
+          <TeamMembersForm
+            fields={fields}
+            register={register}
+            errors={errors.members}
+            leaderName={leaderFullName}
+            onAddMember={handleAddMember}
+            onRemoveMember={handleRemoveMember}
+          />
+        )}
+
+        {currentStep === 4 && (
+          <>
+            <RegistrationReview
+              data={currentValues}
+              register={register}
+              confirmationError={errors.confirmationAccepted?.message}
+              duplicateSummaryError={duplicateSummaryError}
+              onEditStep={(step) => goToStep(step)}
+            />
+            {submissionError && (
+              <div
+                role="alert"
+                className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+              >
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+                  aria-hidden="true"
+                />
+                <span>{submissionError}</span>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Step Navigation Footer */}
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-800/80 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            {currentStep > 1 ? (
+              <button
+                type="button"
+                onClick={handlePreviousStep}
+                disabled={isSubmitting}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+            ) : (
+              <Link
+                href="/guidelines"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-800 px-4 py-2.5 text-xs font-medium text-slate-400 transition-colors hover:border-slate-700 hover:text-slate-200 sm:w-auto"
+              >
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Read Guidelines First</span>
+              </Link>
+            )}
+          </div>
+
+          <div>
+            {currentStep < 4 ? (
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:w-auto"
+              >
+                <span>
+                  {currentStep === 3 ? "Review Registration" : "Continue"}
+                </span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={isSubmitting || Boolean(duplicateSummaryError)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Registering Team...</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Register Team</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}
