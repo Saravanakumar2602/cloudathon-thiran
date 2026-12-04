@@ -375,9 +375,20 @@ export default function GuidelinesPage() {
                           {stage.title}
                         </h3>
                       </div>
-                      <span className="font-mono text-xs font-medium text-ink-muted">
-                        Stage 0{index + 1}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span
+                          className={`rounded-md border px-2 py-0.5 font-semibold ${
+                            stage.mode === "Offline (On-Campus)"
+                              ? "border-crimson/20 bg-crimson-soft text-crimson"
+                              : "border-royal/20 bg-royal-soft/70 text-glacier-navy"
+                          }`}
+                        >
+                          {stage.mode}
+                        </span>
+                        <span className="text-ink-muted">
+                          {stage.dateLabel}
+                        </span>
+                      </div>
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-ink-body">
                       {stage.summary}

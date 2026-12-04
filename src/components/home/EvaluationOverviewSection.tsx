@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarClock, Globe, MapPin } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { EVALUATION_STAGES } from "@/data/event";
 
@@ -20,7 +20,7 @@ export default function EvaluationOverviewSection() {
           <SectionHeading
             eyebrow="Evaluation Overview"
             title="Three-Stage Technical Evaluation"
-            description="Structured reviews across problem validation, prototype progress, and final live demo."
+            description="Online registration and Google Meet review followed by the offline on-campus hackathon finale."
           />
           <Link
             href="/guidelines#evaluation-criteria"
@@ -32,30 +32,48 @@ export default function EvaluationOverviewSection() {
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          {EVALUATION_STAGES.map((stage, index) => (
-            <article
-              key={stage.round}
-              className="flex h-full flex-col rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm transition-all hover:border-royal/40 hover:shadow-md"
-            >
-              <div className="flex items-center justify-between border-b border-glacier-mist/60 pb-3.5">
-                <span
-                  className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${STAGE_ACCENTS[index % STAGE_ACCENTS.length]}`}
-                >
-                  {stage.round}
-                </span>
-                <span className="font-mono text-xs font-medium text-ink-muted">
-                  Stage 0{index + 1}
-                </span>
-              </div>
+          {EVALUATION_STAGES.map((stage, index) => {
+            const isOffline = stage.mode === "Offline (On-Campus)";
+            const ModeIcon = isOffline ? MapPin : Globe;
+            return (
+              <article
+                key={stage.round}
+                className="flex h-full flex-col justify-between rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm transition-all hover:border-royal/40 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center justify-between border-b border-glacier-mist/60 pb-3.5">
+                    <span
+                      className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${STAGE_ACCENTS[index % STAGE_ACCENTS.length]}`}
+                    >
+                      {stage.round}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                        isOffline
+                          ? "border-crimson/20 bg-crimson-soft text-crimson"
+                          : "border-royal/20 bg-royal-soft/70 text-glacier-navy"
+                      }`}
+                    >
+                      <ModeIcon className="h-3 w-3" aria-hidden="true" />
+                      <span>{stage.mode}</span>
+                    </span>
+                  </div>
 
-              <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-ink">
-                {stage.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-body">
-                {stage.summary}
-              </p>
-            </article>
-          ))}
+                  <h3 className="mt-4 font-display text-base font-semibold leading-snug text-ink sm:text-lg">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                    {stage.summary}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex items-center gap-1.5 border-t border-glacier-mist/50 pt-3 font-mono text-xs font-medium text-ink-muted">
+                  <CalendarClock className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
+                  <span>{stage.dateLabel}</span>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

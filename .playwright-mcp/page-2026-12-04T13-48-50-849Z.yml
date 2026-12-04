@@ -1,0 +1,222 @@
+- generic [active] [ref=f24e1]:
+  - banner [ref=f24e2]:
+    - generic [ref=f24e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f24e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=f24e5]
+        - generic [ref=f24e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=f24e8]:
+        - link "Home" [ref=f24e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f24e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f24e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f24e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=f24e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=f24e18]:
+    - generic [ref=f24e21]:
+      - generic [ref=f24e22]:
+        - generic [ref=f24e23]:
+          - generic [ref=f24e24]:
+            - generic [ref=f24e25]: Department of IT & CSBS
+            - generic [aria-hidden] [ref=f24e26]: •
+            - generic [ref=f24e27]: Sri Eshwar College of Engineering
+          - generic [ref=f24e28]:
+            - img "Sri Eshwar Thiran 2027 logo" [ref=f24e30]
+            - heading "THIRAN 2027 – CLOUDATHON 2027" [level=1] [ref=f24e31]:
+              - generic [ref=f24e32]: THIRAN 2027 –
+              - text: CLOUDATHON 2027
+            - paragraph [ref=f24e33]: Developing innovative, scalable, and sustainable cloud-based solutions to address real-world challenges.
+            - paragraph [ref=f24e34]: Hosted at Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India. Build and demonstrate a working cloud prototype aligned with the UN Sustainable Development Goals.
+        - generic [ref=f24e35]:
+          - link "Register Your Team" [ref=f24e36] [cursor=pointer]:
+            - /url: /register
+          - link "Explore Guidelines" [ref=f24e40] [cursor=pointer]:
+            - /url: /guidelines
+          - link "Get Tickets" [ref=f24e44] [cursor=pointer]:
+            - /url: https://www.theticket9.com/event/thiran-2027
+      - generic [ref=f24e49]:
+        - generic [ref=f24e50]:
+          - paragraph [ref=f24e51]: Event Snapshot
+          - generic [ref=f24e52]: On-Campus
+        - generic [ref=f24e53]:
+          - generic [ref=f24e60]:
+            - paragraph [ref=f24e61]: 8 Hours
+            - paragraph [ref=f24e62]: On-Campus Hackathon
+          - generic [ref=f24e71]:
+            - paragraph [ref=f24e72]: 4–6 Members
+            - paragraph [ref=f24e73]: Per Student Team
+          - generic [ref=f24e79]:
+            - paragraph [ref=f24e80]: AWS · Azure · GCP · OCI
+            - paragraph [ref=f24e81]: Approved Cloud Platforms
+          - generic [ref=f24e89]:
+            - paragraph [ref=f24e90]: 12 Domains
+            - paragraph [ref=f24e91]: 17 UN SDG Aligned
+        - generic [ref=f24e92]:
+          - generic [ref=f24e99]:
+            - paragraph [ref=f24e100]: Official Presentation Deck
+            - paragraph [ref=f24e101]: Max 10 slides • Required for Round 1 & Final
+          - link "Download PPT Template (58 KB)" [ref=f24e102] [cursor=pointer]:
+            - /url: /ppt/Cloudathon_2027_Presentation_Template.pptx
+            - generic [ref=f24e106]: Download PPT Template
+            - generic [ref=f24e107]: (58 KB)
+    - generic [ref=f24e110]:
+      - generic [ref=f24e111]:
+        - generic [ref=f24e112]:
+          - paragraph [ref=f24e113]: About Cloudathon 2027
+          - heading "From Problem Statement to Live Cloud Prototype" [level=2] [ref=f24e114]
+          - paragraph [ref=f24e115]: Organized under THIRAN 2027 by the Department of IT & CSBS, student teams collaborate across AI/ML, IoT, Cybersecurity, Big Data, and Cloud DevOps during an intensive 8-hour on-campus hackathon.
+        - generic [ref=f24e116]:
+          - paragraph [ref=f24e117]: Supported Cloud Platforms
+          - generic [ref=f24e118]:
+            - generic [ref=f24e119]: Amazon Web Services (AWS)
+            - generic [ref=f24e120]: Microsoft Azure
+            - generic [ref=f24e121]: Google Cloud Platform (GCP)
+            - generic [ref=f24e122]: Oracle Cloud Infrastructure (OCI)
+      - generic [ref=f24e123]:
+        - paragraph [ref=f24e124]: Participation At A Glance
+        - list [ref=f24e125]:
+          - listitem [ref=f24e126]:
+            - generic [ref=f24e130]: Open to engineering students in teams of 4–6 members
+          - listitem [ref=f24e131]:
+            - generic [ref=f24e135]: Unique problem statement with working cloud MVP
+          - listitem [ref=f24e136]:
+            - generic [ref=f24e140]: Meaningful integration of at least one cloud platform
+          - listitem [ref=f24e141]:
+            - generic [ref=f24e145]: Aligned with the 17 UN Sustainable Development Goals
+        - link "Read full rules & deliverables" [ref=f24e147] [cursor=pointer]:
+          - /url: /guidelines
+    - generic [ref=f24e152]:
+      - generic [ref=f24e153]:
+        - generic [ref=f24e154]:
+          - paragraph [ref=f24e155]: Technology Domains
+          - heading "12 Official Project Domains" [level=2] [ref=f24e156]
+          - paragraph [ref=f24e157]: Choose one primary domain or combine multiple tracks for integrated solutions.
+        - link "Explore domain details" [ref=f24e158] [cursor=pointer]:
+          - /url: /guidelines#project-domains
+      - button "All 12 Official Project Domains D01 – D12 Click to view all 12 eligible hackathon domains" [ref=f24e163] [cursor=pointer]:
+        - generic [ref=f24e170]:
+          - generic [ref=f24e171]:
+            - generic [ref=f24e172]: All 12 Official Project Domains
+            - generic [ref=f24e173]: D01 – D12
+          - paragraph [ref=f24e174]: Click to view all 12 eligible hackathon domains
+    - generic [ref=f24e179]:
+      - generic [ref=f24e180]:
+        - generic [ref=f24e181]:
+          - paragraph [ref=f24e182]: Evaluation Overview
+          - heading "Three-Stage Technical Evaluation" [level=2] [ref=f24e183]
+          - paragraph [ref=f24e184]: Online registration and Google Meet review followed by the offline on-campus hackathon finale.
+        - link "View 100-mark evaluation rubric" [ref=f24e185] [cursor=pointer]:
+          - /url: /guidelines#evaluation-criteria
+      - generic [ref=f24e189]:
+        - article [ref=f24e190]:
+          - generic [ref=f24e191]:
+            - generic [ref=f24e192]:
+              - generic [ref=f24e193]: Round 1
+              - generic [ref=f24e194]: Online
+            - heading "Online Registration & PPT Submission" [level=3] [ref=f24e199]
+            - paragraph [ref=f24e200]: Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.
+          - generic [ref=f24e201]: "Date: To Be Announced"
+        - article [ref=f24e207]:
+          - generic [ref=f24e208]:
+            - generic [ref=f24e209]:
+              - generic [ref=f24e210]: Round 2
+              - generic [ref=f24e211]: Online
+            - heading "Online Review & Presentation" [level=3] [ref=f24e216]
+            - paragraph [ref=f24e217]: Live online presentation and technical review conducted via Google Meet to evaluate architecture, feasibility, and readiness.
+          - generic [ref=f24e218]: "Date: To Be Announced"
+        - article [ref=f24e224]:
+          - generic [ref=f24e225]:
+            - generic [ref=f24e226]:
+              - generic [ref=f24e227]: Round 3
+              - generic [ref=f24e228]: Offline (On-Campus)
+            - heading "Final On-Campus Hackathon" [level=3] [ref=f24e233]
+            - paragraph [ref=f24e234]: "Phase 1 (FN): Prototype Development & Technical Review. Phase 2 (AN): Final Demonstration & Evaluation."
+          - generic [ref=f24e235]: On-Campus • 8 Hours
+    - generic [ref=f24e242]:
+      - generic [ref=f24e243]:
+        - generic [ref=f24e244]:
+          - paragraph [ref=f24e245]: Awards & Recognition
+          - heading "Six Official Award Categories" [level=2] [ref=f24e246]
+          - paragraph [ref=f24e247]: Honoring top overall teams alongside standout cloud architecture, AI/ML, and social impact.
+        - link "View award details" [ref=f24e248] [cursor=pointer]:
+          - /url: /guidelines#awards-recognition
+      - generic [ref=f24e252]:
+        - generic [ref=f24e261]:
+          - generic [ref=f24e262]: Top Honors
+          - heading "Overall Winner" [level=3] [ref=f24e263]
+          - paragraph [ref=f24e264]: Awarded to the highest-scoring team demonstrating exceptional engineering execution, cloud architecture, and real-world impact.
+        - generic [ref=f24e273]:
+          - generic [ref=f24e274]: Top Honors
+          - heading "First Runner-Up" [level=3] [ref=f24e275]
+          - paragraph [ref=f24e276]: Recognizes the second highest-ranking team for strong technical depth, functional prototype delivery, and presentation clarity.
+        - generic [ref=f24e285]:
+          - generic [ref=f24e286]: Top Honors
+          - heading "Second Runner-Up" [level=3] [ref=f24e287]
+          - paragraph [ref=f24e288]: Honors the third-placed team for well-structured cloud implementation, originality, and problem validation.
+        - generic [ref=f24e294]:
+          - generic [ref=f24e295]: Special Category
+          - heading "Best Cloud-Native Solution" [level=3] [ref=f24e296]
+          - paragraph [ref=f24e297]: Recognizes exemplary use of cloud-native patterns, microservices, serverless computing, IaC, and scalable deployment.
+        - generic [ref=f24e303]:
+          - generic [ref=f24e304]: Special Category
+          - heading "Best AI/ML Integration" [level=3] [ref=f24e305]
+          - paragraph [ref=f24e306]: Awarded for impactful, well-engineered integration of machine learning, generative AI, or intelligent agent workflows.
+        - generic [ref=f24e312]:
+          - generic [ref=f24e313]: Special Category
+          - heading "Best Social Impact Solution" [level=3] [ref=f24e314]
+          - paragraph [ref=f24e315]: Honors the solution demonstrating the strongest alignment with the UN Sustainable Development Goals and societal benefit.
+    - generic [ref=f24e319]:
+      - generic [ref=f24e320]:
+        - paragraph [ref=f24e321]: THIRAN 2027 – CLOUDATHON
+        - heading "Ready to Register Your Team?" [level=2] [ref=f24e322]
+        - paragraph [ref=f24e323]: Submit your team details on the portal and grab individual event tickets on Ticket9 for all participating members.
+      - generic [ref=f24e324]:
+        - link "Register Team" [ref=f24e325] [cursor=pointer]:
+          - /url: /register
+        - link "Read Guidelines" [ref=f24e329] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Get Tickets" [ref=f24e333] [cursor=pointer]:
+          - /url: https://www.theticket9.com/event/thiran-2027
+  - contentinfo [ref=f24e337]:
+    - generic [ref=f24e338]:
+      - generic [ref=f24e339]:
+        - generic [ref=f24e340]:
+          - generic [ref=f24e341]:
+            - paragraph [ref=f24e342]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f24e343]
+            - paragraph [ref=f24e344]: Organized by the Department of IT & CSBS
+            - paragraph [ref=f24e345]: Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=f24e347]
+        - generic [ref=f24e348]:
+          - heading "Quick Navigation" [level=3] [ref=f24e349]
+          - list [ref=f24e350]:
+            - listitem [ref=f24e351]:
+              - link "Home" [ref=f24e352] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f24e353]:
+              - link "Guidelines" [ref=f24e354] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f24e355]:
+              - link "Register" [ref=f24e356] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f24e357]:
+              - link "Submit PPT" [ref=f24e358] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=f24e359]:
+              - link "Get Tickets" [ref=f24e360] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=f24e361]:
+          - heading "Event Framework" [level=3] [ref=f24e362]
+          - list [ref=f24e363]:
+            - listitem [ref=f24e364]: 8-Hour On-Campus Hackathon
+            - listitem [ref=f24e365]: 4–6 Members per Team
+            - listitem [ref=f24e366]: AWS • Azure • GCP • OCI
+            - listitem [ref=f24e367]: Aligned with 17 UN SDGs
+      - generic [ref=f24e368]:
+        - paragraph [ref=f24e369]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f24e370]: Department of IT & CSBS
+  - button "Scroll to top"
