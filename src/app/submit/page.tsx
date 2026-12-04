@@ -60,6 +60,7 @@ export default async function SubmitPage() {
           </>
         }
         maxWidth="4xl"
+        compact
         badges={
           <>
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-ice/25 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
@@ -80,7 +81,7 @@ export default async function SubmitPage() {
         }
       />
 
-      <section className="py-10 sm:py-14">
+      <section className="py-6 sm:py-8">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SubmissionPortalClient
             initialRules={rules}

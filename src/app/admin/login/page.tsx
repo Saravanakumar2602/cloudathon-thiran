@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { Lock } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 import AdminLoginForm from "@/components/admin/AdminLoginForm";
 import { EVENT_BRANDING } from "@/data/event";
 import { getAdminSession } from "@/lib/auth/admin-session";
@@ -18,22 +20,27 @@ export default async function AdminLoginPage() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-canvas-soft pb-16 pt-28 sm:pb-24 sm:pt-32">
-      <div className="relative mx-auto max-w-md px-4 sm:px-6">
-        <div className="mb-6 text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-crimson">
-            {EVENT_BRANDING.fullTitle}
-          </p>
-          <h1 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
-            Admin Portal
-          </h1>
-          <p className="mt-1.5 text-sm text-ink-muted">
-            {EVENT_BRANDING.institution} • {EVENT_BRANDING.department}
-          </p>
-        </div>
+    <div className="bg-canvas-soft">
+      <PageHeader
+        eyebrow={EVENT_BRANDING.fullTitle}
+        eyebrowSecondary={EVENT_BRANDING.institution}
+        title="Admin Portal"
+        description={`Authorized committee sign-in for ${EVENT_BRANDING.department} organizers.`}
+        maxWidth="4xl"
+        compact
+        badges={
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-ice/25 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
+            <Lock className="h-3.5 w-3.5 text-glacier-sky" aria-hidden="true" />
+            Protected Committee Access
+          </span>
+        }
+      />
 
-        <AdminLoginForm />
-      </div>
-    </section>
+      <section className="py-8 sm:py-12">
+        <div className="mx-auto max-w-md px-4 sm:px-6">
+          <AdminLoginForm />
+        </div>
+      </section>
+    </div>
   );
 }
