@@ -44,21 +44,21 @@ export default function FormProgress({
                 aria-current={isActive ? "step" : undefined}
                 className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors ${
                   isActive
-                    ? "border-sky-400/80 bg-sky-500/10 text-white"
+                    ? "border-royal bg-royal-soft text-ink shadow-sm"
                     : isCompleted
-                    ? "border-emerald-500/35 bg-emerald-500/5 text-slate-200 hover:border-emerald-400/60"
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-400"
                     : canNavigate
-                    ? "border-slate-700 bg-[#0b1120] text-slate-200 hover:border-slate-600"
-                    : "cursor-default border-slate-800/90 bg-[#0b1120]/60 text-slate-500"
+                    ? "border-slate-300 bg-white text-ink hover:border-slate-400"
+                    : "cursor-default border-slate-200 bg-canvas-muted text-ink-muted"
                 }`}
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold ${
                     isActive
-                      ? "bg-sky-500 text-slate-950"
+                      ? "bg-royal text-white"
                       : isCompleted
-                      ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                      : "border border-slate-700 bg-slate-900 text-slate-400"
+                      ? "border border-emerald-300 bg-emerald-100 text-emerald-800"
+                      : "border border-slate-300 bg-white text-ink-muted"
                   }`}
                 >
                   {isCompleted ? (
@@ -68,7 +68,7 @@ export default function FormProgress({
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
                     Step 0{item.step}
                   </p>
                   <p className="truncate text-xs font-semibold sm:text-sm">

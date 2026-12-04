@@ -17,31 +17,31 @@ export default function AdminKpiCards({ kpis }: AdminKpiCardsProps) {
       label: "Total Teams",
       value: kpis.totalTeams,
       icon: Layers,
-      accent: "border-sky-500/30 bg-sky-500/10 text-sky-400",
+      accent: "border-blue-200 bg-blue-50 text-royal",
     },
     {
       label: "Total Participants",
       value: kpis.totalParticipants,
       icon: Users,
-      accent: "border-violet-500/30 bg-violet-500/10 text-violet-300",
+      accent: "border-rose-200 bg-rose-50 text-crimson",
     },
     {
       label: "Shortlisted Teams",
       value: kpis.shortlistedTeams,
       icon: CheckCircle2,
-      accent: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+      accent: "border-emerald-200 bg-emerald-50 text-emerald-700",
     },
     {
       label: "Pending Review",
       value: kpis.pendingReviewTeams,
       icon: Clock,
-      accent: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+      accent: "border-amber-200 bg-amber-50 text-amber-700",
     },
     {
       label: "Rejected Teams",
       value: kpis.rejectedTeams,
       icon: XCircle,
-      accent: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+      accent: "border-rose-200 bg-rose-50 text-rose-700",
     },
   ] as const;
 
@@ -52,10 +52,10 @@ export default function AdminKpiCards({ kpis }: AdminKpiCardsProps) {
         return (
           <div
             key={card.label}
-            className="rounded-xl border border-slate-800/90 bg-[#0b1120] p-5"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
                 {card.label}
               </p>
               <div
@@ -64,7 +64,7 @@ export default function AdminKpiCards({ kpis }: AdminKpiCardsProps) {
                 <Icon className="h-4 w-4" aria-hidden="true" />
               </div>
             </div>
-            <p className="mt-3 font-display text-3xl font-bold text-white">
+            <p className="mt-3 font-display text-3xl font-bold text-ink">
               {card.value}
             </p>
           </div>

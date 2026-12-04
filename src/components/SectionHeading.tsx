@@ -15,14 +15,14 @@ export default function SectionHeading({
 
   return (
     <div className={alignment}>
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-sky-400">
+      <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-crimson">
         {eyebrow}
       </p>
-      <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+      <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-ink-body sm:text-base">
           {description}
         </p>
       )}

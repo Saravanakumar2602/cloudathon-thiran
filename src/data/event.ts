@@ -62,26 +62,22 @@ export const PPT_TEMPLATE_CONFIG: PptTemplateConfig = {
 
 export const EVENT_BRANDING = {
   parentEvent: "THIRAN 2027",
+  parentTagline: "Confluence of Talents",
   eventName: "CLOUDATHON 2027",
   fullTitle: "THIRAN 2027 – CLOUDATHON",
-  tagline: "Innovate. Build. Deploy. Transform.",
+  tagline:
+    "Developing innovative, scalable, and sustainable cloud-based solutions to address real-world challenges.",
   institution: "Sri Eshwar College of Engineering",
   department: "Department of IT & CSBS",
   location: "Coimbatore, Tamil Nadu, India",
   durationLabel: "8-Hour On-Campus Hackathon",
   teamSizeLabel: "4–6 Members per Team",
   logos: {
-    institution: {
-      src: "/images/sece-logo.svg",
-      alt: "Sri Eshwar College of Engineering logo",
-      width: 160,
-      height: 48,
-    },
     event: {
-      src: "/images/thiran-logo.svg",
-      alt: "Thiran 2027 logo",
-      width: 160,
-      height: 48,
+      src: "/images/logo-BIXcJAuK.png",
+      alt: "Sri Eshwar Thiran 2027 logo",
+      width: 1348,
+      height: 617,
     },
   },
 } as const;

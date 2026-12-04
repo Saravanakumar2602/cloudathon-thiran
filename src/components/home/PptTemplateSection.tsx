@@ -12,7 +12,7 @@ export default function PptTemplateSection({
   return (
     <section
       id="presentation-template"
-      className="border-b border-slate-800/80 bg-[#060913] py-16 sm:py-20"
+      className="border-b border-slate-200 bg-canvas-soft py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading

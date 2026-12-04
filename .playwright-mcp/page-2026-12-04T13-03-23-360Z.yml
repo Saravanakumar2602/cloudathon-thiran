@@ -1,0 +1,227 @@
+- generic [active] [ref=e1]:
+  - banner:
+    - navigation "Primary navigation" [ref=e4]:
+      - generic [ref=e5]:
+        - button "Menu" [ref=e6] [cursor=pointer]:
+          - generic [ref=e10]:
+            - generic [ref=e11]: Menu
+            - generic [aria-hidden] [ref=e12]: Close
+        - link "THIRAN 2027 – CLOUDATHON Home" [ref=e13] [cursor=pointer]:
+          - /url: /
+          - img "Sri Eshwar Thiran 2027 logo" [ref=e14]
+        - link "Get Tickets" [ref=e15] [cursor=pointer]:
+          - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=e16]:
+    - region "A grainy mesh gradient under hairline drafting guides" [ref=e17]:
+      - generic:
+        - generic:
+          - generic [ref=e19]:
+            - generic [ref=e20]:
+              - generic [ref=e21]: THIRAN 2027
+              - generic [aria-hidden] [ref=e22]: •
+              - generic [ref=e23]: Confluence of Talents
+              - generic [aria-hidden] [ref=e24]: •
+              - generic [ref=e25]: Department of IT & CSBS
+            - generic [ref=e26]:
+              - heading "THIRAN 2027 – CLOUDATHON" [level=1] [ref=e27]
+              - paragraph [ref=e28]: Developing innovative, scalable, and sustainable cloud-based solutions to address real-world challenges.
+              - paragraph [ref=e29]: Hosted by Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India. Build and demonstrate a working cloud prototype aligned with the UN Sustainable Development Goals.
+            - generic [ref=e30]:
+              - link "Explore Guidelines" [ref=e31] [cursor=pointer]:
+                - /url: /guidelines
+              - link "Register Your Team" [ref=e35] [cursor=pointer]:
+                - /url: /register
+              - link "Get Tickets" [ref=e39] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+            - link "Download PPT Template • Official Deck (Max 10 Slides)" [ref=e44] [cursor=pointer]:
+              - /url: /ppt/Cloudathon_2027_Presentation_Template.pptx
+              - generic [ref=e48]: Download PPT Template
+              - generic [ref=e49]: • Official Deck (Max 10 Slides)
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - paragraph [ref=e52]: 8 Hours
+              - paragraph [ref=e53]: On-Campus Hackathon
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: 4–6 Members
+              - paragraph [ref=e56]: Per Student Team
+            - generic [ref=e57]:
+              - paragraph [ref=e58]: AWS · Azure · GCP · OCI
+              - paragraph [ref=e59]: Cloud Platforms
+            - generic [ref=e60]:
+              - paragraph [ref=e61]: 12 Domains
+              - paragraph [ref=e62]: 17 UN SDG Aligned
+    - generic [ref=e65]:
+      - generic [ref=e66]:
+        - generic [ref=e67]:
+          - paragraph [ref=e68]: About Cloudathon 2027
+          - heading "From Problem Statement to Live Cloud Prototype" [level=2] [ref=e69]
+          - paragraph [ref=e70]: Organized under THIRAN 2027 by the Department of IT & CSBS, student teams collaborate across AI/ML, IoT, Cybersecurity, Big Data, and Cloud DevOps during an intensive 8-hour on-campus hackathon.
+        - generic [ref=e71]:
+          - generic [ref=e72]: Amazon Web Services (AWS)
+          - generic [ref=e73]: Microsoft Azure
+          - generic [ref=e74]: Google Cloud Platform (GCP)
+          - generic [ref=e75]: Oracle Cloud Infrastructure (OCI)
+      - generic [ref=e76]:
+        - paragraph [ref=e77]: Participation At A Glance
+        - list [ref=e78]:
+          - listitem [ref=e79]:
+            - generic [ref=e83]: Open to engineering students in teams of 4–6 members
+          - listitem [ref=e84]:
+            - generic [ref=e88]: Unique problem statement with working cloud MVP
+          - listitem [ref=e89]:
+            - generic [ref=e93]: Meaningful integration of at least one cloud platform
+          - listitem [ref=e94]:
+            - generic [ref=e98]: Aligned with the 17 UN Sustainable Development Goals
+        - link "Read full rules & deliverables" [ref=e100] [cursor=pointer]:
+          - /url: /guidelines
+    - generic [ref=e105]:
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - paragraph [ref=e108]: Technology Domains
+          - heading "12 Official Project Domains" [level=2] [ref=e109]
+          - paragraph [ref=e110]: Choose one primary domain or combine multiple tracks for integrated solutions.
+        - link "Explore domain details" [ref=e111] [cursor=pointer]:
+          - /url: /guidelines#project-domains
+      - generic [ref=e115]:
+        - generic [ref=e128]:
+          - paragraph [ref=e129]: D01
+          - heading "Artificial Intelligence and Machine Learning" [level=3] [ref=e130]
+        - generic [ref=e135]:
+          - paragraph [ref=e136]: D02
+          - heading "Cloud Computing and Serverless Applications" [level=3] [ref=e137]
+        - generic [ref=e143]:
+          - paragraph [ref=e144]: D03
+          - heading "Internet of Things and Smart Systems" [level=3] [ref=e145]
+        - generic [ref=e150]:
+          - paragraph [ref=e151]: D04
+          - heading "Cybersecurity and Digital Forensics" [level=3] [ref=e152]
+        - generic [ref=e159]:
+          - paragraph [ref=e160]: D05
+          - heading "Big Data Analytics and Business Intelligence" [level=3] [ref=e161]
+        - generic [ref=e167]:
+          - paragraph [ref=e168]: D06
+          - heading "Smart Healthcare and Medical Technology" [level=3] [ref=e169]
+        - generic [ref=e176]:
+          - paragraph [ref=e177]: D07
+          - heading "Smart Agriculture and Environmental Sustainability" [level=3] [ref=e178]
+        - generic [ref=e185]:
+          - paragraph [ref=e186]: D08
+          - heading "Smart Cities and Transportation" [level=3] [ref=e187]
+        - generic [ref=e192]:
+          - paragraph [ref=e193]: D09
+          - heading "Industry 4.0 and Industrial Automation" [level=3] [ref=e194]
+        - generic [ref=e200]:
+          - paragraph [ref=e201]: D10
+          - heading "Blockchain and Decentralized Applications" [level=3] [ref=e202]
+        - generic [ref=e207]:
+          - paragraph [ref=e208]: D11
+          - heading "Generative AI and Intelligent Agents" [level=3] [ref=e209]
+        - generic [ref=e214]:
+          - paragraph [ref=e215]: D12
+          - heading "Disaster Management and Public Safety" [level=3] [ref=e216]
+    - generic [ref=e218]:
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - paragraph [ref=e221]: Evaluation Overview
+          - heading "Three-Stage Technical Evaluation" [level=2] [ref=e222]
+          - paragraph [ref=e223]: Structured reviews across problem validation, prototype progress, and final live demo.
+        - link "View 100-mark evaluation rubric" [ref=e224] [cursor=pointer]:
+          - /url: /guidelines#evaluation-criteria
+      - generic [ref=e228]:
+        - article [ref=e229]:
+          - generic [ref=e230]:
+            - generic [ref=e231]: Round 1
+            - generic [ref=e232]: Stage 01
+          - heading "Idea Presentation and Problem Validation" [level=3] [ref=e233]
+          - paragraph [ref=e234]: Initial evaluation of problem clarity, domain relevance, cloud architecture plan, and originality of the proposed solution.
+        - article [ref=e235]:
+          - generic [ref=e236]:
+            - generic [ref=e237]: Round 2
+            - generic [ref=e238]: Stage 02
+          - heading "Prototype Development and Technical Review" [level=3] [ref=e239]
+          - paragraph [ref=e240]: Mid-hackathon technical checkpoint assessing active cloud implementation, code quality, security practices, and progress toward an MVP.
+        - article [ref=e241]:
+          - generic [ref=e242]:
+            - generic [ref=e243]: Round 3
+            - generic [ref=e244]: Stage 03
+          - heading "Final Demonstration and Project Evaluation" [level=3] [ref=e245]
+          - paragraph [ref=e246]: Live functional demonstration of the deployed application, architecture walkthrough, and final jury scoring across the 100-mark rubric.
+    - generic [ref=e248]:
+      - generic [ref=e249]:
+        - generic [ref=e250]:
+          - paragraph [ref=e251]: Awards & Recognition
+          - heading "Six Official Award Categories" [level=2] [ref=e252]
+          - paragraph [ref=e253]: Honoring top overall teams alongside standout cloud architecture, AI/ML, and social impact.
+        - link "View award details" [ref=e254] [cursor=pointer]:
+          - /url: /guidelines#awards-recognition
+      - generic [ref=e258]:
+        - generic [ref=e267]:
+          - generic [ref=e268]: Top Honors
+          - heading "Overall Winner" [level=3] [ref=e269]
+        - generic [ref=e278]:
+          - generic [ref=e279]: Top Honors
+          - heading "First Runner-Up" [level=3] [ref=e280]
+        - generic [ref=e289]:
+          - generic [ref=e290]: Top Honors
+          - heading "Second Runner-Up" [level=3] [ref=e291]
+        - generic [ref=e297]:
+          - generic [ref=e298]: Special Category
+          - heading "Best Cloud-Native Solution" [level=3] [ref=e299]
+        - generic [ref=e305]:
+          - generic [ref=e306]: Special Category
+          - heading "Best AI/ML Integration" [level=3] [ref=e307]
+        - generic [ref=e313]:
+          - generic [ref=e314]: Special Category
+          - heading "Best Social Impact Solution" [level=3] [ref=e315]
+    - region "A grainy mesh gradient under hairline drafting guides" [ref=e318]:
+      - generic [ref=e321]:
+        - generic [ref=e322]:
+          - paragraph [ref=e323]: THIRAN 2027 – CLOUDATHON
+          - heading "Ready to Register Your Team?" [level=2] [ref=e324]
+          - paragraph [ref=e325]: Submit your team details on the portal and grab individual event tickets on Ticket9 for all participating members.
+        - generic [ref=e326]:
+          - link "Proceed to Registration" [ref=e327] [cursor=pointer]:
+            - /url: /register
+          - link "Read Complete Guidelines" [ref=e331] [cursor=pointer]:
+            - /url: /guidelines
+          - link "Get Tickets" [ref=e335] [cursor=pointer]:
+            - /url: https://www.theticket9.com/event/thiran-2027
+  - contentinfo [ref=e339]:
+    - generic [ref=e340]:
+      - generic [ref=e341]:
+        - generic [ref=e342]:
+          - generic [ref=e343]:
+            - paragraph [ref=e344]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=e345]
+            - paragraph [ref=e346]: Organized by the Department of IT & CSBS
+            - paragraph [ref=e347]: Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=e349]
+        - generic [ref=e350]:
+          - heading "Quick Navigation" [level=3] [ref=e351]
+          - list [ref=e352]:
+            - listitem [ref=e353]:
+              - link "Home" [ref=e354] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e355]:
+              - link "Guidelines" [ref=e356] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=e357]:
+              - link "Register" [ref=e358] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=e359]:
+              - link "Submit PPT" [ref=e360] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=e361]:
+              - link "Get Tickets" [ref=e362] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=e363]:
+          - heading "Event Framework" [level=3] [ref=e364]
+          - list [ref=e365]:
+            - listitem [ref=e366]: 8-Hour On-Campus Hackathon
+            - listitem [ref=e367]: 4–6 Members per Team
+            - listitem [ref=e368]: AWS • Azure • GCP • OCI
+            - listitem [ref=e369]: Aligned with 17 UN SDGs
+      - generic [ref=e370]:
+        - paragraph [ref=e371]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=e372]: Department of IT & CSBS
+  - button "Scroll to top"

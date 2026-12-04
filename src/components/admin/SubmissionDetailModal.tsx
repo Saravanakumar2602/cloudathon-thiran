@@ -16,10 +16,10 @@ import {
 } from "@/types/submission";
 
 const REVIEW_BADGE_STYLES: Record<string, string> = {
-  submitted: "border-sky-500/35 bg-sky-500/10 text-sky-300",
-  "under review": "border-amber-500/35 bg-amber-500/10 text-amber-300",
-  accepted: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
-  rejected: "border-rose-500/35 bg-rose-500/10 text-rose-300",
+  submitted: "border-blue-200 bg-blue-50 text-blue-800",
+  "under review": "border-amber-200 bg-amber-50 text-amber-800",
+  accepted: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  rejected: "border-rose-200 bg-rose-50 text-rose-800",
 };
 
 function formatBytes(bytes: number): string {
@@ -135,16 +135,16 @@ export default function SubmissionDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="submission-detail-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
     >
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-slate-700 bg-[#0b1120] shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-800 bg-[#070b17] px-6 py-4">
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-canvas-soft px-6 py-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs font-semibold text-sky-400">
+              <span className="font-mono text-xs font-semibold text-royal">
                 {submission.submissionId}
               </span>
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-ink-muted">
                 Team {submission.teamId}
               </span>
               <span
@@ -155,7 +155,7 @@ export default function SubmissionDetailModal({
             </div>
             <h2
               id="submission-detail-title"
-              className="mt-1 font-display text-xl font-bold text-white"
+              className="mt-1 font-display text-xl font-bold text-ink"
             >
               {submission.teamName}
             </h2>
@@ -165,7 +165,7 @@ export default function SubmissionDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close submission details"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-ink-body hover:border-slate-400 hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -173,15 +173,15 @@ export default function SubmissionDetailModal({
 
         <div className="space-y-6 p-6">
           {/* Active File & Secure Download */}
-          <section className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800 bg-[#060913]/90 p-5 sm:flex-row sm:items-center">
+          <section className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-canvas-soft p-5 sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-400">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-royal">
                 Active Presentation (Version {submission.version})
               </p>
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-ink">
                 {submission.originalFilename}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-ink-muted">
                 {formatBytes(submission.fileSizeBytes)} • Updated{" "}
                 {formatTime(submission.lastUpdated)}
               </p>
@@ -191,7 +191,7 @@ export default function SubmissionDetailModal({
               href={`/api/admin/submissions/${encodeURIComponent(
                 submission.submissionId
               )}/download`}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-royal px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download PPT (.pptx)</span>
@@ -199,8 +199,8 @@ export default function SubmissionDetailModal({
           </section>
 
           {/* Review Status & Remarks */}
-          <section className="space-y-4 rounded-xl border border-slate-800 bg-[#060913]/85 p-5">
-            <h3 className="font-display text-sm font-semibold text-white">
+          <section className="space-y-4 rounded-xl border border-slate-200 bg-canvas-soft p-5">
+            <h3 className="font-display text-sm font-semibold text-ink">
               PPT Review Status &amp; Remarks
             </h3>
 
@@ -208,7 +208,7 @@ export default function SubmissionDetailModal({
               <div className="space-y-1.5">
                 <label
                   htmlFor="submission-review-status"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+                  className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted"
                 >
                   Review Status
                 </label>
@@ -218,7 +218,7 @@ export default function SubmissionDetailModal({
                   onChange={(e) =>
                     setReviewStatus(e.target.value as PptReviewStatus)
                   }
-                  className="w-full rounded-lg border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
                 >
                   {PPT_REVIEW_STATUS_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -231,7 +231,7 @@ export default function SubmissionDetailModal({
               <div className="space-y-1.5 sm:col-span-2">
                 <label
                   htmlFor="submission-admin-remarks"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+                  className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted"
                 >
                   Internal Remarks (Optional)
                 </label>
@@ -242,7 +242,7 @@ export default function SubmissionDetailModal({
                   value={adminRemarks}
                   onChange={(e) => setAdminRemarks(e.target.value)}
                   placeholder="Optional internal evaluation notes..."
-                  className="w-full rounded-lg border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
                 />
               </div>
             </div>
@@ -250,9 +250,9 @@ export default function SubmissionDetailModal({
             {saveError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+                className="flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-800"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
                 <span>{saveError}</span>
               </div>
             )}
@@ -260,9 +260,9 @@ export default function SubmissionDetailModal({
             {saveSuccess && (
               <div
                 role="status"
-                className="flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+                className="flex items-start gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs text-emerald-900"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                 <span>{saveSuccess}</span>
               </div>
             )}
@@ -272,7 +272,7 @@ export default function SubmissionDetailModal({
                 type="button"
                 onClick={handleSaveReview}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-royal px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -287,23 +287,23 @@ export default function SubmissionDetailModal({
           </section>
 
           {/* Submission Version History */}
-          <section className="rounded-xl border border-slate-800 bg-[#060913]/75 p-5">
+          <section className="rounded-xl border border-slate-200 bg-canvas-soft p-5">
             <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-violet-300" aria-hidden="true" />
-              <h3 className="font-display text-sm font-semibold text-white">
+              <History className="h-4 w-4 text-crimson" aria-hidden="true" />
+              <h3 className="font-display text-sm font-semibold text-ink">
                 Submission History ({submission.history.length})
               </h3>
             </div>
 
             {submission.history.length === 0 ? (
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-ink-muted">
                 No version history recorded.
               </p>
             ) : (
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
+                    <tr className="border-b border-slate-200 text-ink-muted">
                       <th className="py-2 pr-4 font-mono uppercase">Ver</th>
                       <th className="py-2 pr-4 font-mono uppercase">Filename</th>
                       <th className="py-2 pr-4 font-mono uppercase">Size</th>
@@ -318,22 +318,22 @@ export default function SubmissionDetailModal({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-200">
                     {submission.history.map((item) => (
                       <tr key={item.historyId}>
-                        <td className="py-2.5 pr-4 font-mono text-sky-300">
+                        <td className="py-2.5 pr-4 font-mono font-semibold text-royal">
                           v{item.version}
                         </td>
-                        <td className="py-2.5 pr-4 font-medium text-white">
+                        <td className="py-2.5 pr-4 font-medium text-ink">
                           {item.originalFilename}
                         </td>
-                        <td className="py-2.5 pr-4 font-mono text-slate-300">
+                        <td className="py-2.5 pr-4 font-mono text-ink-body">
                           {formatBytes(item.fileSizeBytes)}
                         </td>
-                        <td className="py-2.5 pr-4 text-slate-300">
+                        <td className="py-2.5 pr-4 text-ink-body">
                           {formatTime(item.submittedAt)}
                         </td>
-                        <td className="py-2.5 pr-4 text-slate-400">
+                        <td className="py-2.5 pr-4 text-ink-muted">
                           {item.replacedAt ? formatTime(item.replacedAt) : "Active"}
                         </td>
                         <td className="py-2.5 text-right">
@@ -341,7 +341,7 @@ export default function SubmissionDetailModal({
                             href={`/api/admin/submissions/${encodeURIComponent(
                               submission.submissionId
                             )}/download?version=${item.version}`}
-                            className="inline-flex items-center gap-1 font-medium text-sky-400 hover:underline"
+                            className="inline-flex items-center gap-1 font-semibold text-royal hover:underline"
                           >
                             <Download className="h-3 w-3" aria-hidden="true" />
                             <span>v{item.version}</span>

@@ -198,17 +198,17 @@ export default function AdminDashboardClient({
   return (
     <div className="space-y-8">
       {/* Top Toolbar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-sky-400">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-crimson">
             Admin Control Panel
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
             Team Registrations Dashboard
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-ink-muted">
             Signed in as{" "}
-            <span className="font-mono text-slate-200">{adminUsername}</span>
+            <span className="font-mono font-medium text-ink">{adminUsername}</span>
           </p>
         </div>
 
@@ -219,7 +219,7 @@ export default function AdminDashboardClient({
                 type="button"
                 onClick={fetchRegistrations}
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-ink shadow-sm transition-colors hover:border-slate-400 hover:bg-canvas-soft disabled:opacity-60"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
@@ -231,7 +231,7 @@ export default function AdminDashboardClient({
               <a
                 href={buildExportUrl()}
                 download="cloudathon-2027-registrations.csv"
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20"
+                className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-royal transition-colors hover:border-royal hover:bg-royal hover:text-white"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Export CSV</span>
@@ -243,7 +243,7 @@ export default function AdminDashboardClient({
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-200 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-ink-body transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{loggingOut ? "Signing out..." : "Sign Out"}</span>
@@ -255,7 +255,7 @@ export default function AdminDashboardClient({
       <div
         role="tablist"
         aria-label="Admin dashboard sections"
-        className="flex flex-wrap gap-2 border-b border-slate-800/80 pb-3"
+        className="flex flex-wrap gap-2 border-b border-slate-200 pb-3"
       >
         <button
           type="button"
@@ -264,8 +264,8 @@ export default function AdminDashboardClient({
           onClick={() => setActiveTab("registrations")}
           className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
             activeTab === "registrations"
-              ? "bg-sky-500 text-slate-950"
-              : "border border-slate-800 bg-[#0b1120] text-slate-300 hover:border-slate-700 hover:text-white"
+              ? "bg-royal text-white shadow-sm"
+              : "border border-slate-200 bg-white text-ink-body hover:border-slate-300 hover:text-ink"
           }`}
         >
           Team Registrations
@@ -277,8 +277,8 @@ export default function AdminDashboardClient({
           onClick={() => setActiveTab("submissions")}
           className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
             activeTab === "submissions"
-              ? "bg-sky-500 text-slate-950"
-              : "border border-slate-800 bg-[#0b1120] text-slate-300 hover:border-slate-700 hover:text-white"
+              ? "bg-royal text-white shadow-sm"
+              : "border border-slate-200 bg-white text-ink-body hover:border-slate-300 hover:text-ink"
           }`}
         >
           PPT Submissions
@@ -294,10 +294,10 @@ export default function AdminDashboardClient({
       <AdminKpiCards kpis={kpis} />
 
       {/* Search & Filters */}
-      <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#0b1120] p-4 md:grid-cols-12">
+      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-12">
         <div className="relative md:col-span-6">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden="true"
           />
           <input
@@ -306,7 +306,7 @@ export default function AdminDashboardClient({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search ID, team, project, leader, register no, college..."
             aria-label="Search registrations"
-            className="w-full rounded-lg border border-slate-700/90 bg-[#060913] py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
           />
         </div>
 
@@ -315,7 +315,7 @@ export default function AdminDashboardClient({
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by status"
-            className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
           >
             <option value="all">All Statuses</option>
             {REGISTRATION_STATUS_OPTIONS.map((status) => (
@@ -331,7 +331,7 @@ export default function AdminDashboardClient({
             value={domainFilter}
             onChange={(e) => setDomainFilter(e.target.value)}
             aria-label="Filter by project domain"
-            className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
           >
             <option value="all">All 12 Domains</option>
             {PROJECT_DOMAINS.map((domain) => (
@@ -347,10 +347,10 @@ export default function AdminDashboardClient({
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800"
         >
           <AlertCircle
-            className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
             aria-hidden="true"
           />
           <span>{error}</span>
@@ -358,28 +358,28 @@ export default function AdminDashboardClient({
       )}
 
       {/* Registrations Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0b1120]">
-        <div className="flex items-center justify-between border-b border-slate-800/80 px-5 py-3.5 text-xs text-slate-400">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 text-xs text-ink-muted">
           <span>
-            Showing <strong className="text-white">{filteredTeams.length}</strong>{" "}
-            of <strong className="text-white">{teams.length}</strong> teams
+            Showing <strong className="text-ink">{filteredTeams.length}</strong>{" "}
+            of <strong className="text-ink">{teams.length}</strong> teams
           </span>
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-slate-300">
-            <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
+          <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-ink-body">
+            <Loader2 className="h-5 w-5 animate-spin text-royal" />
             <span>Loading registrations from Google Sheets...</span>
           </div>
         ) : filteredTeams.length === 0 ? (
-          <div className="py-14 text-center text-sm text-slate-400">
+          <div className="py-14 text-center text-sm text-ink-muted">
             No matching team registrations found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800 bg-[#070b17] font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-slate-200 bg-canvas-soft font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   <th className="px-4 py-3">Reg ID</th>
                   <th className="px-4 py-3">Team &amp; Project</th>
                   <th className="px-4 py-3">Domain</th>
@@ -390,35 +390,35 @@ export default function AdminDashboardClient({
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-slate-200">
                 {filteredTeams.map((team) => (
                   <tr
                     key={team.registrationId}
-                    className="transition-colors hover:bg-slate-900/50"
+                    className="transition-colors hover:bg-canvas-soft"
                   >
-                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-sky-300">
+                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-royal">
                       {team.registrationId}
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-white">
+                      <p className="font-semibold text-ink">
                         {team.teamName}
                       </p>
-                      <p className="mt-0.5 max-w-xs truncate text-xs text-slate-400">
+                      <p className="mt-0.5 max-w-xs truncate text-xs text-ink-muted">
                         {team.projectTitle}
                       </p>
                     </td>
-                    <td className="max-w-[210px] px-4 py-3.5 text-xs text-slate-300">
+                    <td className="max-w-[210px] px-4 py-3.5 text-xs text-ink-body">
                       {team.projectDomain}
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="text-xs font-medium text-slate-200">
+                      <p className="text-xs font-medium text-ink">
                         {team.leaderName}
                       </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
                         {team.registerNumber}
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 text-center font-mono text-xs text-slate-200">
+                    <td className="px-4 py-3.5 text-center font-mono text-xs text-ink-body">
                       {team.members.length > 0
                         ? team.members.length
                         : team.teamSize}
@@ -429,13 +429,13 @@ export default function AdminDashboardClient({
                           href={team.pptUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-sky-400 hover:underline"
+                          className="inline-flex items-center gap-1 font-medium text-royal hover:underline"
                         >
                           <span>PPT</span>
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </a>
                       ) : (
-                        <span className="text-slate-500">—</span>
+                        <span className="text-ink-muted">—</span>
                       )}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5">
@@ -445,7 +445,7 @@ export default function AdminDashboardClient({
                       <button
                         type="button"
                         onClick={() => setSelectedTeamId(team.registrationId)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/60 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-royal hover:bg-royal-soft hover:text-royal"
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Details</span>

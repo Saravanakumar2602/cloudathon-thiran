@@ -44,17 +44,17 @@ export default function AdminLoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-xl border border-slate-800 bg-[#0b1120]/95 p-6 shadow-xl sm:p-8"
+      className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
     >
-      <div className="flex items-center gap-3 border-b border-slate-800/80 pb-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
+      <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-royal">
           <Lock className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h2 className="font-display text-lg font-semibold text-white">
+          <h2 className="font-display text-lg font-semibold text-ink">
             Committee Sign In
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Authorized Cloudathon 2027 organizers only
           </p>
         </div>
@@ -63,10 +63,10 @@ export default function AdminLoginForm() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+          className="flex items-start gap-2.5 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800"
         >
           <AlertCircle
-            className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
             aria-hidden="true"
           />
           <span>{error}</span>
@@ -76,7 +76,7 @@ export default function AdminLoginForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="admin-username"
-          className="block text-sm font-medium text-slate-200"
+          className="block text-sm font-medium text-ink"
         >
           Username
         </label>
@@ -89,14 +89,14 @@ export default function AdminLoginForm() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Enter admin username"
-          className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
         />
       </div>
 
       <div className="space-y-1.5">
         <label
           htmlFor="admin-password"
-          className="block text-sm font-medium text-slate-200"
+          className="block text-sm font-medium text-ink"
         >
           Password
         </label>
@@ -109,14 +109,14 @@ export default function AdminLoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter admin password"
-          className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
+          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder-slate-400 focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-royal disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? (
           <>

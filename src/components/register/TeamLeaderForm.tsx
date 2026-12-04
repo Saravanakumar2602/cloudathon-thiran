@@ -16,14 +16,14 @@ export default function TeamLeaderForm({
 }: TeamLeaderFormProps) {
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-800/80 pb-4">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-sky-400">
+      <div className="border-b border-slate-200 pb-4">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-crimson">
           Step 2 of 4
         </p>
-        <h2 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+        <h2 className="mt-1 font-display text-xl font-bold text-ink sm:text-2xl">
           Team Leader Information
         </h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-ink-muted">
           Every team must nominate one Team Leader (counted as Member 1 of your
           4–6 member team).
         </p>

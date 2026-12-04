@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-[#060913] font-sans text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-100">
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased selection:bg-royal/20 selection:text-ink">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -87,21 +87,21 @@ export default function TeamDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="team-detail-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
     >
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-slate-700 bg-[#0b1120] shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-800 bg-[#070b17] px-6 py-4">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-canvas-soft px-6 py-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs font-semibold text-sky-400">
+              <span className="font-mono text-xs font-semibold text-royal">
                 {team.registrationId}
               </span>
               <StatusBadge status={team.status} />
             </div>
             <h2
               id="team-detail-title"
-              className="mt-1 font-display text-xl font-bold text-white"
+              className="mt-1 font-display text-xl font-bold text-ink"
             >
               {team.teamName}
             </h2>
@@ -111,7 +111,7 @@ export default function TeamDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close team details"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-ink-body hover:border-slate-400 hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -119,12 +119,12 @@ export default function TeamDetailModal({
 
         <div className="space-y-6 p-6">
           {/* Status Update Controls */}
-          <section className="rounded-xl border border-slate-800 bg-[#060913]/90 p-5">
+          <section className="rounded-xl border border-slate-200 bg-canvas-soft p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="flex-1 space-y-1.5">
                 <label
                   htmlFor="modal-status-select"
-                  className="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-300"
+                  className="block font-mono text-xs font-semibold uppercase tracking-wider text-ink"
                 >
                   Update Registration Status
                 </label>
@@ -134,7 +134,7 @@ export default function TeamDetailModal({
                   onChange={(e) =>
                     setSelectedStatus(e.target.value as RegistrationStatus)
                   }
-                  className="w-full rounded-lg border border-slate-700 bg-[#0b1120] px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none sm:max-w-xs"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-royal focus:outline-none focus:ring-1 focus:ring-royal sm:max-w-xs"
                 >
                   {REGISTRATION_STATUS_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -148,7 +148,7 @@ export default function TeamDetailModal({
                 type="button"
                 onClick={handleSaveStatus}
                 disabled={saving || selectedStatus === team.status}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-royal-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -164,9 +164,9 @@ export default function TeamDetailModal({
             {saveError && (
               <div
                 role="alert"
-                className="mt-3 flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+                className="mt-3 flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-800"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
                 <span>{saveError}</span>
               </div>
             )}
@@ -174,44 +174,44 @@ export default function TeamDetailModal({
             {saveSuccess && (
               <div
                 role="status"
-                className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+                className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs text-emerald-900"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                 <span>{saveSuccess}</span>
               </div>
             )}
           </section>
 
           {/* Project & PPT Details */}
-          <section className="rounded-xl border border-slate-800 bg-[#060913]/75 p-5">
-            <h3 className="font-display text-sm font-semibold text-white">
+          <section className="rounded-xl border border-slate-200 bg-canvas-soft p-5">
+            <h3 className="font-display text-sm font-semibold text-ink">
               Project Information
             </h3>
             <dl className="mt-3 grid gap-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Project Title
                 </dt>
-                <dd className="mt-1 font-medium text-white">
+                <dd className="mt-1 font-medium text-ink">
                   {team.projectTitle}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Project Domain
                 </dt>
-                <dd className="mt-1 text-sky-300">{team.projectDomain}</dd>
+                <dd className="mt-1 font-medium text-royal">{team.projectDomain}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Registered At
                 </dt>
-                <dd className="mt-1 font-mono text-xs text-slate-300">
+                <dd className="mt-1 font-mono text-xs text-ink-body">
                   {team.registeredAt || "—"}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   PPT Submission Link
                 </dt>
                 <dd className="mt-1">
@@ -220,23 +220,23 @@ export default function TeamDetailModal({
                       href={team.pptUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 hover:text-sky-300 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-royal hover:underline"
                     >
                       <span>Open Submitted PPT</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-ink-muted">
                       Not submitted yet
                     </span>
                   )}
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Problem Statement
                 </dt>
-                <dd className="mt-1 whitespace-pre-line text-slate-300">
+                <dd className="mt-1 whitespace-pre-line text-ink-body">
                   {team.problemStatement}
                 </dd>
               </div>
@@ -244,54 +244,54 @@ export default function TeamDetailModal({
           </section>
 
           {/* Leader Information */}
-          <section className="rounded-xl border border-slate-800 bg-[#060913]/75 p-5">
-            <h3 className="font-display text-sm font-semibold text-white">
+          <section className="rounded-xl border border-slate-200 bg-canvas-soft p-5">
+            <h3 className="font-display text-sm font-semibold text-ink">
               Team Leader
             </h3>
             <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Name
                 </dt>
-                <dd className="mt-1 font-medium text-white">
+                <dd className="mt-1 font-medium text-ink">
                   {team.leaderName}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Register Number
                 </dt>
-                <dd className="mt-1 font-mono text-slate-200">
+                <dd className="mt-1 font-mono text-ink-body">
                   {team.registerNumber}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Phone
                 </dt>
-                <dd className="mt-1 font-mono text-slate-200">
+                <dd className="mt-1 font-mono text-ink-body">
                   {team.leaderPhone}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Email
                 </dt>
-                <dd className="mt-1 break-all text-slate-200">
+                <dd className="mt-1 break-all text-ink-body">
                   {team.leaderEmail}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   College
                 </dt>
-                <dd className="mt-1 text-slate-200">{team.college}</dd>
+                <dd className="mt-1 text-ink-body">{team.college}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                   Department &amp; Year
                 </dt>
-                <dd className="mt-1 text-slate-200">
+                <dd className="mt-1 text-ink-body">
                   {team.department} • {team.year}
                 </dd>
               </div>
@@ -299,19 +299,19 @@ export default function TeamDetailModal({
           </section>
 
           {/* All Team Members */}
-          <section className="rounded-xl border border-slate-800 bg-[#060913]/75 p-5">
-            <h3 className="font-display text-sm font-semibold text-white">
+          <section className="rounded-xl border border-slate-200 bg-canvas-soft p-5">
+            <h3 className="font-display text-sm font-semibold text-ink">
               All Participants ({team.members.length || team.teamSize})
             </h3>
             {team.members.length === 0 ? (
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-ink-muted">
                 No participant rows found in the TeamMembers tab for this team.
               </p>
             ) : (
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400">
+                    <tr className="border-b border-slate-200 text-ink-muted">
                       <th className="py-2 pr-4 font-mono uppercase">Name</th>
                       <th className="py-2 pr-4 font-mono uppercase">
                         Register No
@@ -321,22 +321,22 @@ export default function TeamDetailModal({
                       <th className="py-2 font-mono uppercase">Email</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-200">
                     {team.members.map((member, idx) => (
                       <tr key={`${member.registerNumber}-${idx}`}>
-                        <td className="py-2.5 pr-4 font-medium text-white">
+                        <td className="py-2.5 pr-4 font-medium text-ink">
                           {member.memberName}
                         </td>
-                        <td className="py-2.5 pr-4 font-mono text-slate-300">
+                        <td className="py-2.5 pr-4 font-mono text-ink-body">
                           {member.registerNumber}
                         </td>
-                        <td className="py-2.5 pr-4 text-slate-300">
+                        <td className="py-2.5 pr-4 text-ink-body">
                           {member.department}
                         </td>
-                        <td className="py-2.5 pr-4 text-slate-300">
+                        <td className="py-2.5 pr-4 text-ink-body">
                           {member.yearOfStudy}
                         </td>
-                        <td className="py-2.5 break-all text-slate-300">
+                        <td className="py-2.5 break-all text-ink-body">
                           {member.email}
                         </td>
                       </tr>

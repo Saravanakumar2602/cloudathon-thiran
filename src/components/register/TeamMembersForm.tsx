@@ -42,15 +42,15 @@ export default function TeamMembersForm({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-sky-400">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-crimson">
             Step 3 of 4
           </p>
-          <h2 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+          <h2 className="mt-1 font-display text-xl font-bold text-ink sm:text-2xl">
             Team Member Information
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-ink-muted">
             Add between {MIN_ADDITIONAL_MEMBERS} and {MAX_ADDITIONAL_MEMBERS}{" "}
             additional members ({MIN_TOTAL_TEAM_SIZE}–{MAX_TOTAL_TEAM_SIZE}{" "}
             total including Team Leader).
@@ -61,14 +61,14 @@ export default function TeamMembersForm({
         <div
           className={`inline-flex items-center gap-2.5 self-start rounded-lg border px-3.5 py-2 text-xs font-medium sm:self-auto ${
             isSizeValid
-              ? "border-sky-500/35 bg-sky-500/10 text-sky-200"
-              : "border-rose-500/40 bg-rose-500/10 text-rose-300"
+              ? "border-blue-200 bg-blue-50 text-royal"
+              : "border-rose-300 bg-rose-50 text-rose-800"
           }`}
         >
-          <Users className="h-4 w-4 text-sky-400" aria-hidden="true" />
+          <Users className="h-4 w-4 text-royal" aria-hidden="true" />
           <span>
             Current Team Size:{" "}
-            <strong className="font-mono text-white">
+            <strong className="font-mono text-ink">
               {totalTeamSize} / {MAX_TOTAL_TEAM_SIZE}
             </strong>{" "}
             members
@@ -77,12 +77,12 @@ export default function TeamMembersForm({
       </div>
 
       {/* Leader summary pill */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#060913]/80 px-4 py-3 text-xs text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-canvas-soft px-4 py-3 text-xs text-ink-body">
         <span>
-          <strong className="text-white">Member 1 (Team Leader):</strong>{" "}
+          <strong className="text-ink">Member 1 (Team Leader):</strong>{" "}
           {leaderName.trim() || "Entered in Step 2"}
         </span>
-        <span className="font-mono text-[11px] text-emerald-300">
+        <span className="font-mono text-[11px] font-semibold text-emerald-700">
           Included in team size
         </span>
       </div>
@@ -90,7 +90,7 @@ export default function TeamMembersForm({
       {arrayRootError && (
         <p
           role="alert"
-          className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-300"
+          className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
         >
           {arrayRootError}
         </p>
@@ -105,10 +105,10 @@ export default function TeamMembersForm({
           return (
             <fieldset
               key={field.id}
-              className="rounded-xl border border-slate-800/90 bg-[#060913]/75 p-5"
+              className="rounded-xl border border-slate-200 bg-canvas-soft p-5"
             >
-              <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-800/70 pb-3">
-                <legend className="font-display text-sm font-semibold text-white">
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                <legend className="font-display text-sm font-semibold text-ink">
                   Member {memberNumber} (Additional Member {index + 1})
                 </legend>
                 <button
@@ -121,7 +121,7 @@ export default function TeamMembersForm({
                       ? `Remove Member ${memberNumber}`
                       : `Minimum ${MIN_TOTAL_TEAM_SIZE} total members required`
                   }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-ink-body transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Remove Member</span>
@@ -246,8 +246,8 @@ export default function TeamMembersForm({
       </div>
 
       {/* Add Member Control */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-slate-700/80 bg-[#060913]/50 p-4">
-        <p className="text-xs text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-canvas-soft p-4">
+        <p className="text-xs text-ink-muted">
           {canAdd
             ? `You can add up to ${MAX_ADDITIONAL_MEMBERS - additionalCount} more team member${
                 MAX_ADDITIONAL_MEMBERS - additionalCount === 1 ? "" : "s"
@@ -258,7 +258,7 @@ export default function TeamMembersForm({
           type="button"
           onClick={onAddMember}
           disabled={!canAdd}
-          className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-4 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:border-slate-800 disabled:bg-slate-900 disabled:text-slate-500"
+          className="inline-flex items-center gap-2 rounded-lg border border-royal/30 bg-royal-soft px-4 py-2 text-xs font-semibold text-royal transition-colors hover:border-royal hover:bg-royal hover:text-white disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-canvas-muted disabled:text-ink-muted"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Add Member</span>

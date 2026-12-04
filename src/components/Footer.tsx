@@ -4,25 +4,25 @@ import { EVENT_BRANDING, EVENT_TICKETS_URL, NAV_LINKS } from "@/data/event";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800/80 bg-[#050811]">
+    <footer className="border-t border-glacier-mist/70 bg-canvas-muted">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Institutional & Event Identity */}
           <div className="space-y-4 md:col-span-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-sky-400">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-crimson">
                 {EVENT_BRANDING.fullTitle}
               </p>
-              <h2 className="mt-1.5 font-display text-lg font-semibold text-white">
+              <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">
                 {EVENT_BRANDING.institution}
               </h2>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-ink-body">
                 Organized by the{" "}
-                <span className="font-medium text-slate-100">
+                <span className="font-medium text-ink">
                   {EVENT_BRANDING.department}
                 </span>
               </p>
-              <p className="mt-0.5 text-sm text-slate-400">
+              <p className="mt-0.5 text-sm text-ink-muted">
                 {EVENT_BRANDING.location}
               </p>
             </div>
@@ -32,7 +32,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               Quick Navigation
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -40,7 +40,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-300 transition-colors hover:text-sky-300"
+                    className="text-ink-body transition-colors hover:text-royal"
                   >
                     {item.label}
                   </Link>
@@ -51,7 +51,7 @@ export default function Footer() {
                   href={EVENT_TICKETS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-emerald-300 transition-colors hover:text-emerald-200"
+                  className="font-semibold text-crimson transition-colors hover:text-crimson-dark"
                 >
                   Get Tickets
                 </a>
@@ -61,10 +61,10 @@ export default function Footer() {
 
           {/* Portal Overview */}
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               Event Framework
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+            <ul className="mt-4 space-y-2.5 text-sm text-ink-body">
               <li>{EVENT_BRANDING.durationLabel}</li>
               <li>{EVENT_BRANDING.teamSizeLabel}</li>
               <li>AWS • Azure • GCP • OCI</li>
@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-slate-800/70 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-glacier-mist/60 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             {EVENT_BRANDING.fullTitle} — {EVENT_BRANDING.institution}
           </p>
