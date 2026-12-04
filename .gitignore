@@ -32,6 +32,11 @@ yarn-error.log*
 .env*
 !.env.example
 
+# Google Cloud service account credentials
+*service-account*.json
+cloudathon-2027-registration-*.json
+google-credentials*.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

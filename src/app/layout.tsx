@@ -1,11 +1,40 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import {
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import ScrollToTop from "@/components/ScrollToTop";
+import { EVENT_BRANDING } from "@/data/event";
 import "./globals.css";
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Cloudathon Thiran — Next.js Test App",
+  title: {
+    default: `${EVENT_BRANDING.fullTitle} | ${EVENT_BRANDING.institution}`,
+    template: `%s | ${EVENT_BRANDING.fullTitle}`,
+  },
   description:
-    "Next.js App Router starter and test workbench ready for future features.",
+    "Official information and guidelines portal for THIRAN 2027 – CLOUDATHON, organized by the Department of IT & CSBS at Sri Eshwar College of Engineering, Coimbatore, Tamil Nadu, India.",
 };
 
 export default function RootLayout({
@@ -14,46 +43,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased">
-        <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 font-semibold tracking-tight text-white"
-            >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sm font-bold text-sky-400 ring-1 ring-sky-500/40">
-                CT
-              </span>
-              <span>Cloudathon Thiran</span>
-            </Link>
-
-            <nav className="flex items-center gap-5 text-sm text-slate-300">
-              <Link
-                href="/"
-                className="transition-colors hover:text-white"
-              >
-                Home
-              </Link>
-              <Link
-                href="/status"
-                className="transition-colors hover:text-white"
-              >
-                Status
-              </Link>
-              <a
-                href="/api/health"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-md border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
-              >
-                /api/health
-              </a>
-            </nav>
-          </div>
-        </header>
-
-        <main className="mx-auto max-w-5xl px-6 py-10">{children}</main>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="flex min-h-screen flex-col bg-[#060913] font-sans text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-100">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );

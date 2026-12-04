@@ -1,0 +1,473 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  AlertCircle,
+  Download,
+  ExternalLink,
+  Eye,
+  Loader2,
+  LogOut,
+  RefreshCw,
+  Search,
+} from "lucide-react";
+import AdminKpiCards from "@/components/admin/AdminKpiCards";
+import AdminSubmissionsPanel from "@/components/admin/AdminSubmissionsPanel";
+import StatusBadge from "@/components/admin/StatusBadge";
+import TeamDetailModal from "@/components/admin/TeamDetailModal";
+import { PROJECT_DOMAINS } from "@/data/event";
+import {
+  REGISTRATION_STATUS_OPTIONS,
+  type AdminKpiSummary,
+  type AdminRegistrationsResponse,
+  type AdminTeamRecord,
+  type RegistrationStatus,
+} from "@/types/admin";
+
+interface AdminDashboardClientProps {
+  adminUsername: string;
+}
+
+const EMPTY_KPIS: AdminKpiSummary = {
+  totalTeams: 0,
+  totalParticipants: 0,
+  shortlistedTeams: 0,
+  pendingReviewTeams: 0,
+  rejectedTeams: 0,
+  registeredTeams: 0,
+};
+
+function computeKpis(teams: AdminTeamRecord[]): AdminKpiSummary {
+  const summary: AdminKpiSummary = {
+    totalTeams: teams.length,
+    totalParticipants: teams.reduce(
+      (sum, t) => sum + (t.members.length > 0 ? t.members.length : t.teamSize),
+      0
+    ),
+    shortlistedTeams: 0,
+    pendingReviewTeams: 0,
+    rejectedTeams: 0,
+    registeredTeams: 0,
+  };
+
+  for (const team of teams) {
+    const norm = team.status.trim().toLowerCase();
+    if (norm === "shortlisted") summary.shortlistedTeams += 1;
+    else if (norm === "pending review") summary.pendingReviewTeams += 1;
+    else if (norm === "rejected") summary.rejectedTeams += 1;
+    else if (norm === "registered") summary.registeredTeams += 1;
+  }
+
+  return summary;
+}
+
+export default function AdminDashboardClient({
+  adminUsername,
+}: AdminDashboardClientProps) {
+  const router = useRouter();
+  const [teams, setTeams] = useState<AdminTeamRecord[]>([]);
+  const [kpis, setKpis] = useState<AdminKpiSummary>(EMPTY_KPIS);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [domainFilter, setDomainFilter] = useState("all");
+  const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"registrations" | "submissions">(
+    "registrations"
+  );
+
+  const fetchRegistrations = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/admin/registrations", {
+        cache: "no-store",
+      });
+
+      if (response.status === 401) {
+        router.replace("/admin/login");
+        return;
+      }
+
+      const body = (await response.json().catch(() => null)) as
+        | (AdminRegistrationsResponse & { error?: string })
+        | { error?: string }
+        | null;
+
+      if (!response.ok || !body || !("teams" in body)) {
+        setError(body?.error || "Failed to load registrations.");
+        return;
+      }
+
+      setTeams(body.teams);
+      setKpis(body.kpis);
+    } catch {
+      setError("Network error while fetching registrations.");
+    } finally {
+      setLoading(false);
+    }
+  }, [router]);
+
+  useEffect(() => {
+    fetchRegistrations();
+  }, [fetchRegistrations]);
+
+  const filteredTeams = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return teams.filter((team) => {
+      if (
+        statusFilter !== "all" &&
+        team.status.trim().toLowerCase() !== statusFilter.toLowerCase()
+      ) {
+        return false;
+      }
+      if (
+        domainFilter !== "all" &&
+        team.projectDomain.trim().toLowerCase() !== domainFilter.toLowerCase()
+      ) {
+        return false;
+      }
+      if (q) {
+        const haystack = [
+          team.registrationId,
+          team.teamName,
+          team.projectTitle,
+          team.projectDomain,
+          team.leaderName,
+          team.leaderEmail,
+          team.registerNumber,
+          team.college,
+          ...team.members.flatMap((m) => [
+            m.memberName,
+            m.registerNumber,
+            m.email,
+          ]),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [teams, searchQuery, statusFilter, domainFilter]);
+
+  const selectedTeam = useMemo(
+    () => teams.find((t) => t.registrationId === selectedTeamId) ?? null,
+    [teams, selectedTeamId]
+  );
+
+  function handleStatusUpdated(
+    registrationId: string,
+    newStatus: RegistrationStatus
+  ) {
+    setTeams((prev) => {
+      const updated = prev.map((t) =>
+        t.registrationId === registrationId ? { ...t, status: newStatus } : t
+      );
+      setKpis(computeKpis(updated));
+      return updated;
+    });
+  }
+
+  function buildExportUrl(): string {
+    const params = new URLSearchParams();
+    if (statusFilter !== "all") params.set("status", statusFilter);
+    if (domainFilter !== "all") params.set("domain", domainFilter);
+    if (searchQuery.trim()) params.set("q", searchQuery.trim());
+    const qs = params.toString();
+    return qs
+      ? `/api/admin/registrations/export?${qs}`
+      : "/api/admin/registrations/export";
+  }
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/admin/logout", { method: "POST" });
+    } finally {
+      router.replace("/admin/login");
+      router.refresh();
+    }
+  }
+
+  return (
+    <div className="space-y-8">
+      {/* Top Toolbar */}
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-6 sm:flex-row sm:items-center">
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-sky-400">
+            Admin Control Panel
+          </p>
+          <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+            Team Registrations Dashboard
+          </h1>
+          <p className="mt-1 text-xs text-slate-400">
+            Signed in as{" "}
+            <span className="font-mono text-slate-200">{adminUsername}</span>
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {activeTab === "registrations" && (
+            <>
+              <button
+                type="button"
+                onClick={fetchRegistrations}
+                disabled={loading}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>Refresh</span>
+              </button>
+
+              <a
+                href={buildExportUrl()}
+                download="cloudathon-2027-registrations.csv"
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400 hover:bg-sky-500/20"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Export CSV</span>
+              </a>
+            </>
+          )}
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-200 disabled:opacity-60"
+          >
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{loggingOut ? "Signing out..." : "Sign Out"}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Section Tabs */}
+      <div
+        role="tablist"
+        aria-label="Admin dashboard sections"
+        className="flex flex-wrap gap-2 border-b border-slate-800/80 pb-3"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "registrations"}
+          onClick={() => setActiveTab("registrations")}
+          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            activeTab === "registrations"
+              ? "bg-sky-500 text-slate-950"
+              : "border border-slate-800 bg-[#0b1120] text-slate-300 hover:border-slate-700 hover:text-white"
+          }`}
+        >
+          Team Registrations
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "submissions"}
+          onClick={() => setActiveTab("submissions")}
+          className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            activeTab === "submissions"
+              ? "bg-sky-500 text-slate-950"
+              : "border border-slate-800 bg-[#0b1120] text-slate-300 hover:border-slate-700 hover:text-white"
+          }`}
+        >
+          PPT Submissions
+        </button>
+      </div>
+
+      {activeTab === "submissions" ? (
+        <AdminSubmissionsPanel />
+      ) : (
+        <>
+
+      {/* KPI Summary Cards */}
+      <AdminKpiCards kpis={kpis} />
+
+      {/* Search & Filters */}
+      <div className="grid gap-3 rounded-xl border border-slate-800 bg-[#0b1120] p-4 md:grid-cols-12">
+        <div className="relative md:col-span-6">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search ID, team, project, leader, register no, college..."
+            aria-label="Search registrations"
+            className="w-full rounded-lg border border-slate-700/90 bg-[#060913] py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+          />
+        </div>
+
+        <div className="md:col-span-3">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Filter by status"
+            className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+          >
+            <option value="all">All Statuses</option>
+            {REGISTRATION_STATUS_OPTIONS.map((status) => (
+              <option key={status} value={status}>
+                {status}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="md:col-span-3">
+          <select
+            value={domainFilter}
+            onChange={(e) => setDomainFilter(e.target.value)}
+            aria-label="Filter by project domain"
+            className="w-full rounded-lg border border-slate-700/90 bg-[#060913] px-3 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none"
+          >
+            <option value="all">All 12 Domains</option>
+            {PROJECT_DOMAINS.map((domain) => (
+              <option key={domain.code} value={domain.title}>
+                {domain.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Error State */}
+      {error && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
+        >
+          <AlertCircle
+            className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+            aria-hidden="true"
+          />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {/* Registrations Table */}
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0b1120]">
+        <div className="flex items-center justify-between border-b border-slate-800/80 px-5 py-3.5 text-xs text-slate-400">
+          <span>
+            Showing <strong className="text-white">{filteredTeams.length}</strong>{" "}
+            of <strong className="text-white">{teams.length}</strong> teams
+          </span>
+        </div>
+
+        {loading ? (
+          <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-slate-300">
+            <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
+            <span>Loading registrations from Google Sheets...</span>
+          </div>
+        ) : filteredTeams.length === 0 ? (
+          <div className="py-14 text-center text-sm text-slate-400">
+            No matching team registrations found.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-800 bg-[#070b17] font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <th className="px-4 py-3">Reg ID</th>
+                  <th className="px-4 py-3">Team &amp; Project</th>
+                  <th className="px-4 py-3">Domain</th>
+                  <th className="px-4 py-3">Leader</th>
+                  <th className="px-4 py-3 text-center">Size</th>
+                  <th className="px-4 py-3">PPT</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80">
+                {filteredTeams.map((team) => (
+                  <tr
+                    key={team.registrationId}
+                    className="transition-colors hover:bg-slate-900/50"
+                  >
+                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-sky-300">
+                      {team.registrationId}
+                    </td>
+                    <td className="px-4 py-3.5">
+                      <p className="font-semibold text-white">
+                        {team.teamName}
+                      </p>
+                      <p className="mt-0.5 max-w-xs truncate text-xs text-slate-400">
+                        {team.projectTitle}
+                      </p>
+                    </td>
+                    <td className="max-w-[210px] px-4 py-3.5 text-xs text-slate-300">
+                      {team.projectDomain}
+                    </td>
+                    <td className="px-4 py-3.5">
+                      <p className="text-xs font-medium text-slate-200">
+                        {team.leaderName}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+                        {team.registerNumber}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3.5 text-center font-mono text-xs text-slate-200">
+                      {team.members.length > 0
+                        ? team.members.length
+                        : team.teamSize}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5 text-xs">
+                      {team.pptUrl ? (
+                        <a
+                          href={team.pptUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-sky-400 hover:underline"
+                        >
+                          <span>PPT</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="text-slate-500">—</span>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5">
+                      <StatusBadge status={team.status} />
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5 text-right">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTeamId(team.registrationId)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400/60 hover:text-white"
+                      >
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Details</span>
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {selectedTeam && (
+        <TeamDetailModal
+          team={selectedTeam}
+          onClose={() => setSelectedTeamId(null)}
+          onStatusUpdated={handleStatusUpdated}
+        />
+      )}
+        </>
+      )}
+    </div>
+  );
+}
