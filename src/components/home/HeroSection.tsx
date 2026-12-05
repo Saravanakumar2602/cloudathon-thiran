@@ -22,7 +22,7 @@ const HERO_METRICS = [
     accent: "text-royal bg-royal-soft border-royal/20",
   },
   {
-    value: "4–6 Members",
+    value: "5–6 Members",
     label: "Per Student Team",
     icon: Users,
     accent: "text-crimson bg-crimson-soft border-crimson/20",

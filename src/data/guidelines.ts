@@ -39,7 +39,7 @@ export const GUIDELINES_TOC: GuidelineTocItem[] = [
 
 export const ELIGIBILITY_RULES = [
   "Open to Engineering students.",
-  "Each team must have 4–6 members.",
+  "Each team must have 5–6 members.",
   "Every team must nominate one Team Leader.",
   "Each team must register with a unique project title and problem statement.",
   "A student can participate in only one team.",

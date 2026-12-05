@@ -62,6 +62,7 @@ function createDefaultFormValues(): TeamRegistrationFormData {
       createEmptyMember(),
       createEmptyMember(),
       createEmptyMember(),
+      createEmptyMember(),
     ],
     confirmationAccepted: false,
   };

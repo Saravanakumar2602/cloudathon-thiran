@@ -3,7 +3,6 @@ export const YEAR_OF_STUDY_OPTIONS = [
   "2nd Year",
   "3rd Year",
   "4th Year",
-  "PG / Other",
 ] as const;
 
 export type YearOfStudy = (typeof YEAR_OF_STUDY_OPTIONS)[number];
