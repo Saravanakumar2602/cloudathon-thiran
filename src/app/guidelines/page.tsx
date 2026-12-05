@@ -363,7 +363,7 @@ export default function GuidelinesPage() {
                 subtitle="Three progressive rounds assessing idea validation, prototype build, and live demonstration."
               />
               <div className="space-y-4">
-                {EVALUATION_STAGES.map((stage, index) => (
+                {EVALUATION_STAGES.map((stage) => (
                   <article
                     key={stage.round}
                     className="rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm"
