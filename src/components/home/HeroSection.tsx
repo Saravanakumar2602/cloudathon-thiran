@@ -115,30 +115,38 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
-              >
-                <span>Register Your Team</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/guidelines"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
-              >
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Explore Guidelines</span>
-              </Link>
-              <a
-                href={EVENT_TICKETS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
-              >
-                <Ticket className="h-4 w-4" aria-hidden="true" />
-                <span>Get Tickets</span>
-              </a>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/guidelines"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>Explore Guidelines</span>
+                </Link>
+                <a
+                  href={EVENT_TICKETS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                >
+                  <Ticket className="h-4 w-4" aria-hidden="true" />
+                  <span>Get Tickets</span>
+                </a>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+                >
+                  <span>Register Your Team</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <p className="flex items-center gap-1.5 text-xs text-glacier-sky/95">
+                <Ticket className="h-3.5 w-3.5 shrink-0 text-glacier-sky" aria-hidden="true" />
+                <span>
+                  Note: Each member in a team is required to purchase an individual ticket.
+                </span>
+              </p>
             </div>
           </div>
 
