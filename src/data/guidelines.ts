@@ -4,12 +4,6 @@ export interface GuidelineTocItem {
   title: string;
 }
 
-export interface EvaluationCriterion {
-  parameter: string;
-  marks: number;
-  summary: string;
-}
-
 export const GUIDELINES_TOC: GuidelineTocItem[] = [
   {
     id: "official-presentation-template",
@@ -32,9 +26,8 @@ export const GUIDELINES_TOC: GuidelineTocItem[] = [
   },
   { id: "event-rules", number: "07", title: "Event Rules and Regulations" },
   { id: "evaluation-stages", number: "08", title: "Evaluation Stages" },
-  { id: "evaluation-criteria", number: "09", title: "Evaluation Criteria" },
-  { id: "awards-recognition", number: "10", title: "Awards and Recognition" },
-  { id: "important-instructions", number: "11", title: "Important Instructions" },
+  { id: "awards-recognition", number: "09", title: "Awards and Recognition" },
+  { id: "important-instructions", number: "10", title: "Important Instructions" },
 ];
 
 export const ELIGIBILITY_RULES = [
@@ -109,56 +102,6 @@ export const EVENT_RULES = [
   "Changes in team composition require organizing committee approval.",
   "Evaluation committee decisions are final.",
 ] as const;
-
-export const EVALUATION_CRITERIA: EvaluationCriterion[] = [
-  {
-    parameter: "Problem Identification and Relevance",
-    marks: 10,
-    summary: "Clarity of the real-world problem and practical domain need.",
-  },
-  {
-    parameter: "Innovation and Originality",
-    marks: 15,
-    summary: "Novelty of the approach and original engineering contribution.",
-  },
-  {
-    parameter: "Technical Implementation",
-    marks: 20,
-    summary: "Code quality, API integration, security, and engineering rigor.",
-  },
-  {
-    parameter: "Cloud Architecture and Deployment",
-    marks: 15,
-    summary:
-      "Effective use of AWS, Azure, GCP, or OCI services and live deployment.",
-  },
-  {
-    parameter: "AI/ML, IoT or Emerging Technology Integration",
-    marks: 10,
-    summary:
-      "Meaningful integration of AI/ML, GenAI, IoT, or cloud-native patterns.",
-  },
-  {
-    parameter: "Working Prototype and Performance",
-    marks: 15,
-    summary: "Functional MVP reliability, responsiveness, and test evidence.",
-  },
-  {
-    parameter: "SDG Alignment and Social Impact",
-    marks: 5,
-    summary: "Measurable alignment with the 17 UN Sustainable Development Goals.",
-  },
-  {
-    parameter: "Presentation and Demonstration",
-    marks: 10,
-    summary: "Clarity of architecture walkthrough, live demo, and slide deck.",
-  },
-];
-
-export const TOTAL_EVALUATION_MARKS = EVALUATION_CRITERIA.reduce(
-  (sum, item) => sum + item.marks,
-  0
-);
 
 export const IMPORTANT_INSTRUCTIONS = [
   "Each member in a team is required to purchase an individual ticket.",

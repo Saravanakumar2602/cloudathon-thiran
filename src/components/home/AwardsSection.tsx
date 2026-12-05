@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Award, Trophy } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import AwardsShowcase from "@/components/AwardsShowcase";
 import SectionHeading from "@/components/SectionHeading";
-import { AWARDS_LIST } from "@/data/event";
 
 export default function AwardsSection() {
   return (
@@ -14,7 +14,6 @@ export default function AwardsSection() {
           <SectionHeading
             eyebrow="Awards & Recognition"
             title="Six Official Award Categories"
-            description="Honoring top overall teams alongside standout cloud architecture, AI/ML, and social impact."
           />
           <Link
             href="/guidelines#awards-recognition"
@@ -25,45 +24,8 @@ export default function AwardsSection() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {AWARDS_LIST.map((award) => {
-            const isTopHonor = award.tier === "Top Honors";
-            const Icon = isTopHonor ? Trophy : Award;
-
-            return (
-              <div
-                key={award.title}
-                className="flex h-full items-start gap-4 rounded-2xl border border-glacier-mist/80 bg-canvas-soft p-5 shadow-sm transition-all hover:border-royal/40 hover:bg-white hover:shadow-md"
-              >
-                <div
-                  className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                    isTopHonor
-                      ? "border-amber-200 bg-amber-50 text-amber-700"
-                      : "border-royal/25 bg-royal-soft text-royal"
-                  }`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <span
-                    className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                      isTopHonor
-                        ? "border-amber-200 bg-amber-50 text-amber-800"
-                        : "border-crimson/20 bg-crimson-soft text-crimson"
-                    }`}
-                  >
-                    {award.tier}
-                  </span>
-                  <h3 className="mt-2 font-display text-base font-semibold text-ink">
-                    {award.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                    {award.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="mt-8">
+          <AwardsShowcase />
         </div>
       </div>
     </section>

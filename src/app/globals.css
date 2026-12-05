@@ -10,12 +10,44 @@
   --royal: #1f8fa6;
 }
 
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 65, 77, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 65, 77, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(17, 65, 77, 0.55);
 }
 
 body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--foreground);
   background-color: var(--background);
   -webkit-font-smoothing: antialiased;

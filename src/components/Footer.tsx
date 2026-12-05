@@ -13,10 +13,10 @@ const FACULTY_COORDINATORS = [
 ] as const;
 
 const STUDENT_COORDINATORS = [
-  { name: "SARAVANAKUMAR G", displayPhone: "9600274526", tel: "+919600274526" },
-  { name: "KISHORE M", displayPhone: "9344834407", tel: "+919344834407" },
-  { name: "SRINIDHI R S", displayPhone: "7904925064", tel: "+917904925064" },
-  { name: "SANTHOSH A P", displayPhone: "9092843881", tel: "+919092843881" },
+  { name: "Mr. SARAVANAKUMAR G", displayPhone: "9600274526", tel: "+919600274526" },
+  { name: "Mr. KISHORE M", displayPhone: "9344834407", tel: "+919344834407" },
+  { name: "Ms. SRINIDHI R S", displayPhone: "7904925064", tel: "+917904925064" },
+  { name: "Mr. SANTHOSH A P", displayPhone: "9092843881", tel: "+919092843881" },
 ] as const;
 
 export default function Footer() {

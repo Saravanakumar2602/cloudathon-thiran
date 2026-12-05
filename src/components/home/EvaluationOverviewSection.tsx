@@ -23,10 +23,10 @@ export default function EvaluationOverviewSection() {
             description="Online registration and Google Meet review followed by the offline on-campus hackathon finale."
           />
           <Link
-            href="/guidelines#evaluation-criteria"
+            href="/guidelines#evaluation-stages"
             className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-royal transition-colors hover:text-royal-hover"
           >
-            <span>View 100-mark evaluation rubric</span>
+            <span>View evaluation guidelines</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

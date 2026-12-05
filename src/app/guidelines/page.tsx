@@ -3,16 +3,14 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowRight,
-  Award,
   CheckCircle2,
   Cloud,
   FileText,
-  Scale,
   ShieldAlert,
   Ticket,
-  Trophy,
   Users,
 } from "lucide-react";
+import AwardsShowcase from "@/components/AwardsShowcase";
 import DomainIcon from "@/components/DomainIcon";
 import OfficialPptTemplateCard from "@/components/OfficialPptTemplateCard";
 import PageHeader from "@/components/PageHeader";
@@ -21,7 +19,6 @@ import GuidelineAccordion from "@/components/guidelines/GuidelineAccordion";
 import GuidelinesToc from "@/components/guidelines/GuidelinesToc";
 import { getPptTemplateStatus } from "@/lib/resources";
 import {
-  AWARDS_LIST,
   CLOUD_PLATFORMS,
   EVALUATION_STAGES,
   EVENT_BRANDING,
@@ -32,19 +29,17 @@ import {
   ADVANCED_TECHNICAL_EXPECTATIONS,
   CLOUD_RESOURCE_MANAGEMENT,
   ELIGIBILITY_RULES,
-  EVALUATION_CRITERIA,
   EVENT_RULES,
   GENERAL_PARTICIPATION_RULES,
   IMPORTANT_INSTRUCTIONS,
   SUBMISSION_REQUIREMENTS,
   TECHNICAL_REQUIREMENTS,
-  TOTAL_EVALUATION_MARKS,
 } from "@/data/guidelines";
 
 export const metadata: Metadata = {
   title: "Official Guidelines",
   description:
-    "Complete official guidelines, technical requirements, submission deliverables, rules, evaluation stages, and 100-mark rubric for THIRAN 2027 – CLOUDATHON.",
+    "Complete official guidelines, technical requirements, submission deliverables, rules, and evaluation stages for THIRAN 2027 – CLOUDATHON.",
 };
 
 interface GuidelineSectionHeaderProps {
@@ -82,36 +77,18 @@ export default function GuidelinesPage() {
     <div className="bg-canvas-soft">
       {/* Unified Page Header */}
       <PageHeader
-        eyebrow={EVENT_BRANDING.fullTitle}
-        eyebrowSecondary="Official Rulebook"
+        eyebrow="Official Rulebook"
         title="Hackathon Guidelines & Technical Specifications"
-        description={
-          <>
-            Official participation framework, cloud engineering standards,
-            deliverables, rules, and evaluation rubric for{" "}
-            <span className="font-semibold text-white">
-              {EVENT_BRANDING.eventName}
-            </span>{" "}
-            at{" "}
-            <span className="font-semibold text-white">
-              {EVENT_BRANDING.institution}
-            </span>{" "}
-            ({EVENT_BRANDING.department}).
-          </>
-        }
+        description="Official participation framework, cloud engineering standards, deliverables, rules, and evaluation stages."
         badges={
           <>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-ice/25 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
-              <Users className="h-3.5 w-3.5 text-glacier-sky" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-mist/80 bg-canvas-soft px-3 py-1.5 font-medium text-ink">
+              <Users className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
               {EVENT_BRANDING.teamSizeLabel}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-ice/25 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
-              <Cloud className="h-3.5 w-3.5 text-glacier-sky" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-mist/80 bg-canvas-soft px-3 py-1.5 font-medium text-ink">
+              <Cloud className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
               AWS • Azure • GCP • OCI
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-ice/25 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
-              <Scale className="h-3.5 w-3.5 text-glacier-sky" aria-hidden="true" />
-              {TOTAL_EVALUATION_MARKS}-Mark Rubric
             </span>
           </>
         }
@@ -138,38 +115,17 @@ export default function GuidelinesPage() {
               <GuidelineSectionHeader
                 number="01"
                 title="Event Overview"
-                subtitle={`${EVENT_BRANDING.fullTitle} — ${EVENT_BRANDING.institution}`}
+                subtitle="CLOUDATHON 2027"
               />
               <div className="space-y-4 rounded-2xl border border-glacier-mist/80 bg-white p-6 text-sm leading-relaxed text-ink-body shadow-sm">
                 <p>
-                  <strong className="text-ink">
-                    {EVENT_BRANDING.fullTitle}
-                  </strong>{" "}
-                  is an official on-campus cloud innovation hackathon organized
-                  by the{" "}
-                  <strong className="text-ink">
-                    {EVENT_BRANDING.department}
-                  </strong>{" "}
-                  at{" "}
-                  <strong className="text-ink">
-                    {EVENT_BRANDING.institution}
-                  </strong>
-                  , {EVENT_BRANDING.location}.
+                  CLOUDATHON 2027 is an on-campus cloud computing hackathon
+                  where student teams design, develop and deploy innovative
+                  cloud-based solutions using modern cloud technologies,
+                  scalable architectures and DevOps practices to address
+                  real-world challenges.
                 </p>
-                <p>
-                  During the{" "}
-                  <strong className="text-ink">
-                    8-hour on-campus hackathon
-                  </strong>
-                  , student teams conceptualize, engineer, deploy, and
-                  demonstrate scalable cloud-based working prototypes addressing
-                  real-world problem statements aligned with the{" "}
-                  <strong className="text-ink">
-                    17 United Nations Sustainable Development Goals (UN SDGs)
-                  </strong>
-                  .
-                </p>
-                <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                <div className="pt-1">
                   <div className="rounded-xl border border-royal/20 bg-royal-soft/70 p-4">
                     <p className="font-mono text-xs font-semibold uppercase tracking-wider text-royal">
                       Core Mandate
@@ -177,15 +133,6 @@ export default function GuidelinesPage() {
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-body">
                       Working cloud-deployed MVP utilizing AWS, Microsoft Azure,
                       GCP, or OCI with clear architecture and live demo.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-crimson/20 bg-crimson-soft/70 p-4">
-                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-crimson">
-                      Branding Hierarchy
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-body">
-                      {EVENT_BRANDING.parentEvent} →{" "}
-                      {EVENT_BRANDING.eventName} → {EVENT_BRANDING.institution}
                     </p>
                   </div>
                 </div>
@@ -414,137 +361,19 @@ export default function GuidelinesPage() {
               </div>
             </section>
 
-            {/* 9. Evaluation Criteria */}
-            <section id="evaluation-criteria">
-              <GuidelineSectionHeader
-                number="09"
-                title="Evaluation Criteria"
-                subtitle="Official 100-mark scoring rubric used by the evaluation committee."
-              />
-
-              <div className="overflow-hidden rounded-2xl border border-glacier-mist/80 bg-white shadow-sm">
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-glacier-mist/80 bg-canvas-soft">
-                        <th
-                          scope="col"
-                          className="px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink"
-                        >
-                          Evaluation Parameter
-                        </th>
-                        <th
-                          scope="col"
-                          className="hidden px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted sm:table-cell"
-                        >
-                          Weightage
-                        </th>
-                        <th
-                          scope="col"
-                          className="px-5 py-3.5 text-right font-mono text-xs font-semibold uppercase tracking-wider text-ink"
-                        >
-                          Marks
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-glacier-mist/60">
-                      {EVALUATION_CRITERIA.map((criterion) => (
-                        <tr
-                          key={criterion.parameter}
-                          className="transition-colors hover:bg-canvas-soft/70"
-                        >
-                          <td className="px-5 py-4">
-                            <p className="font-semibold text-ink">
-                              {criterion.parameter}
-                            </p>
-                            <p className="mt-0.5 text-xs text-ink-body">
-                              {criterion.summary}
-                            </p>
-                          </td>
-                          <td className="hidden w-44 px-5 py-4 align-middle sm:table-cell">
-                            <div className="h-2 w-full overflow-hidden rounded-full bg-glacier-mist/50">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-royal to-crimson"
-                                style={{ width: `${criterion.marks}%` }}
-                              />
-                            </div>
-                          </td>
-                          <td className="px-5 py-4 text-right font-mono text-sm font-semibold text-royal">
-                            {criterion.marks}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t border-glacier-mist bg-canvas-soft">
-                        <td className="px-5 py-4 font-display text-base font-bold text-ink">
-                          Total
-                        </td>
-                        <td className="hidden px-5 py-4 font-mono text-xs text-ink-muted sm:table-cell">
-                          100% Score Allocation
-                        </td>
-                        <td className="px-5 py-4 text-right font-mono text-base font-bold text-ink">
-                          {TOTAL_EVALUATION_MARKS}
-                        </td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </div>
-            </section>
-
-            {/* 10. Awards and Recognition */}
+            {/* 9. Awards and Recognition */}
             <section id="awards-recognition">
               <GuidelineSectionHeader
-                number="10"
+                number="09"
                 title="Awards and Recognition"
-                subtitle="Six official recognition categories for outstanding teams and technical excellence."
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                {AWARDS_LIST.map((award) => {
-                  const isTopHonor = award.tier === "Top Honors";
-                  const Icon = isTopHonor ? Trophy : Award;
-                  return (
-                    <div
-                      key={award.title}
-                      className="flex items-start gap-3.5 rounded-2xl border border-glacier-mist/80 bg-white p-5 shadow-sm"
-                    >
-                      <div
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-                          isTopHonor
-                            ? "border-amber-200 bg-amber-50 text-amber-700"
-                            : "border-crimson/20 bg-crimson-soft text-crimson"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <div className="min-w-0">
-                        <span
-                          className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                            isTopHonor
-                              ? "border-amber-200 bg-amber-50 text-amber-800"
-                              : "border-crimson/20 bg-crimson-soft text-crimson"
-                          }`}
-                        >
-                          {award.tier}
-                        </span>
-                        <h3 className="mt-1.5 font-display text-base font-semibold text-ink">
-                          {award.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-ink-body">
-                          {award.description}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+              <AwardsShowcase />
             </section>
 
-            {/* 11. Important Instructions */}
+            {/* 10. Important Instructions */}
             <section id="important-instructions">
               <GuidelineSectionHeader
-                number="11"
+                number="10"
                 title="Important Instructions"
                 subtitle="Operational checklist and compliance reminders for all participants."
               />

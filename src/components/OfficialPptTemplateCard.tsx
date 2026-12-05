@@ -133,7 +133,6 @@ export default function OfficialPptTemplateCard({
               </a>
               <p className="truncate text-center font-mono text-[11px] text-glacier-ice/80">
                 {template.downloadFilename}
-                {template.fileSizeLabel ? ` • ${template.fileSizeLabel}` : ""}
               </p>
             </>
           ) : (
