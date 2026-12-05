@@ -9,9 +9,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["Segoe UI", "system-ui", "-apple-system", "sans-serif"],
+        display: ["Segoe UI", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["Segoe UI", "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
         canvas: {

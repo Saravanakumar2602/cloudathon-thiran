@@ -45,15 +45,13 @@ export default async function SubmitPage() {
     <div className="bg-canvas-soft">
       {/* Unified Page Header */}
       <PageHeader
-        eyebrow={EVENT_BRANDING.fullTitle}
-        eyebrowSecondary={EVENT_BRANDING.institution}
+        eyebrow="Submission Portal"
         title="Presentation & Deliverable Submission"
         description={
           <>
             Enter your registered Team Leader Email and Register Number to
-            verify your team and upload your official Cloudathon 2027
-            presentation deck (
-            <code className="rounded bg-white/15 px-1.5 py-0.5 font-mono text-xs text-glacier-sky">
+            verify your team and upload your official presentation deck (
+            <code className="rounded bg-canvas-muted px-1.5 py-0.5 font-mono text-xs text-ink">
               .pptx
             </code>
             , maximum 10 slides).
@@ -63,16 +61,16 @@ export default async function SubmitPage() {
         compact
         badges={
           <>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-ice/25 bg-white/10 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-mist/80 bg-canvas-soft px-3 py-1.5 font-medium text-ink">
               <UploadCloud
-                className="h-3.5 w-3.5 text-glacier-sky"
+                className="h-3.5 w-3.5 text-royal"
                 aria-hidden="true"
               />
               .PPTX Format Only (Max {rules.maxFileSizeMb} MB)
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300/35 bg-emerald-500/15 px-3 py-1.5 font-medium text-emerald-100 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-medium text-emerald-800">
               <ShieldCheck
-                className="h-3.5 w-3.5 text-emerald-300"
+                className="h-3.5 w-3.5 text-emerald-700"
                 aria-hidden="true"
               />
               Private Team-Verified Upload

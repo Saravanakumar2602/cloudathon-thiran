@@ -21,8 +21,8 @@ export default function AboutSection() {
           <div className="space-y-5 lg:col-span-7">
             <SectionHeading
               eyebrow="About Cloudathon 2027"
-              title="From Problem Statement to Live Cloud Prototype"
-              description={`Organized under ${EVENT_BRANDING.parentEvent} by the ${EVENT_BRANDING.department}, student teams collaborate across AI/ML, IoT, Cybersecurity, Big Data, and Cloud DevOps during an intensive 8-hour on-campus hackathon.`}
+              title="Architect, Build & Ship Live on the Cloud"
+              description={`Hosted under ${EVENT_BRANDING.parentEvent} by the ${EVENT_BRANDING.department}, teams sprint from raw idea to a live, production-ready cloud MVP—combining Cloud DevOps, AI/ML, IoT, Cybersecurity, and Big Data in an intense 8-hour on-campus build.`}
             />
 
             <div>

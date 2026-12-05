@@ -26,7 +26,7 @@ export default function EvaluationOverviewSection() {
             href="/guidelines#evaluation-criteria"
             className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-royal transition-colors hover:text-royal-hover"
           >
-            <span>View 100-mark evaluation rubric</span>
+            <span>View evaluation guidelines</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

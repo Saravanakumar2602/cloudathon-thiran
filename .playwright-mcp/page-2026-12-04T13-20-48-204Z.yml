@@ -4,7 +4,8 @@
       - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f6e4] [cursor=pointer]:
         - /url: /
         - img "Sri Eshwar Thiran 2027 logo" [ref=f6e5]
-        - generic [ref=f6e7]: CLOUDATHON 2027
+        - generic [r
+        ef=f6e7]: CLOUDATHON 2027
       - navigation "Primary navigation" [ref=f6e8]:
         - link "Home" [ref=f6e9] [cursor=pointer]:
           - /url: /
