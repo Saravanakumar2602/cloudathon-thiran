@@ -1,0 +1,246 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=f3e5]
+        - generic [ref=f3e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=f3e8]:
+        - link "Home" [ref=f3e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f3e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f3e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f3e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=f3e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=f3e18]:
+    - generic [ref=f3e21]:
+      - generic [ref=f3e22]:
+        - generic [ref=f3e23]:
+          - generic [ref=f3e25]:
+            - generic [ref=f3e26]: Department of IT & CSBS
+            - generic [aria-hidden] [ref=f3e27]: •
+            - generic [ref=f3e28]: Sri Eshwar College of Engineering
+          - generic [ref=f3e29]:
+            - img "Sri Eshwar Thiran 2027 logo" [ref=f3e31]
+            - heading "THIRAN 2027 – CLOUDATHON 2027" [level=1] [ref=f3e32]:
+              - generic [ref=f3e33]: THIRAN 2027 –
+              - text: CLOUDATHON 2027
+            - paragraph [ref=f3e34]:
+              - generic [ref=f3e35]: Code
+              - generic [aria-hidden] [ref=f3e36]: •
+              - generic [ref=f3e37]: Connect
+              - generic [aria-hidden] [ref=f3e38]: •
+              - generic [ref=f3e39]: Conquer the Cloud
+            - paragraph [ref=f3e40]: A competitive cloud computing hackathon where participants design, develop and deploy innovative cloud-based solutions, leveraging modern cloud technologies, scalable architectures and DevOps practices to solve real-world challenges.
+        - generic [ref=f3e41]:
+          - generic [ref=f3e42]:
+            - link "Explore Guidelines" [ref=f3e43] [cursor=pointer]:
+              - /url: /guidelines
+            - link "Get Tickets" [ref=f3e47] [cursor=pointer]:
+              - /url: https://www.theticket9.com/event/thiran-2027
+            - link "Register Your Team" [ref=f3e51] [cursor=pointer]:
+              - /url: /register
+          - paragraph [ref=f3e55]:
+            - generic [ref=f3e58]: "Note: Each member in a team is required to purchase an individual ticket."
+      - generic [ref=f3e60]:
+        - generic [ref=f3e61]:
+          - paragraph [ref=f3e62]: Event Snapshot
+          - generic [ref=f3e63]: 28 Jan 2027 • Finale
+        - generic [ref=f3e64]:
+          - generic [ref=f3e71]:
+            - paragraph [ref=f3e72]: 8 Hours
+            - paragraph [ref=f3e73]: On-Campus Hackathon
+          - generic [ref=f3e82]:
+            - paragraph [ref=f3e83]: 5–6 Members
+            - paragraph [ref=f3e84]: Per Student Team
+          - generic [ref=f3e90]:
+            - paragraph [ref=f3e91]: AWS · Azure · GCP · OCI
+            - paragraph [ref=f3e92]: Approved Cloud Platforms
+          - generic [ref=f3e100]:
+            - paragraph [ref=f3e101]: 13 Domains
+            - paragraph [ref=f3e102]: 17 UN SDG Aligned
+        - generic [ref=f3e103]:
+          - generic [ref=f3e109]:
+            - paragraph [ref=f3e110]: Official Presentation Deck
+            - paragraph [ref=f3e111]: Max 10 slides • Required for Round 1 & Final
+          - link "Download PPT Template (58 KB)" [ref=f3e112] [cursor=pointer]:
+            - /url: /ppt/Cloudathon_2027_Presentation_Template.pptx
+            - generic [ref=f3e116]: Download PPT Template
+            - generic [ref=f3e117]: (58 KB)
+    - generic [ref=f3e120]:
+      - generic [ref=f3e121]:
+        - generic [ref=f3e122]:
+          - paragraph [ref=f3e123]: About Cloudathon 2027
+          - heading "Architect, Build & Ship Live on the Cloud" [level=2] [ref=f3e124]
+          - paragraph [ref=f3e125]: Hosted under THIRAN 2027 by the Department of IT & CSBS, teams sprint from raw idea to a live, production-ready cloud MVP—combining Cloud DevOps, AI/ML, IoT, Cybersecurity, and Big Data in an intense 8-hour on-campus build.
+        - generic [ref=f3e126]:
+          - paragraph [ref=f3e127]: Supported Cloud Platforms
+          - generic [ref=f3e128]:
+            - generic [ref=f3e129]: Amazon Web Services (AWS)
+            - generic [ref=f3e130]: Microsoft Azure
+            - generic [ref=f3e131]: Google Cloud Platform (GCP)
+            - generic [ref=f3e132]: Oracle Cloud Infrastructure (OCI)
+      - generic [ref=f3e133]:
+        - paragraph [ref=f3e134]: Participation At A Glance
+        - list [ref=f3e135]:
+          - listitem [ref=f3e136]:
+            - generic [ref=f3e140]: Open to engineering students in teams of 5–6 members
+          - listitem [ref=f3e141]:
+            - generic [ref=f3e145]: Unique problem statement with working cloud MVP
+          - listitem [ref=f3e146]:
+            - generic [ref=f3e150]: Meaningful integration of at least one cloud platform
+          - listitem [ref=f3e151]:
+            - generic [ref=f3e155]: Aligned with the 17 UN Sustainable Development Goals
+        - link "Read full rules & deliverables" [ref=f3e157] [cursor=pointer]:
+          - /url: /guidelines
+    - generic [ref=f3e162]:
+      - generic [ref=f3e163]:
+        - generic [ref=f3e164]:
+          - paragraph [ref=f3e165]: Technology Domains
+          - heading "13 Official Project Domains" [level=2] [ref=f3e166]
+          - paragraph [ref=f3e167]: Choose one primary domain or combine multiple tracks for integrated solutions.
+        - link "Explore domain details" [ref=f3e168] [cursor=pointer]:
+          - /url: /guidelines#project-domains
+      - button "All 13 Official Project Domains D01 – D13 Click to view all 13 eligible hackathon domains" [ref=f3e173] [cursor=pointer]:
+        - generic [ref=f3e180]:
+          - generic [ref=f3e181]:
+            - generic [ref=f3e182]: All 13 Official Project Domains
+            - generic [ref=f3e183]: D01 – D13
+          - paragraph [ref=f3e184]: Click to view all 13 eligible hackathon domains
+    - generic [ref=f3e189]:
+      - generic [ref=f3e190]:
+        - generic [ref=f3e191]:
+          - paragraph [ref=f3e192]: Evaluation Overview
+          - heading "Three-Stage Technical Evaluation" [level=2] [ref=f3e193]
+          - paragraph [ref=f3e194]: Online registration and Google Meet review followed by the offline on-campus hackathon finale.
+        - link "View evaluation guidelines" [ref=f3e195] [cursor=pointer]:
+          - /url: /guidelines#evaluation-stages
+      - generic [ref=f3e199]:
+        - article [ref=f3e200]:
+          - generic [ref=f3e201]:
+            - generic [ref=f3e202]:
+              - generic [ref=f3e203]: Round 1
+              - generic [ref=f3e204]: Online
+            - heading "Online Registration & PPT Submission" [level=3] [ref=f3e209]
+            - paragraph [ref=f3e210]: Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.
+          - generic [ref=f3e211]: "Date: To Be Announced"
+        - article [ref=f3e217]:
+          - generic [ref=f3e218]:
+            - generic [ref=f3e219]:
+              - generic [ref=f3e220]: Round 2
+              - generic [ref=f3e221]: Online
+            - heading "Online Review & Presentation" [level=3] [ref=f3e226]
+            - paragraph [ref=f3e227]: Live online presentation and technical review conducted via Google Meet to evaluate architecture, feasibility, and readiness.
+          - generic [ref=f3e228]: "Date: To Be Announced"
+        - article [ref=f3e234]:
+          - generic [ref=f3e235]:
+            - generic [ref=f3e236]:
+              - generic [ref=f3e237]: Round 3
+              - generic [ref=f3e238]: Offline (On-Campus)
+            - heading "Final On-Campus Hackathon" [level=3] [ref=f3e243]
+            - paragraph [ref=f3e244]: "Phase 1 (FN): Prototype Development & Technical Review. Phase 2 (AN): Final Demonstration & Evaluation."
+          - generic [ref=f3e245]: 28 Jan 2027 • 8 Hours
+    - generic [ref=f3e252]:
+      - generic [ref=f3e253]:
+        - generic [ref=f3e254]:
+          - paragraph [ref=f3e255]: Awards & Recognition
+          - heading "Six Official Award Categories" [level=2] [ref=f3e256]
+        - link "View award details" [ref=f3e257] [cursor=pointer]:
+          - /url: /guidelines#awards-recognition
+      - generic [ref=f3e262]:
+        - generic [ref=f3e263]:
+          - generic [ref=f3e264]:
+            - heading "2nd Place" [level=3] [ref=f3e266]
+            - paragraph [ref=f3e274]: ₹10,000
+          - generic [ref=f3e275]:
+            - heading "1st Place" [level=3] [ref=f3e277]
+            - paragraph [ref=f3e285]: ₹20,000
+          - generic [ref=f3e286]:
+            - heading "3rd Place" [level=3] [ref=f3e288]
+            - paragraph [ref=f3e296]: ₹5,000
+        - generic [ref=f3e297]:
+          - heading "Special Recognition Awards" [level=3] [ref=f3e298]
+          - generic [ref=f3e299]:
+            - heading "Best Cloud-Native Solution" [level=4] [ref=f3e304]
+            - heading "Best AI/ML Integration" [level=4] [ref=f3e310]
+            - heading "Best Social Impact Solution" [level=4] [ref=f3e316]
+    - generic [ref=f3e320]:
+      - generic [ref=f3e321]:
+        - paragraph [ref=f3e322]: THIRAN 2027 – CLOUDATHON
+        - heading "Ready to Register Your Team?" [level=2] [ref=f3e323]
+        - paragraph [ref=f3e324]: Submit your team details on the portal and grab individual event tickets on Ticket9 for all participating members.
+        - paragraph [ref=f3e325]:
+          - generic [ref=f3e328]: "Note: Each member in a team is required to purchase an individual ticket."
+      - generic [ref=f3e329]:
+        - link "Read Guidelines" [ref=f3e330] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Get Tickets" [ref=f3e334] [cursor=pointer]:
+          - /url: https://www.theticket9.com/event/thiran-2027
+        - link "Register Team" [ref=f3e338] [cursor=pointer]:
+          - /url: /register
+  - contentinfo [ref=f3e342]:
+    - generic [ref=f3e343]:
+      - generic [ref=f3e344]:
+        - generic [ref=f3e345]:
+          - generic [ref=f3e346]:
+            - paragraph [ref=f3e347]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f3e348]
+            - paragraph [ref=f3e349]: Organized by Department of IT and CSBS • Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=f3e351]
+        - generic [ref=f3e352]:
+          - heading "Navigation" [level=3] [ref=f3e353]
+          - list [ref=f3e354]:
+            - listitem [ref=f3e355]:
+              - link "Home" [ref=f3e356] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f3e357]:
+              - link "Guidelines" [ref=f3e358] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f3e359]:
+              - link "Register" [ref=f3e360] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f3e361]:
+              - link "Submit PPT" [ref=f3e362] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=f3e363]:
+              - link "Get Tickets" [ref=f3e364] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=f3e365]:
+          - generic [ref=f3e366]:
+            - heading "Faculty Coordinators" [level=3] [ref=f3e367]
+            - list [ref=f3e368]:
+              - listitem [ref=f3e369]:
+                - generic [ref=f3e370]: Ms. E. Saranya
+                - link "97152 24000" [ref=f3e371] [cursor=pointer]:
+                  - /url: tel:+919715224000
+              - listitem [ref=f3e375]:
+                - generic [ref=f3e376]: Mr. C. Vasanthakumar
+                - link "84892 68333" [ref=f3e377] [cursor=pointer]:
+                  - /url: tel:+918489268333
+          - generic [ref=f3e381]:
+            - heading "Queries & Enquiries" [level=3] [ref=f3e382]
+            - list [ref=f3e383]:
+              - listitem [ref=f3e384]:
+                - generic [ref=f3e385]: Mr. SARAVANAKUMAR G
+                - link "9600274526" [ref=f3e386] [cursor=pointer]:
+                  - /url: tel:+919600274526
+              - listitem [ref=f3e390]:
+                - generic [ref=f3e391]: Mr. KISHORE M
+                - link "9344834407" [ref=f3e392] [cursor=pointer]:
+                  - /url: tel:+919344834407
+              - listitem [ref=f3e396]:
+                - generic [ref=f3e397]: Ms. SRINIDHI R S
+                - link "7904925064" [ref=f3e398] [cursor=pointer]:
+                  - /url: tel:+917904925064
+              - listitem [ref=f3e402]:
+                - generic [ref=f3e403]: Mr. SANTHOSH A P
+                - link "9092843881" [ref=f3e404] [cursor=pointer]:
+                  - /url: tel:+919092843881
+      - generic [ref=f3e408]:
+        - paragraph [ref=f3e409]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f3e410]: Developed and managed by IT Department
+  - button "Scroll to top"
