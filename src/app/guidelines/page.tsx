@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Cloud,
   FileText,
-  Scale,
   ShieldAlert,
   Ticket,
   Users,
@@ -30,19 +29,17 @@ import {
   ADVANCED_TECHNICAL_EXPECTATIONS,
   CLOUD_RESOURCE_MANAGEMENT,
   ELIGIBILITY_RULES,
-  EVALUATION_CRITERIA,
   EVENT_RULES,
   GENERAL_PARTICIPATION_RULES,
   IMPORTANT_INSTRUCTIONS,
   SUBMISSION_REQUIREMENTS,
   TECHNICAL_REQUIREMENTS,
-  TOTAL_EVALUATION_MARKS,
 } from "@/data/guidelines";
 
 export const metadata: Metadata = {
   title: "Official Guidelines",
   description:
-    "Complete official guidelines, technical requirements, submission deliverables, rules, evaluation stages, and 100-mark rubric for THIRAN 2027 – CLOUDATHON.",
+    "Complete official guidelines, technical requirements, submission deliverables, rules, and evaluation stages for THIRAN 2027 – CLOUDATHON.",
 };
 
 interface GuidelineSectionHeaderProps {
@@ -82,7 +79,7 @@ export default function GuidelinesPage() {
       <PageHeader
         eyebrow="Official Rulebook"
         title="Hackathon Guidelines & Technical Specifications"
-        description="Official participation framework, cloud engineering standards, deliverables, rules, and evaluation criteria."
+        description="Official participation framework, cloud engineering standards, deliverables, rules, and evaluation stages."
         badges={
           <>
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-mist/80 bg-canvas-soft px-3 py-1.5 font-medium text-ink">
@@ -92,10 +89,6 @@ export default function GuidelinesPage() {
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-mist/80 bg-canvas-soft px-3 py-1.5 font-medium text-ink">
               <Cloud className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
               AWS • Azure • GCP • OCI
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-glacier-mist/80 bg-canvas-soft px-3 py-1.5 font-medium text-ink">
-              <Scale className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
-              {TOTAL_EVALUATION_MARKS}-Mark Rubric
             </span>
           </>
         }
@@ -368,98 +361,19 @@ export default function GuidelinesPage() {
               </div>
             </section>
 
-            {/* 9. Evaluation Criteria */}
-            <section id="evaluation-criteria">
-              <GuidelineSectionHeader
-                number="09"
-                title="Evaluation Criteria"
-                subtitle="Official 100-mark scoring rubric used by the evaluation committee."
-              />
-
-              <div className="overflow-hidden rounded-2xl border border-glacier-mist/80 bg-white shadow-sm">
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-glacier-mist/80 bg-canvas-soft">
-                        <th
-                          scope="col"
-                          className="px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink"
-                        >
-                          Evaluation Parameter
-                        </th>
-                        <th
-                          scope="col"
-                          className="hidden px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted sm:table-cell"
-                        >
-                          Weightage
-                        </th>
-                        <th
-                          scope="col"
-                          className="px-5 py-3.5 text-right font-mono text-xs font-semibold uppercase tracking-wider text-ink"
-                        >
-                          Marks
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-glacier-mist/60">
-                      {EVALUATION_CRITERIA.map((criterion) => (
-                        <tr
-                          key={criterion.parameter}
-                          className="transition-colors hover:bg-canvas-soft/70"
-                        >
-                          <td className="px-5 py-4">
-                            <p className="font-semibold text-ink">
-                              {criterion.parameter}
-                            </p>
-                            <p className="mt-0.5 text-xs text-ink-body">
-                              {criterion.summary}
-                            </p>
-                          </td>
-                          <td className="hidden w-44 px-5 py-4 align-middle sm:table-cell">
-                            <div className="h-2 w-full overflow-hidden rounded-full bg-glacier-mist/50">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-royal to-crimson"
-                                style={{ width: `${criterion.marks}%` }}
-                              />
-                            </div>
-                          </td>
-                          <td className="px-5 py-4 text-right font-mono text-sm font-semibold text-royal">
-                            {criterion.marks}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t border-glacier-mist bg-canvas-soft">
-                        <td className="px-5 py-4 font-display text-base font-bold text-ink">
-                          Total
-                        </td>
-                        <td className="hidden px-5 py-4 font-mono text-xs text-ink-muted sm:table-cell">
-                          100% Score Allocation
-                        </td>
-                        <td className="px-5 py-4 text-right font-mono text-base font-bold text-ink">
-                          {TOTAL_EVALUATION_MARKS}
-                        </td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </div>
-            </section>
-
-            {/* 10. Awards and Recognition */}
+            {/* 9. Awards and Recognition */}
             <section id="awards-recognition">
               <GuidelineSectionHeader
-                number="10"
+                number="09"
                 title="Awards and Recognition"
               />
               <AwardsShowcase />
             </section>
 
-            {/* 11. Important Instructions */}
+            {/* 10. Important Instructions */}
             <section id="important-instructions">
               <GuidelineSectionHeader
-                number="11"
+                number="10"
                 title="Important Instructions"
                 subtitle="Operational checklist and compliance reminders for all participants."
               />
