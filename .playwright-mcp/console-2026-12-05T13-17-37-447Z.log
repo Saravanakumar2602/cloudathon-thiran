@@ -1,0 +1,8 @@
+[    1428ms] [LOG] [Fast Refresh] done in 1833ms @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/dev/report-hmr-latency.js:14
+[    5776ms] [ERROR] Refused to apply style from 'http://localhost:3000/_next/static/css/app/layout.css?v=1796476662059' because its MIME type ('text/plain') is not a supported stylesheet MIME type, and strict MIME checking is enabled. @ http://localhost:3000/:1
+[    5909ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/_next/static/chunks/main-app.js?v=1796476662059:1
+[    5910ms] [ERROR] Refused to execute script from 'http://localhost:3000/_next/static/chunks/main-app.js?v=1796476662059' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. @ http://localhost:3000/:1
+[    5910ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/_next/static/chunks/app-pages-internals.js:1
+[    5911ms] [ERROR] Refused to execute script from 'http://localhost:3000/_next/static/chunks/app-pages-internals.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. @ http://localhost:3000/:1
+[    5911ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/_next/static/chunks/app/page.js:1
+[    5911ms] [ERROR] Refused to execute script from 'http://localhost:3000/_next/static/chunks/app/page.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. @ http://localhost:3000/:1
