@@ -47,7 +47,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({ pptTemplate }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden border-b border-glacier-teal/25 bg-[#061d26] text-glacier-ice">
+    <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-glacier-teal/25 bg-[#061d26] text-glacier-ice">
       {/* Full-bleed atmospheric cloud infrastructure backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
@@ -67,20 +67,6 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
           {/* Left Column: Thiran Logo Lockup, Title & Primary Actions */}
           <div className="animate-fade-up flex flex-col justify-between space-y-6 lg:col-span-7">
             <div className="space-y-4">
-              <div className="flex justify-center sm:justify-start">
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-glacier-sky/30 bg-[#051a22]/70 px-3.5 py-1.5 text-xs shadow-sm backdrop-blur-md sm:justify-start">
-                  <span className="font-mono font-semibold uppercase tracking-[0.14em] text-glacier-sky">
-                    {EVENT_BRANDING.department}
-                  </span>
-                  <span className="text-glacier-ice/40" aria-hidden="true">
-                    •
-                  </span>
-                  <span className="font-medium text-white">
-                    {EVENT_BRANDING.institution}
-                  </span>
-                </div>
-              </div>
-
               <div>
                 <div className="mb-3 flex justify-center sm:justify-start">
                   <Image
