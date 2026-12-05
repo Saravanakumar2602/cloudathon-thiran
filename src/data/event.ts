@@ -73,7 +73,7 @@ export const EVENT_BRANDING = {
   department: "Department of IT & CSBS",
   location: "Coimbatore, Tamil Nadu, India",
   durationLabel: "8-Hour On-Campus Hackathon",
-  teamSizeLabel: "4–6 Members per Team",
+  teamSizeLabel: "5–6 Members per Team",
   logos: {
     event: {
       src: "/images/logo-BIXcJAuK.png",
@@ -189,13 +189,13 @@ export const PROJECT_DOMAINS: ProjectDomain[] = [
 
 export const PARTICIPATION_HIGHLIGHTS: ParticipationHighlight[] = [
   {
-    metric: "UG / PG",
+    metric: "1st–4th Year",
     title: "Engineering Students",
     detail:
       "Open exclusively to engineering students, with interdisciplinary team collaboration strongly encouraged.",
   },
   {
-    metric: "4–6",
+    metric: "5–6",
     title: "Members per Team",
     detail:
       "Collaborative squads led by one nominated Team Leader, registered with a unique title and problem statement.",

@@ -34,16 +34,15 @@ export default function CallToActionSection() {
                 Submit your team details on the portal and grab individual event
                 tickets on Ticket9 for all participating members.
               </p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-glacier-sky">
+                <Ticket className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  Note: Each member in a team is required to purchase an individual ticket.
+                </span>
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-6 lg:flex lg:flex-nowrap lg:items-center lg:justify-end">
-              <Link
-                href="/register"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
-              >
-                <span>Register Team</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
               <Link
                 href="/guidelines"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:border-glacier-sky hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
@@ -60,6 +59,13 @@ export default function CallToActionSection() {
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 <span>Get Tickets</span>
               </a>
+              <Link
+                href="/register"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice focus:outline-none focus-visible:ring-2 focus-visible:ring-glacier-sky"
+              >
+                <span>Register Team</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

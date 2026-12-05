@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { CLOUD_PLATFORMS, EVENT_BRANDING } from "@/data/event";
 
 const QUICK_REQUIREMENTS = [
-  "Open to engineering students in teams of 4–6 members",
+  "Open to engineering students in teams of 5–6 members",
   "Unique problem statement with working cloud MVP",
   "Meaningful integration of at least one cloud platform",
   "Aligned with the 17 UN Sustainable Development Goals",

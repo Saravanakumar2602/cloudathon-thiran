@@ -5,9 +5,9 @@ import {
   type TeamMemberData,
 } from "@/types/registration";
 
-export const MIN_ADDITIONAL_MEMBERS = 3;
+export const MIN_ADDITIONAL_MEMBERS = 4;
 export const MAX_ADDITIONAL_MEMBERS = 5;
-export const MIN_TOTAL_TEAM_SIZE = 4;
+export const MIN_TOTAL_TEAM_SIZE = 5;
 export const MAX_TOTAL_TEAM_SIZE = 6;
 
 const ALLOWED_DOMAIN_TITLES = new Set(PROJECT_DOMAINS.map((d) => d.title));

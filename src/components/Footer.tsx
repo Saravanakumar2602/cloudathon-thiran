@@ -17,9 +17,9 @@ export default function Footer() {
                 {EVENT_BRANDING.institution}
               </h2>
               <p className="mt-1 text-sm text-ink-body">
-                Organized by the{" "}
+                Organized by{" "}
                 <span className="font-medium text-ink">
-                  {EVENT_BRANDING.department}
+                  Department of IT and CSBS
                 </span>
               </p>
               <p className="mt-0.5 text-sm text-ink-muted">
@@ -73,11 +73,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-glacier-mist/60 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-glacier-mist/60 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:pr-14">
           <p>
             {EVENT_BRANDING.fullTitle} — {EVENT_BRANDING.institution}
           </p>
-          <p>{EVENT_BRANDING.department}</p>
+          <p className="font-medium text-ink-body">
+            Developed and managed by IT Department
+          </p>
         </div>
       </div>
     </footer>

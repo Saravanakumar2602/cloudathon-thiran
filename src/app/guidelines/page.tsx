@@ -9,6 +9,7 @@ import {
   FileText,
   Scale,
   ShieldAlert,
+  Ticket,
   Trophy,
   Users,
 } from "lucide-react";
@@ -24,6 +25,7 @@ import {
   CLOUD_PLATFORMS,
   EVALUATION_STAGES,
   EVENT_BRANDING,
+  EVENT_TICKETS_URL,
   PROJECT_DOMAINS,
 } from "@/data/event";
 import {
@@ -361,7 +363,7 @@ export default function GuidelinesPage() {
                 subtitle="Three progressive rounds assessing idea validation, prototype build, and live demonstration."
               />
               <div className="space-y-4">
-                {EVALUATION_STAGES.map((stage, index) => (
+                {EVALUATION_STAGES.map((stage) => (
                   <article
                     key={stage.round}
                     className="rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm"
@@ -564,8 +566,8 @@ export default function GuidelinesPage() {
 
               {/* Unified Deep Glacier CTA Card */}
               <div className="mt-8 relative overflow-hidden rounded-2xl border border-glacier-teal/30 bg-gradient-to-br from-[#0b2a33] via-[#11414d] to-[#165969] p-6 text-glacier-ice shadow-md sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
+                <div className="grid gap-5 lg:grid-cols-12 lg:items-center lg:gap-6">
+                  <div className="lg:col-span-5">
                     <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-glacier-sky">
                       Next Steps
                     </p>
@@ -577,17 +579,26 @@ export default function GuidelinesPage() {
                       pages.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center lg:col-span-7 lg:flex-nowrap lg:justify-end">
+                    <a
+                      href={EVENT_TICKETS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark"
+                    >
+                      <Ticket className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Get Tickets</span>
+                    </a>
                     <Link
                       href="/register"
-                      className="inline-flex items-center gap-2 rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-3.5 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice"
                     >
                       <span>Register Team</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </Link>
                     <Link
                       href="/submit"
-                      className="inline-flex items-center gap-2 rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-glacier-sky hover:bg-white/15"
+                      className="col-span-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-glacier-sky hover:bg-white/15 sm:col-auto"
                     >
                       <span>Submit PPT</span>
                     </Link>

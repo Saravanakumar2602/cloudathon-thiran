@@ -39,7 +39,7 @@ export const GUIDELINES_TOC: GuidelineTocItem[] = [
 
 export const ELIGIBILITY_RULES = [
   "Open to Engineering students.",
-  "Each team must have 4–6 members.",
+  "Each team must have 5–6 members.",
   "Every team must nominate one Team Leader.",
   "Each team must register with a unique project title and problem statement.",
   "A student can participate in only one team.",
@@ -161,6 +161,7 @@ export const TOTAL_EVALUATION_MARKS = EVALUATION_CRITERIA.reduce(
 );
 
 export const IMPORTANT_INSTRUCTIONS = [
+  "Each member in a team is required to purchase an individual ticket.",
   "Participants must bring their own laptops and required development equipment.",
   "Projects must be ready at scheduled checkpoints.",
   "All project deliverables must be submitted before the announced deadline.",

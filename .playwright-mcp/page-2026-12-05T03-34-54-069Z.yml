@@ -1,0 +1,138 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=f5e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=f5e5]
+        - generic [ref=f5e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=f5e8]:
+        - link "Home" [ref=f5e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=f5e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=f5e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=f5e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=f5e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=f5e18]:
+    - generic [ref=f5e19]:
+      - generic [ref=f5e22]:
+        - generic [ref=f5e23]:
+          - generic [ref=f5e24]: THIRAN 2027 – CLOUDATHON
+          - generic [aria-hidden] [ref=f5e25]: •
+          - generic [ref=f5e26]: Sri Eshwar College of Engineering
+        - heading "Team Registration" [level=1] [ref=f5e27]
+        - paragraph [ref=f5e28]: Complete the four-step registration form below for your 4–6 member engineering team. All member register numbers and email addresses must be unique within the team.
+        - generic [ref=f5e29]:
+          - generic [ref=f5e30]: 4–6 Members (1 Leader + 3–5 Members)
+          - generic [ref=f5e36]: Official Team Registration Portal
+          - generic [ref=f5e40]: Each team member must purchase an individual ticket
+      - generic [ref=f5e45]:
+        - navigation "Registration steps" [ref=f5e46]:
+          - list [ref=f5e47]:
+            - listitem [ref=f5e48]:
+              - button "1 Step 01 Team Information" [disabled] [ref=f5e49]:
+                - generic [ref=f5e50]: "1"
+                - generic [ref=f5e51]:
+                  - paragraph [ref=f5e52]: Step 01
+                  - paragraph [ref=f5e53]: Team Information
+            - listitem [ref=f5e54]:
+              - button "2 Step 02 Team Leader" [disabled] [ref=f5e55]:
+                - generic [ref=f5e56]: "2"
+                - generic [ref=f5e57]:
+                  - paragraph [ref=f5e58]: Step 02
+                  - paragraph [ref=f5e59]: Team Leader
+            - listitem [ref=f5e60]:
+              - button "3 Step 03 Team Members" [disabled] [ref=f5e61]:
+                - generic [ref=f5e62]: "3"
+                - generic [ref=f5e63]:
+                  - paragraph [ref=f5e64]: Step 03
+                  - paragraph [ref=f5e65]: Team Members
+            - listitem [ref=f5e66]:
+              - button "4 Step 04 Review & Confirm" [disabled] [ref=f5e67]:
+                - generic [ref=f5e68]: "4"
+                - generic [ref=f5e69]:
+                  - paragraph [ref=f5e70]: Step 04
+                  - paragraph [ref=f5e71]: Review & Confirm
+        - generic [ref=f5e72]:
+          - generic [ref=f5e73]:
+            - generic [ref=f5e74]:
+              - paragraph [ref=f5e75]: Step 1 of 4
+              - heading "Team Information" [level=2] [ref=f5e76]
+              - paragraph [ref=f5e77]: Provide your unique team name, project title, domain selection, and real-world problem statement.
+            - generic [ref=f5e78]:
+              - generic [ref=f5e79]:
+                - generic [ref=f5e80]: Team Name*
+                - textbox "Team Name" [ref=f5e82]:
+                  - /placeholder: e.g., CloudForge Collective
+              - generic [ref=f5e83]:
+                - generic [ref=f5e84]: Project Domain*
+                - combobox "Project Domain" [ref=f5e86]:
+                  - option "Select an official domain..." [selected]
+                  - option "1. Artificial Intelligence and Machine Learning"
+                  - option "2. Cloud Computing and Serverless Applications"
+                  - option "3. Internet of Things and Smart Systems"
+                  - option "4. Cybersecurity and Digital Forensics"
+                  - option "5. Big Data Analytics and Business Intelligence"
+                  - option "6. Smart Healthcare and Medical Technology"
+                  - option "7. Smart Agriculture and Environmental Sustainability"
+                  - option "8. Smart Cities and Transportation"
+                  - option "9. Industry 4.0 and Industrial Automation"
+                  - option "10. Blockchain and Decentralized Applications"
+                  - option "11. Generative AI and Intelligent Agents"
+                  - option "12. Disaster Management and Public Safety"
+            - generic [ref=f5e87]:
+              - generic [ref=f5e88]: Project Title*
+              - textbox "Project Title" [ref=f5e90]:
+                - /placeholder: e.g., Resilient Serverless Flood Early-Warning Platform
+            - generic [ref=f5e91]:
+              - generic [ref=f5e92]:
+                - generic [ref=f5e93]: Problem Statement*
+                - generic [ref=f5e94]: Minimum 20 characters
+              - textbox "Problem Statement" [ref=f5e95]:
+                - /placeholder: Describe the real-world problem your team is solving, the target cloud approach, and alignment with the UN SDGs...
+          - generic [ref=f5e96]:
+            - link "Read Guidelines First" [ref=f5e98] [cursor=pointer]:
+              - /url: /guidelines
+            - button "Continue" [ref=f5e103] [cursor=pointer]
+  - contentinfo [ref=f5e107]:
+    - generic [ref=f5e108]:
+      - generic [ref=f5e109]:
+        - generic [ref=f5e110]:
+          - generic [ref=f5e111]:
+            - paragraph [ref=f5e112]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=f5e113]
+            - paragraph [ref=f5e114]: Organized by Department of IT and CSBS
+            - paragraph [ref=f5e115]: Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=f5e117]
+        - generic [ref=f5e118]:
+          - heading "Quick Navigation" [level=3] [ref=f5e119]
+          - list [ref=f5e120]:
+            - listitem [ref=f5e121]:
+              - link "Home" [ref=f5e122] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f5e123]:
+              - link "Guidelines" [ref=f5e124] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f5e125]:
+              - link "Register" [ref=f5e126] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=f5e127]:
+              - link "Submit PPT" [ref=f5e128] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=f5e129]:
+              - link "Get Tickets" [ref=f5e130] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=f5e131]:
+          - heading "Event Framework" [level=3] [ref=f5e132]
+          - list [ref=f5e133]:
+            - listitem [ref=f5e134]: 8-Hour On-Campus Hackathon
+            - listitem [ref=f5e135]: 4–6 Members per Team
+            - listitem [ref=f5e136]: AWS • Azure • GCP • OCI
+            - listitem [ref=f5e137]: Aligned with 17 UN SDGs
+      - generic [ref=f5e138]:
+        - paragraph [ref=f5e139]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=f5e140]: Developed and managed by IT Department
+  - button "Scroll to top"
