@@ -22,26 +22,23 @@ const STUDENT_COORDINATORS = [
 export default function Footer() {
   return (
     <footer className="border-t border-glacier-mist/70 bg-canvas-muted">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        {/* Top Row: Identity, Navigation, Framework */}
+      <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
           {/* Institutional & Event Identity */}
-          <div className="space-y-4 sm:col-span-2 lg:col-span-5">
+          <div className="space-y-3 sm:col-span-2 lg:col-span-4">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-crimson">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson">
                 {EVENT_BRANDING.fullTitle}
               </p>
-              <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">
+              <h2 className="mt-1 font-display text-base font-semibold text-ink">
                 {EVENT_BRANDING.institution}
               </h2>
-              <p className="mt-1 text-sm text-ink-body">
+              <p className="mt-0.5 text-xs text-ink-body">
                 Organized by{" "}
                 <span className="font-medium text-ink">
                   Department of IT and CSBS
-                </span>
-              </p>
-              <p className="mt-0.5 text-sm text-ink-muted">
-                {EVENT_BRANDING.location}
+                </span>{" "}
+                • {EVENT_BRANDING.location}
               </p>
             </div>
 
@@ -49,11 +46,11 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Quick Navigation
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              Navigation
             </h3>
-            <ul className="mt-3.5 space-y-2 text-sm">
+            <ul className="mt-2.5 space-y-1.5 text-xs">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -77,68 +74,59 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Event Framework */}
-          <div className="lg:col-span-4">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Event Framework
-            </h3>
-            <ul className="mt-3.5 space-y-2 text-sm text-ink-body">
-              <li>{EVENT_BRANDING.durationLabel}</li>
-              <li>{EVENT_BRANDING.teamSizeLabel}</li>
-              <li>AWS • Azure • GCP • OCI</li>
-              <li>Aligned with 17 UN SDGs</li>
-            </ul>
+          {/* Faculty & Student Coordinators */}
+          <div className="grid gap-6 sm:col-span-2 sm:grid-cols-2 lg:col-span-6">
+            <div>
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                Faculty Coordinators
+              </h3>
+              <ul className="mt-2.5 space-y-2">
+                {FACULTY_COORDINATORS.map((contact) => (
+                  <li key={contact.tel} className="text-xs leading-snug">
+                    <span className="block font-semibold text-ink">
+                      {contact.name}
+                    </span>
+                    <a
+                      href={`tel:${contact.tel}`}
+                      className="inline-flex items-center gap-1 font-mono font-medium text-royal hover:text-royal-hover"
+                    >
+                      <Phone className="h-3 w-3" aria-hidden="true" />
+                      <span>{contact.displayPhone}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                Queries &amp; Enquiries
+              </h3>
+              <ul className="mt-2.5 space-y-2">
+                {STUDENT_COORDINATORS.map((contact) => (
+                  <li
+                    key={contact.tel}
+                    className="flex items-center justify-between gap-2 text-xs leading-snug"
+                  >
+                    <span className="font-semibold text-ink">
+                      {contact.name}
+                    </span>
+                    <a
+                      href={`tel:${contact.tel}`}
+                      className="inline-flex shrink-0 items-center gap-1 font-mono font-medium text-royal hover:text-royal-hover"
+                    >
+                      <Phone className="h-3 w-3" aria-hidden="true" />
+                      <span>{contact.displayPhone}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Middle Strip: Coordinators & Enquiries */}
-        <div className="mt-8 grid gap-6 border-t border-glacier-mist/60 pt-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Faculty Coordinators
-            </h3>
-            <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
-              {FACULTY_COORDINATORS.map((contact) => (
-                <li key={contact.tel} className="text-xs">
-                  <p className="font-semibold text-ink">{contact.name}</p>
-                  <a
-                    href={`tel:${contact.tel}`}
-                    className="mt-0.5 inline-flex items-center gap-1 font-mono font-medium text-royal transition-colors hover:text-royal-hover"
-                  >
-                    <Phone className="h-3 w-3" aria-hidden="true" />
-                    <span>{contact.displayPhone}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-7">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              Queries &amp; Enquiries (Student Coordinators)
-            </h3>
-            <ul className="mt-2.5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-              {STUDENT_COORDINATORS.map((contact) => (
-                <li
-                  key={contact.tel}
-                  className="flex items-center justify-between gap-3 text-xs"
-                >
-                  <span className="font-semibold text-ink">{contact.name}</span>
-                  <a
-                    href={`tel:${contact.tel}`}
-                    className="inline-flex shrink-0 items-center gap-1 font-mono font-medium text-royal transition-colors hover:text-royal-hover"
-                  >
-                    <Phone className="h-3 w-3" aria-hidden="true" />
-                    <span>{contact.displayPhone}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Copyright / Credits Bar */}
-        <div className="mt-8 flex flex-col gap-2 border-t border-glacier-mist/60 pt-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:pr-14">
+        {/* Compact Bottom Credits Bar */}
+        <div className="mt-6 flex flex-col gap-1.5 border-t border-glacier-mist/60 pt-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:pr-14">
           <p>
             {EVENT_BRANDING.fullTitle} — {EVENT_BRANDING.institution}
           </p>
