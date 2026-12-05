@@ -19,7 +19,8 @@ export interface ProjectDomain {
     | "factory"
     | "blocks"
     | "sparkles"
-    | "alertTriangle";
+    | "alertTriangle"
+    | "lightbulb";
 }
 
 export interface ParticipationHighlight {
@@ -184,6 +185,13 @@ export const PROJECT_DOMAINS: ProjectDomain[] = [
     description:
       "Early-warning systems, emergency response coordination, resilient communications, and civic safety intelligence.",
     iconName: "alertTriangle",
+  },
+  {
+    code: "D13",
+    title: "Open Innovation",
+    description:
+      "Cross-disciplinary, original cloud-based solutions addressing real-world challenges beyond predefined tracks.",
+    iconName: "lightbulb",
   },
 ];
 

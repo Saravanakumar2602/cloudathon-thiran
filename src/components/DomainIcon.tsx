@@ -9,6 +9,7 @@ import {
   Database,
   Factory,
   HeartPulse,
+  Lightbulb,
   Shield,
   Sparkles,
   Sprout,
@@ -28,6 +29,7 @@ const DOMAIN_ICON_MAP: Record<ProjectDomain["iconName"], LucideIcon> = {
   blocks: Blocks,
   sparkles: Sparkles,
   alertTriangle: AlertTriangle,
+  lightbulb: Lightbulb,
 };
 
 interface DomainIconProps {

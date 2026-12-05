@@ -64,7 +64,7 @@ export const teamInformationSchema = z.object({
     .min(1, "Project Domain is required.")
     .refine(
       (val) => ALLOWED_DOMAIN_TITLES.has(val),
-      "Select one of the 12 official Cloudathon 2027 domains."
+      "Select one of the 13 official Cloudathon 2027 domains."
     ),
 });
 

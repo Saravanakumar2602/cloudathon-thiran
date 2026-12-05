@@ -34,7 +34,7 @@ const HERO_METRICS = [
     accent: "text-glacier-navy bg-glacier-ice border-glacier-teal/25",
   },
   {
-    value: "12 Domains",
+    value: "13 Domains",
     label: "17 UN SDG Aligned",
     icon: Layers,
     accent: "text-emerald-700 bg-emerald-50 border-emerald-200",

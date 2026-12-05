@@ -26,7 +26,7 @@ export default function DomainsSection() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
             eyebrow="Technology Domains"
-            title="12 Official Project Domains"
+            title="13 Official Project Domains"
             description="Choose one primary domain or combine multiple tracks for integrated solutions."
           />
           <Link
@@ -54,16 +54,16 @@ export default function DomainsSection() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-base font-semibold text-ink sm:text-lg">
-                    All 12 Official Project Domains
+                    All 13 Official Project Domains
                   </span>
                   <span className="rounded-md border border-crimson/20 bg-crimson-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-crimson">
-                    D01 – D12
+                    D01 – D13
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-ink-muted">
                   {open
                     ? "Click to collapse the project domain list"
-                    : "Click to view all 12 eligible hackathon domains"}
+                    : "Click to view all 13 eligible hackathon domains"}
                 </p>
               </div>
             </div>

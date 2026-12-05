@@ -209,10 +209,10 @@ export default function GuidelinesPage() {
               <GuidelineSectionHeader
                 number="03"
                 title="Project Domains"
-                subtitle="All 12 official technology and application domains eligible for Cloudathon 2027."
+                subtitle="All 13 official technology and application domains eligible for Cloudathon 2027."
               />
               <GuidelineAccordion
-                title="All 12 Official Project Domains"
+                title="All 13 Official Project Domains"
                 subtitle="Choose one primary domain or combine tracks"
                 defaultOpenMobile
               >
