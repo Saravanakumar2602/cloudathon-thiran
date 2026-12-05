@@ -85,7 +85,7 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
               </div>
 
               <div>
-                <div className="mb-3">
+                <div className="mb-3 flex justify-center sm:justify-start">
                   <Image
                     src={EVENT_BRANDING.logos.event.src}
                     alt={EVENT_BRANDING.logos.event.alt}
@@ -97,7 +97,7 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
                   />
                 </div>
 
-                <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                <h1 className="text-center font-display text-3xl font-bold tracking-tight text-white sm:text-left sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
                   <span className="sr-only">{EVENT_BRANDING.parentEvent} – </span>
                   CLOUDATHON <span className="text-glacier-sky">2027</span>
                 </h1>
