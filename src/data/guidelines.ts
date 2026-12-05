@@ -161,6 +161,7 @@ export const TOTAL_EVALUATION_MARKS = EVALUATION_CRITERIA.reduce(
 );
 
 export const IMPORTANT_INSTRUCTIONS = [
+  "Each member in a team is required to purchase an individual ticket.",
   "Participants must bring their own laptops and required development equipment.",
   "Projects must be ready at scheduled checkpoints.",
   "All project deliverables must be submitted before the announced deadline.",

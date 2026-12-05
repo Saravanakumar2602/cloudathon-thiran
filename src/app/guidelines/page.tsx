@@ -9,6 +9,7 @@ import {
   FileText,
   Scale,
   ShieldAlert,
+  Ticket,
   Trophy,
   Users,
 } from "lucide-react";
@@ -24,6 +25,7 @@ import {
   CLOUD_PLATFORMS,
   EVALUATION_STAGES,
   EVENT_BRANDING,
+  EVENT_TICKETS_URL,
   PROJECT_DOMAINS,
 } from "@/data/event";
 import {
@@ -577,17 +579,26 @@ export default function GuidelinesPage() {
                       pages.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5 lg:shrink-0 lg:flex-nowrap">
+                    <a
+                      href={EVENT_TICKETS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-dark"
+                    >
+                      <Ticket className="h-4 w-4" aria-hidden="true" />
+                      <span>Get Tickets</span>
+                    </a>
                     <Link
                       href="/register"
-                      className="inline-flex items-center gap-2 rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice"
+                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-glacier-sky px-4 py-2.5 text-sm font-semibold text-glacier-ink shadow-sm transition-colors hover:bg-glacier-ice"
                     >
                       <span>Register Team</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <Link
                       href="/submit"
-                      className="inline-flex items-center gap-2 rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-glacier-sky hover:bg-white/15"
+                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-glacier-ice/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-glacier-sky hover:bg-white/15"
                     >
                       <span>Submit PPT</span>
                     </Link>

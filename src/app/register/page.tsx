@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ShieldCheck, Users } from "lucide-react";
+import { ShieldCheck, Ticket, Users } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import TeamRegistrationWizard from "@/components/register/TeamRegistrationWizard";
 import { EVENT_BRANDING } from "@/data/event";
@@ -32,6 +32,13 @@ export default function RegisterPage() {
                 aria-hidden="true"
               />
               Official Team Registration Portal
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-crimson/40 bg-crimson/20 px-3 py-1.5 font-medium text-white backdrop-blur-sm">
+              <Ticket
+                className="h-3.5 w-3.5 text-glacier-sky"
+                aria-hidden="true"
+              />
+              Each team member must purchase an individual ticket
             </span>
           </>
         }

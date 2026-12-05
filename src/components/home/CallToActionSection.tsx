@@ -34,6 +34,12 @@ export default function CallToActionSection() {
                 Submit your team details on the portal and grab individual event
                 tickets on Ticket9 for all participating members.
               </p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-glacier-sky">
+                <Ticket className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  Note: Each member in a team is required to purchase an individual ticket.
+                </span>
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-6 lg:flex lg:flex-nowrap lg:items-center lg:justify-end">
