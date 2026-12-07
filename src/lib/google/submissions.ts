@@ -4,6 +4,7 @@ import {
   getSheetsClient,
   readTeamRegistrations,
   verifySpreadsheetSetup,
+  withSheetsRetry,
 } from "@/lib/google/sheets";
 import { getSubmissionRulesConfig } from "@/lib/submissions/config";
 import type {
@@ -603,39 +604,43 @@ export async function recordTeamSubmissionInSheets(params: {
         "",
       ];
 
-      const appendSubRes = await sheets.spreadsheets.values.append({
-        spreadsheetId,
-        range: `${SUBMISSIONS_SHEET_NAME}!A2:L`,
-        valueInputOption: "RAW",
-        insertDataOption: "INSERT_ROWS",
-        requestBody: { values: [submissionRow] },
-      });
+      const appendSubRes = await withSheetsRetry(() =>
+        sheets.spreadsheets.values.append({
+          spreadsheetId,
+          range: `${SUBMISSIONS_SHEET_NAME}!A2:L`,
+          valueInputOption: "RAW",
+          insertDataOption: "INSERT_ROWS",
+          requestBody: { values: [submissionRow] },
+        })
+      );
       const insertedRowNumber = parseAppendedRowIndex(
         appendSubRes.data.updates?.updatedRange
       );
 
       try {
-        await sheets.spreadsheets.values.append({
-          spreadsheetId,
-          range: `${SUBMISSION_HISTORY_SHEET_NAME}!A2:I`,
-          valueInputOption: "RAW",
-          insertDataOption: "INSERT_ROWS",
-          requestBody: {
-            values: [
-              [
-                historyId,
-                submissionId,
-                params.teamId,
-                version,
-                params.originalFilename,
-                params.storageReference,
-                params.fileSizeBytes,
-                nowIso,
-                "",
+        await withSheetsRetry(() =>
+          sheets.spreadsheets.values.append({
+            spreadsheetId,
+            range: `${SUBMISSION_HISTORY_SHEET_NAME}!A2:I`,
+            valueInputOption: "RAW",
+            insertDataOption: "INSERT_ROWS",
+            requestBody: {
+              values: [
+                [
+                  historyId,
+                  submissionId,
+                  params.teamId,
+                  version,
+                  params.originalFilename,
+                  params.storageReference,
+                  params.fileSizeBytes,
+                  nowIso,
+                  "",
+                ],
               ],
-            ],
-          },
-        });
+            },
+          })
+        );
       } catch (historyError) {
         if (insertedRowNumber !== null) {
           await rollbackSheetRow(
@@ -691,59 +696,65 @@ export async function recordTeamSubmissionInSheets(params: {
       .sort((a, b) => b.version - a.version)[0];
 
     if (previousActiveHistory) {
-      await sheets.spreadsheets.values.update({
-        spreadsheetId,
-        range: `${SUBMISSION_HISTORY_SHEET_NAME}!I${previousActiveHistory.rowNumber}`,
-        valueInputOption: "RAW",
-        requestBody: { values: [[nowIso]] },
-      });
+      await withSheetsRetry(() =>
+        sheets.spreadsheets.values.update({
+          spreadsheetId,
+          range: `${SUBMISSION_HISTORY_SHEET_NAME}!I${previousActiveHistory.rowNumber}`,
+          valueInputOption: "RAW",
+          requestBody: { values: [[nowIso]] },
+        })
+      );
     }
 
-    await sheets.spreadsheets.values.append({
-      spreadsheetId,
-      range: `${SUBMISSION_HISTORY_SHEET_NAME}!A2:I`,
-      valueInputOption: "RAW",
-      insertDataOption: "INSERT_ROWS",
-      requestBody: {
-        values: [
-          [
-            historyId,
-            existing.submissionId,
-            existing.teamId,
-            nextVersion,
-            params.originalFilename,
-            params.storageReference,
-            params.fileSizeBytes,
-            nowIso,
-            "",
+    await withSheetsRetry(() =>
+      sheets.spreadsheets.values.append({
+        spreadsheetId,
+        range: `${SUBMISSION_HISTORY_SHEET_NAME}!A2:I`,
+        valueInputOption: "RAW",
+        insertDataOption: "INSERT_ROWS",
+        requestBody: {
+          values: [
+            [
+              historyId,
+              existing.submissionId,
+              existing.teamId,
+              nextVersion,
+              params.originalFilename,
+              params.storageReference,
+              params.fileSizeBytes,
+              nowIso,
+              "",
+            ],
           ],
-        ],
-      },
-    });
+        },
+      })
+    );
 
-    await sheets.spreadsheets.values.update({
-      spreadsheetId,
-      range: `${SUBMISSIONS_SHEET_NAME}!A${existing.rowNumber}:L${existing.rowNumber}`,
-      valueInputOption: "RAW",
-      requestBody: {
-        values: [
-          [
-            existing.submissionId,
-            existing.teamId,
-            params.teamName,
-            params.projectTitle,
-            params.originalFilename,
-            params.storageReference,
-            params.fileSizeBytes,
-            existing.submittedAt,
-            nowIso,
-            nextVersion,
-            reviewStatus,
-            existing.adminRemarks,
+    await withSheetsRetry(() =>
+      sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range: `${SUBMISSIONS_SHEET_NAME}!A${existing.rowNumber}:L${existing.rowNumber}`,
+        valueInputOption: "RAW",
+        requestBody: {
+          values: [
+            [
+              existing.submissionId,
+              existing.teamId,
+              params.teamName,
+              params.projectTitle,
+              params.originalFilename,
+              params.storageReference,
+              params.fileSizeBytes,
+              existing.submittedAt,
+              nowIso,
+              nextVersion,
+              reviewStatus,
+              existing.adminRemarks,
+            ],
           ],
-        ],
-      },
-    });
+        },
+      })
+    );
 
     return {
       submissionId: existing.submissionId,

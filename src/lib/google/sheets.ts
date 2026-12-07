@@ -17,6 +17,52 @@ import type { TeamRegistrationFormData } from "@/types/registration";
 
 const GOOGLE_SHEETS_SCOPES = ["https://www.googleapis.com/auth/spreadsheets"];
 
+function isRetryableSheetsError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as {
+    code?: number | string;
+    status?: number;
+    response?: { status?: number };
+    message?: string;
+  };
+  const status = err.status ?? err.response?.status ?? Number(err.code);
+  if (status === 429 || status === 500 || status === 502 || status === 503) {
+    return true;
+  }
+  const msg = (err.message ?? "").toLowerCase();
+  return (
+    msg.includes("quota") ||
+    msg.includes("rate limit") ||
+    msg.includes("too many requests") ||
+    msg.includes("econnreset") ||
+    msg.includes("etimedout")
+  );
+}
+
+/**
+ * Retries transient Google Sheets API errors (e.g., 429 quota bursts)
+ * with exponential backoff: ~500ms -> ~1s -> ~2s.
+ */
+export async function withSheetsRetry<T>(
+  operation: () => Promise<T>,
+  maxRetries = 3
+): Promise<T> {
+  let attempt = 0;
+  while (true) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt >= maxRetries || !isRetryableSheetsError(error)) {
+        throw error;
+      }
+      const baseMs = 500 * 2 ** attempt;
+      const jitterMs = Math.floor(Math.random() * 150);
+      await new Promise((resolve) => setTimeout(resolve, baseMs + jitterMs));
+      attempt += 1;
+    }
+  }
+}
+
 const PPT_COLUMN_HEADER_NAMES = new Set([
   "ppt url",
   "ppt link",
@@ -427,15 +473,17 @@ export async function appendTeamRecord(
 ): Promise<{ updatedRowNumber: number | null }> {
   const { sheets, spreadsheetId } = getSheetsClient();
 
-  const response = await sheets.spreadsheets.values.append({
-    spreadsheetId,
-    range: `${TEAMS_SHEET_NAME}!A${tableStartRow}:O`,
-    valueInputOption: "RAW",
-    insertDataOption: "INSERT_ROWS",
-    requestBody: {
-      values: [rowValues],
-    },
-  });
+  const response = await withSheetsRetry(() =>
+    sheets.spreadsheets.values.append({
+      spreadsheetId,
+      range: `${TEAMS_SHEET_NAME}!A${tableStartRow}:O`,
+      valueInputOption: "RAW",
+      insertDataOption: "INSERT_ROWS",
+      requestBody: {
+        values: [rowValues],
+      },
+    })
+  );
 
   return {
     updatedRowNumber: parseAppendedRowIndex(
@@ -450,15 +498,17 @@ export async function appendParticipantRecords(
 ): Promise<void> {
   const { sheets, spreadsheetId } = getSheetsClient();
 
-  await sheets.spreadsheets.values.append({
-    spreadsheetId,
-    range: `${TEAM_MEMBERS_SHEET_NAME}!A${tableStartRow}:F`,
-    valueInputOption: "RAW",
-    insertDataOption: "INSERT_ROWS",
-    requestBody: {
-      values: rows,
-    },
-  });
+  await withSheetsRetry(() =>
+    sheets.spreadsheets.values.append({
+      spreadsheetId,
+      range: `${TEAM_MEMBERS_SHEET_NAME}!A${tableStartRow}:F`,
+      valueInputOption: "RAW",
+      insertDataOption: "INSERT_ROWS",
+      requestBody: {
+        values: rows,
+      },
+    })
+  );
 }
 
 async function rollbackTeamRow(
