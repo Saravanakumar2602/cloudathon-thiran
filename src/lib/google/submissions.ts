@@ -77,8 +77,15 @@ interface HistorySheetRow extends SubmissionHistoryRecord {
   rowNumber: number;
 }
 
+const DEADLINE_CACHE_TTL_MS = 30_000;
+
 const globalForSubmissionsLock = globalThis as typeof globalThis & {
   __cloudathonSubmissionsLockChain?: Promise<void>;
+  __cloudathonDeadlineCache?: {
+    value: string | null;
+    expiresAt: number;
+  };
+  __cloudathonDeadlineInflight?: Promise<string | null>;
 };
 
 async function withSubmissionLock<T>(task: () => Promise<T>): Promise<T> {
@@ -202,30 +209,69 @@ function isMissingSheetTabError(error: unknown): boolean {
 /**
  * Reads the admin-configured PPT submission deadline override from `PortalSettings`,
  * returning `null` if the tab or setting does not exist yet so env defaults apply.
+ * Uses a 30s TTL cache + in-flight deduplication so concurrent `/submit` page loads
+ * do not exhaust Google Sheets API read quotas.
  */
 async function readPersistedDeadlineOverride(): Promise<string | null> {
-  try {
-    const { sheets, spreadsheetId } = getSheetsClient();
-    const res = await sheets.spreadsheets.values.get({
-      spreadsheetId,
-      range: `${PORTAL_SETTINGS_SHEET_NAME}!A2:D`,
-    });
-
-    const rows = res.data.values ?? [];
-    for (const row of rows) {
-      const key = String(row[0] ?? "").trim();
-      if (key === PPT_DEADLINE_SETTING_KEY) {
-        const value = String(row[1] ?? "").trim();
-        return value || null;
-      }
-    }
-    return null;
-  } catch (error) {
-    if (isMissingSheetTabError(error)) {
-      return null;
-    }
-    throw error;
+  const now = Date.now();
+  const cached = globalForSubmissionsLock.__cloudathonDeadlineCache;
+  if (cached && cached.expiresAt > now) {
+    return cached.value;
   }
+
+  if (globalForSubmissionsLock.__cloudathonDeadlineInflight) {
+    return globalForSubmissionsLock.__cloudathonDeadlineInflight;
+  }
+
+  const fetchPromise = (async (): Promise<string | null> => {
+    try {
+      const { sheets, spreadsheetId } = getSheetsClient();
+      const res = await sheets.spreadsheets.values.get({
+        spreadsheetId,
+        range: `${PORTAL_SETTINGS_SHEET_NAME}!A2:D`,
+      });
+
+      const rows = res.data.values ?? [];
+      let found: string | null = null;
+      for (const row of rows) {
+        const key = String(row[0] ?? "").trim();
+        if (key === PPT_DEADLINE_SETTING_KEY) {
+          const value = String(row[1] ?? "").trim();
+          found = value || null;
+          break;
+        }
+      }
+
+      globalForSubmissionsLock.__cloudathonDeadlineCache = {
+        value: found,
+        expiresAt: Date.now() + DEADLINE_CACHE_TTL_MS,
+      };
+      return found;
+    } catch (error) {
+      if (isMissingSheetTabError(error)) {
+        globalForSubmissionsLock.__cloudathonDeadlineCache = {
+          value: null,
+          expiresAt: Date.now() + DEADLINE_CACHE_TTL_MS,
+        };
+        return null;
+      }
+
+      // Serve stale cached value or fall back to env defaults on transient quota errors
+      if (cached) {
+        return cached.value;
+      }
+      console.warn(
+        "[Submissions] Falling back to env submission deadline due to Sheets error:",
+        error instanceof Error ? error.message : "Unknown error"
+      );
+      return null;
+    } finally {
+      globalForSubmissionsLock.__cloudathonDeadlineInflight = undefined;
+    }
+  })();
+
+  globalForSubmissionsLock.__cloudathonDeadlineInflight = fetchPromise;
+  return fetchPromise;
 }
 
 export async function getEffectiveSubmissionRulesConfig(): Promise<SubmissionRulesSummary> {
@@ -298,8 +344,14 @@ export async function updateAdminSubmissionDeadline(params: {
       });
     }
 
+    const nextValue = storedValue || null;
+    globalForSubmissionsLock.__cloudathonDeadlineCache = {
+      value: nextValue,
+      expiresAt: Date.now() + DEADLINE_CACHE_TTL_MS,
+    };
+
     return getSubmissionRulesConfig({
-      deadlineIso: storedValue || null,
+      deadlineIso: nextValue,
     });
   });
 }
