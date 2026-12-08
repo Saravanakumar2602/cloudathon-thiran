@@ -233,7 +233,7 @@ export const EVALUATION_STAGES: EvaluationStage[] = [
     round: "Round 1",
     title: "Online Registration & PPT Submission",
     mode: "Online",
-    dateLabel: "Date: To Be Announced",
+    dateLabel: "Deadline: 31 Dec 2026",
     summary:
       "Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.",
     focusAreas: [

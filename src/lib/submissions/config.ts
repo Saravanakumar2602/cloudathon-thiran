@@ -97,6 +97,8 @@ export function parseLocalDeadlineToIso(
   return new Date(targetMs).toISOString();
 }
 
+const DEFAULT_PPT_SUBMISSION_DEADLINE = "2026-12-31T23:59:00+05:30";
+
 export function getSubmissionRulesConfig(override?: {
   deadlineIso?: string | null;
 }): SubmissionRulesSummary {
@@ -104,7 +106,8 @@ export function getSubmissionRulesConfig(override?: {
   const hasAdminOverride = Boolean(override?.deadlineIso?.trim());
   const rawDeadline = hasAdminOverride
     ? override!.deadlineIso!.trim()
-    : process.env.PPT_SUBMISSION_DEADLINE?.trim() || null;
+    : process.env.PPT_SUBMISSION_DEADLINE?.trim() ||
+      DEFAULT_PPT_SUBMISSION_DEADLINE;
   const deadlineSource: SubmissionRulesSummary["deadlineSource"] =
     hasAdminOverride ? "admin" : rawDeadline ? "env" : "unset";
   const allowResubmission =
