@@ -86,6 +86,8 @@ export const EVENT_BRANDING = {
 } as const;
 
 export const EVENT_TICKETS_URL = "https://www.theticket9.com/event/thiran-2027";
+export const EVENT_WHATSAPP_URL =
+  "https://chat.whatsapp.com/IVgyISyjhO33ZWbYrnrGwn?s=cl&p=a&iam=2";
 
 export const NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
@@ -233,7 +235,7 @@ export const EVALUATION_STAGES: EvaluationStage[] = [
     round: "Round 1",
     title: "Online Registration & PPT Submission",
     mode: "Online",
-    dateLabel: "Date: To Be Announced",
+    dateLabel: "Deadline: 31 Dec 2026",
     summary:
       "Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.",
     focusAreas: [

@@ -263,8 +263,9 @@ export default function GuidelinesPage() {
                 <div className="mb-4 flex items-center gap-2 text-xs font-semibold text-royal">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>
-                    All deliverables must be submitted before the announced
-                    deadline.
+                    Round 1 Registration &amp; PPT Submission Deadline: 31 Dec
+                    2026. All deliverables must be submitted before the
+                    announced deadline.
                   </span>
                 </div>
                 <BulletListCard

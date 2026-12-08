@@ -1,0 +1,135 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Sri Eshwar Thiran 2027 logo CLOUDATHON 2027" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "Sri Eshwar Thiran 2027 logo" [ref=e5]
+        - generic [ref=e7]: CLOUDATHON 2027
+      - navigation "Primary navigation" [ref=e8]:
+        - link "Home" [ref=e9] [cursor=pointer]:
+          - /url: /
+        - link "Guidelines" [ref=e10] [cursor=pointer]:
+          - /url: /guidelines
+        - link "Register" [ref=e11] [cursor=pointer]:
+          - /url: /register
+        - link "Submit PPT" [ref=e12] [cursor=pointer]:
+          - /url: /submit
+      - link "Get Tickets" [ref=e14] [cursor=pointer]:
+        - /url: https://www.theticket9.com/event/thiran-2027
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: Submission Portal
+        - heading "Presentation & Deliverable Submission" [level=1] [ref=e25]
+        - paragraph [ref=e26]:
+          - text: Enter your registered Team Leader Email and Register Number to verify your team and upload your official presentation deck (
+          - code [ref=e27]: .pptx
+          - text: ", maximum 10 slides)."
+        - generic [ref=e28]:
+          - generic [ref=e29]: .PPTX Format Only (Max 20 MB)
+          - generic [ref=e33]: Private Team-Verified Upload
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]:
+            - generic [ref=e41]:
+              - paragraph [ref=e42]: Submission Deadline
+              - paragraph [ref=e43]: 31 Dec 2026, 11:59 pm (Asia/Kolkata)
+            - generic [ref=e44]:
+              - paragraph [ref=e45]: Portal Status
+              - paragraph [ref=e46]:
+                - generic [ref=e47]: Open for Submissions
+            - generic [ref=e51]:
+              - paragraph [ref=e52]: Accepted Format & Limit
+              - paragraph [ref=e53]: .PPTX only • Max 20 MB • Max 10 Slides
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e61]:
+                - paragraph [ref=e62]: Step 1 — Verify Registered Team
+                - heading "PPT Submission Portal" [level=2] [ref=e63]
+                - paragraph [ref=e64]: Enter the email address and register number provided during team registration.
+              - button "Forgot Team ID?" [ref=e65] [cursor=pointer]
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - generic [ref=e72]: Team Leader Email
+                - textbox "Team Leader Email" [ref=e73]:
+                  - /placeholder: leader@college.edu
+              - generic [ref=e74]:
+                - generic [ref=e75]: Team Leader Register Number
+                - textbox "Team Leader Register Number" [ref=e76]:
+                  - /placeholder: e.g., 722823104001
+            - generic [ref=e77]:
+              - paragraph [ref=e78]:
+                - text: Haven't registered your team yet?
+                - link "Register here" [ref=e79] [cursor=pointer]:
+                  - /url: /register
+                - text: .
+              - button "Verify Team & Continue" [ref=e80] [cursor=pointer]
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - paragraph [ref=e84]: Official Participant Updates
+            - heading "Join the Official Cloudathon 2027 WhatsApp Group" [level=2] [ref=e85]
+            - paragraph [ref=e86]: Receive Round 1 & Round 2 Google Meet schedules, announcements, and submission updates directly.
+          - link "Join WhatsApp Group" [ref=e87] [cursor=pointer]:
+            - /url: https://chat.whatsapp.com/IVgyISyjhO33ZWbYrnrGwn?s=cl&p=a&iam=2
+  - contentinfo [ref=e91]:
+    - generic [ref=e92]:
+      - generic [ref=e93]:
+        - generic [ref=e94]:
+          - generic [ref=e95]:
+            - paragraph [ref=e96]: THIRAN 2027 – CLOUDATHON
+            - heading "Sri Eshwar College of Engineering" [level=2] [ref=e97]
+            - paragraph [ref=e98]: Organized by Department of IT and CSBS • Coimbatore, Tamil Nadu, India
+          - img "Sri Eshwar Thiran 2027 logo" [ref=e100]
+        - generic [ref=e101]:
+          - heading "Navigation" [level=3] [ref=e102]
+          - list [ref=e103]:
+            - listitem [ref=e104]:
+              - link "Home" [ref=e105] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e106]:
+              - link "Guidelines" [ref=e107] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=e108]:
+              - link "Register" [ref=e109] [cursor=pointer]:
+                - /url: /register
+            - listitem [ref=e110]:
+              - link "Submit PPT" [ref=e111] [cursor=pointer]:
+                - /url: /submit
+            - listitem [ref=e112]:
+              - link "Get Tickets" [ref=e113] [cursor=pointer]:
+                - /url: https://www.theticket9.com/event/thiran-2027
+        - generic [ref=e114]:
+          - generic [ref=e115]:
+            - heading "Faculty Coordinators" [level=3] [ref=e116]
+            - list [ref=e117]:
+              - listitem [ref=e118]:
+                - generic [ref=e119]: Ms. E. Saranya
+                - link "97152 24000" [ref=e120] [cursor=pointer]:
+                  - /url: tel:+919715224000
+              - listitem [ref=e124]:
+                - generic [ref=e125]: Mr. C. Vasanthakumar
+                - link "84892 68333" [ref=e126] [cursor=pointer]:
+                  - /url: tel:+918489268333
+          - generic [ref=e130]:
+            - heading "Queries & Enquiries" [level=3] [ref=e131]
+            - list [ref=e132]:
+              - listitem [ref=e133]:
+                - generic [ref=e134]: Mr. SARAVANAKUMAR G
+                - link "9600274526" [ref=e135] [cursor=pointer]:
+                  - /url: tel:+919600274526
+              - listitem [ref=e139]:
+                - generic [ref=e140]: Mr. KISHORE M
+                - link "9344834407" [ref=e141] [cursor=pointer]:
+                  - /url: tel:+919344834407
+              - listitem [ref=e145]:
+                - generic [ref=e146]: Ms. SRINIDHI R S
+                - link "7904925064" [ref=e147] [cursor=pointer]:
+                  - /url: tel:+917904925064
+              - listitem [ref=e151]:
+                - generic [ref=e152]: Mr. SANTHOSH A P
+                - link "9092843881" [ref=e153] [cursor=pointer]:
+                  - /url: tel:+919092843881
+      - generic [ref=e157]:
+        - paragraph [ref=e158]: THIRAN 2027 – CLOUDATHON — Sri Eshwar College of Engineering
+        - paragraph [ref=e159]: Developed and managed by IT Department
+  - button "Scroll to top"

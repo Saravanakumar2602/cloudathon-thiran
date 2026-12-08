@@ -13,7 +13,8 @@ import {
   RotateCcw,
   Ticket,
 } from "lucide-react";
-import { EVENT_TICKETS_URL } from "@/data/event";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { EVENT_TICKETS_URL, EVENT_WHATSAPP_URL } from "@/data/event";
 import { useFieldArray, useForm } from "react-hook-form";
 import FormProgress from "@/components/register/FormProgress";
 import RegistrationReview from "@/components/register/RegistrationReview";
@@ -345,15 +346,26 @@ export default function TeamRegistrationWizard() {
             </p>
           </div>
 
-          <a
-            href={EVENT_TICKETS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
-          >
-            <Ticket className="h-4 w-4" aria-hidden="true" />
-            <span>Get Tickets</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+            <a
+              href={EVENT_TICKETS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-crimson-bright focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+            >
+              <Ticket className="h-4 w-4" aria-hidden="true" />
+              <span>Get Tickets</span>
+            </a>
+            <a
+              href={EVENT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#16a34a] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#15803d] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>Join WhatsApp Group</span>
+            </a>
+          </div>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ShieldCheck, UploadCloud } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import SubmissionPortalClient from "@/components/submit/SubmissionPortalClient";
-import { EVENT_BRANDING } from "@/data/event";
+import { EVENT_BRANDING, EVENT_WHATSAPP_URL } from "@/data/event";
 import { getSubmissionSession } from "@/lib/auth/submission-session";
 import {
   getEffectiveSubmissionRulesConfig,
@@ -80,12 +81,36 @@ export default async function SubmitPage() {
       />
 
       <section className="py-6 sm:py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl space-y-6 px-4 sm:px-6 lg:px-8">
           <SubmissionPortalClient
             initialRules={rules}
             initialTeam={initialTeam}
             initialSubmission={initialSubmission}
           />
+
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 shadow-sm sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-800">
+                Official Participant Updates
+              </p>
+              <h2 className="font-display text-base font-semibold text-ink">
+                Join the Official Cloudathon 2027 WhatsApp Group
+              </h2>
+              <p className="text-xs leading-relaxed text-ink-body">
+                Receive Round 1 &amp; Round 2 Google Meet schedules, announcements,
+                and submission updates directly.
+              </p>
+            </div>
+            <a
+              href={EVENT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#16a34a] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#15803d] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>Join WhatsApp Group</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>
