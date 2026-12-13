@@ -233,29 +233,29 @@ export const PARTICIPATION_HIGHLIGHTS: ParticipationHighlight[] = [
 export const EVALUATION_STAGES: EvaluationStage[] = [
   {
     round: "Round 1",
-    title: "Online Registration & PPT Submission",
+    title: "Registration & PPT Submission",
     mode: "Online",
-    dateLabel: "Deadline: 31 Dec 2026",
+    dateLabel: "14 Dec 2026 – 05 Jan 2027",
     summary:
-      "Idea and problem statement validation through the official Cloudathon 2027 PPT submission. No elimination in this round.",
+      "Opens 14 Dec 2026 and closes 05 Jan 2027. Idea and problem statement validation through the official PPT submission. No elimination.",
     focusAreas: [
-      "Online team registration and problem statement submission",
-      "Official PPT deck submission (maximum 10 slides)",
+      "Registration & PPT submission opens on 14 Dec 2026",
+      "Submission deadline: 05 Jan 2027 (official deck, max 10 slides)",
       "Idea and real-world problem statement validation",
       "No elimination — all registered teams advance to Round 2",
     ],
   },
   {
     round: "Round 2",
-    title: "Online Review & Presentation",
+    title: "Online Idea Validation & Prelims",
     mode: "Online",
-    dateLabel: "Date: To Be Announced",
+    dateLabel: "06 Jan – 10 Jan 2027",
     summary:
-      "Live online presentation and technical review conducted via Google Meet to evaluate architecture, feasibility, and readiness.",
+      "Live online idea validation and prelims conducted via Google Meet (06 Jan – 10 Jan 2027) to evaluate architecture, feasibility, and readiness.",
     focusAreas: [
-      "Live online presentation via Google Meet",
-      "Technical review of proposed cloud architecture and stack",
-      "Feasibility check for building the working prototype",
+      "Scheduled between 06 Jan and 10 Jan 2027 via Google Meet",
+      "Live online presentation and idea validation review",
+      "Feasibility check for building the working cloud prototype",
       "Shortlisting of teams for the Final On-Campus Hackathon",
     ],
   },
@@ -270,7 +270,7 @@ export const EVALUATION_STAGES: EvaluationStage[] = [
       "Phase 1 (FN): Live prototype development on AWS, Azure, GCP, or OCI",
       "Phase 1 (FN): Mid-hackathon technical checkpoint & code review",
       "Phase 2 (AN): Final live end-to-end demonstration of the cloud MVP",
-      "Phase 2 (AN): Jury evaluation across the 100-mark scoring rubric",
+      "Phase 2 (AN): Final jury evaluation and award selection",
     ],
   },
 ];

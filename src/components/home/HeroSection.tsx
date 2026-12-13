@@ -142,13 +142,17 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
           </div>
 
           {/* Right Column: White Frosted-Glass Event Snapshot & Official PPT Template */}
-          <div className="flex lg:col-span-5">
-            <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-white/60 bg-white/80 p-5 text-ink shadow-[0_24px_60px_-15px_rgba(5,26,34,0.55),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-6">
+          <div className="animate-fade-up-delay flex lg:col-span-5">
+            <div className="flex h-full w-full flex-col justify-between rounded-2xl border border-white/60 bg-white/80 p-5 text-ink shadow-[0_24px_60px_-15px_rgba(5,26,34,0.55),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-0.5 sm:p-6">
               <div className="flex items-center justify-between border-b border-glacier-ink/10 pb-3.5">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-crimson">
                   Event Snapshot
                 </p>
-                <span className="rounded-full border border-emerald-300/70 bg-emerald-50/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/70 bg-emerald-50/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                  </span>
                   28 Jan 2027 • Finale
                 </span>
               </div>
@@ -159,7 +163,7 @@ export default function HeroSection({ pptTemplate }: HeroSectionProps) {
                   return (
                     <div
                       key={item.label}
-                      className="flex flex-col justify-between rounded-xl border border-white/90 bg-white/80 p-3.5 shadow-sm backdrop-blur-md"
+                      className="flex flex-col justify-between rounded-xl border border-white/90 bg-white/80 p-3.5 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-md"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span

@@ -38,7 +38,7 @@ export default function EvaluationOverviewSection() {
             return (
               <article
                 key={stage.round}
-                className="flex h-full flex-col justify-between rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm transition-all hover:border-royal/40 hover:shadow-md"
+                className="flex h-full flex-col justify-between rounded-2xl border border-glacier-mist/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-royal/40 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-glacier-mist/60 pb-3.5">
