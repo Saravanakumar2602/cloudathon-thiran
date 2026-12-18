@@ -97,7 +97,7 @@ export function parseLocalDeadlineToIso(
   return new Date(targetMs).toISOString();
 }
 
-const DEFAULT_PPT_SUBMISSION_DEADLINE = "2027-01-05T23:59:00+05:30";
+const DEFAULT_PPT_SUBMISSION_DEADLINE = "2027-01-08T11:59:00+05:30";
 
 export function getSubmissionRulesConfig(override?: {
   deadlineIso?: string | null;

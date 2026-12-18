@@ -233,29 +233,29 @@ export const PARTICIPATION_HIGHLIGHTS: ParticipationHighlight[] = [
 export const EVALUATION_STAGES: EvaluationStage[] = [
   {
     round: "Round 1",
-    title: "Registration & PPT Submission",
+    title: "Registration + PPT Submission",
     mode: "Online",
-    dateLabel: "14 Dec 2026 – 05 Jan 2027",
+    dateLabel: "04 Dec 26, 12:00 AM – 08 Jan 27, 11:59 AM IST",
     summary:
-      "Opens 14 Dec 2026 and closes 05 Jan 2027. Idea and problem statement validation through the official PPT submission. No elimination.",
+      "Participants must register through the official website and submit their project ideas as a PPT (maximum 10 slides) using the prescribed template. Both registration and idea submission must be completed before the deadline.",
     focusAreas: [
-      "Registration & PPT submission opens on 14 Dec 2026",
-      "Submission deadline: 05 Jan 2027 (official deck, max 10 slides)",
-      "Idea and real-world problem statement validation",
-      "No elimination — all registered teams advance to Round 2",
+      "Opens 04 Dec 26, 12:00 AM IST • Deadline 08 Jan 27, 11:59 AM IST",
+      "Official PPT deck submission (maximum 10 slides) using prescribed template",
+      "Both team registration and idea submission required before deadline",
+      "No elimination — all valid teams proceed to Round 2",
     ],
   },
   {
     round: "Round 2",
-    title: "Online Idea Validation & Prelims",
+    title: "Problem Validation & Technical Review",
     mode: "Online",
-    dateLabel: "06 Jan – 10 Jan 2027",
+    dateLabel: "09 Jan 27, 12:00 AM – 10 Jan 27, 11:59 PM IST",
     summary:
-      "Live online idea validation and prelims conducted via Google Meet (06 Jan – 10 Jan 2027) to evaluate architecture, feasibility, and readiness.",
+      "Teams will present their problem statements and proposed solutions before the evaluation panel via Google Meet. Based on innovation, technical feasibility, and relevance to the selected theme, teams will be evaluated and shortlisted for the final round.",
     focusAreas: [
-      "Scheduled between 06 Jan and 10 Jan 2027 via Google Meet",
-      "Live online presentation and idea validation review",
-      "Feasibility check for building the working cloud prototype",
+      "09 Jan 27, 12:00 AM IST – 10 Jan 27, 11:59 PM IST (Google Meet)",
+      "Presentation of problem statements and proposed cloud solutions",
+      "Evaluated on innovation, technical feasibility, and theme relevance",
       "Shortlisting of teams for the Final On-Campus Hackathon",
     ],
   },
@@ -263,14 +263,14 @@ export const EVALUATION_STAGES: EvaluationStage[] = [
     round: "Round 3",
     title: "Final On-Campus Hackathon",
     mode: "Offline (On-Campus)",
-    dateLabel: "28 Jan 2027 • 8 Hours",
+    dateLabel: "28 Jan 27, 09:30 AM – 04:30 PM IST",
     summary:
-      "Phase 1 (FN): Prototype Development & Technical Review. Phase 2 (AN): Final Demonstration & Evaluation.",
+      "Shortlisted teams will develop and present their working prototypes on campus. Phase 1 (FN): Prototype Development & Technical Review. Phase 2 (AN): Final Demonstration & Evaluation.",
     focusAreas: [
+      "28 Jan 27, 09:30 AM IST – 04:30 PM IST (On-Campus)",
       "Phase 1 (FN): Live prototype development on AWS, Azure, GCP, or OCI",
-      "Phase 1 (FN): Mid-hackathon technical checkpoint & code review",
       "Phase 2 (AN): Final live end-to-end demonstration of the cloud MVP",
-      "Phase 2 (AN): Final jury evaluation and award selection",
+      "Final jury evaluation and award selection",
     ],
   },
 ];

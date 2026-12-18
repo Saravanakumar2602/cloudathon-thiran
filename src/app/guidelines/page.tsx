@@ -263,9 +263,11 @@ export default function GuidelinesPage() {
                 <div className="mb-4 flex items-center gap-2 text-xs font-semibold text-royal">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>
-                    Round 1 Registration &amp; PPT Submission opens 14 Dec 2026
-                    (Deadline: 05 Jan 2027). Round 2 Online Idea Validation
-                    &amp; Prelims (G-Meet): 06 Jan – 10 Jan 2027.
+                    Round 1 Registration + PPT Submission: 04 Dec 26, 12:00 AM
+                    IST – 08 Jan 27, 11:59 AM IST. Round 2 Problem Validation
+                    &amp; Technical Review: 09 Jan 27, 12:00 AM – 10 Jan 27,
+                    11:59 PM IST. Round 3 Final On-Campus Hackathon: 28 Jan 27,
+                    09:30 AM – 04:30 PM IST.
                   </span>
                 </div>
                 <BulletListCard
